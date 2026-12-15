@@ -9,6 +9,7 @@ airfoils/wing_mod.afl|2994963053
 airfoils/wing_orig.afl|2361956735
 airfoils/wing_tip.afl|3602086378
 airfoils/wing_tip_orig.afl|1296979795
+black_box/03_11_26_000.bbox|3800067533
 cockpit/-PANELS-/Panel.png|1294082873
 cockpit/EFIS/EFIS maps/map_s_HM-1.png|746417493
 cockpit/EFIS/EFIS maps/map_s_HM-2.png|2086776577
@@ -1181,7 +1182,7 @@ docs/RUS/Readme_rus.pdf|1431036751
 docs/RUS/Tu-154M_practical aerodynamic_Russian - 1997.pdf|2781953952
 docs/RUS/Tu-154_readme_B2.pdf|3500407410
 docs/RUS/tu154 rle_test absu.pdf|1010454748
-docs/UNS-1_FMS_Operations_Manual_Tu-154M_v3.pdf|4156606775
+docs/UNS-1_FMS_Operations_Manual_Tu-154M_v3.pdf|3399082615
 docs/real_docs/RUS RLE/Papka_1/Tu-154M_RLE_r1.pdf|1553212767
 docs/real_docs/RUS RLE/Papka_1/Tu-154M_RLE_r2.pdf|1717850104
 docs/real_docs/RUS RLE/Papka_1/Tu-154M_RLE_r3.pdf|3212794860
@@ -1237,7 +1238,7 @@ objects/azs_panels.obj|18582109
 objects/cabin_glass_out.obj|2272218505
 objects/cockpit_1_RUS.obj|2754854256
 objects/cockpit_1_RUS.png|3551912759
-objects/cockpit_1_RUS_LIT.png|1587884899
+objects/cockpit_1_RUS_LIT.png|2625382336
 objects/cockpit_1_RUS_NML.png|1862851333
 objects/cockpit_2.obj|3103208711
 objects/cockpit_2.png|1681218525
@@ -1663,6 +1664,7 @@ plugins/sasl/data/modules/Custom Module/arc_LIT.lua|2231617903
 plugins/sasl/data/modules/Custom Module/arc_alpha_decay.lua|1056793961
 plugins/sasl/data/modules/Custom Module/basic_font.fnt|2606671770
 plugins/sasl/data/modules/Custom Module/basic_font_0.png|2855065150
+plugins/sasl/data/modules/Custom Module/black_box/01_07_59_007.bbox|1442208826
 plugins/sasl/data/modules/Custom Module/black_digit_strip.png|3719846
 plugins/sasl/data/modules/Custom Module/bold_digit_strip.png|337613646
 plugins/sasl/data/modules/Custom Module/brake_system/brake_system.lua|1503710279
