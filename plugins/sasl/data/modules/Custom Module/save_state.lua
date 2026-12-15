@@ -202,6 +202,8 @@ defineProperty("fpf", globalPropertyf("tu154b2/custom/lights/front_panel_flood_s
 defineProperty("mpf", globalPropertyf("tu154b2/custom/lights/mid_panel_flood_set"))
 defineProperty("rpf", globalPropertyf("tu154b2/custom/lights/right_panel_flood_set"))
 defineProperty("rp_int", globalPropertyf("tu154b2/custom/lights/right_panel_int_set"))
+-- 2026-12-08: the panel light knobs above and the PNP-PKP ones (slider0, slider1) are no longer saved or restored (FPS): each load starts them
+-- from dataref_creator_1.lua (side panels and engineer panel flood 30%, all others off).
 -- UNS brightness knob (dims the UNS panel lighting): instrument_brightness_ratio[16].
 -- Opened as array element (SASL counts from 1: [16] -> 17); the "...[16]" name form does not reach it.
 local uns_knob = globalPropertyfae("sim/cockpit2/switches/instrument_brightness_ratio", 17)
@@ -630,8 +632,6 @@ local var_table = {}
 
 
 
-    var_table["slid0"] = get(slider0)
-    var_table["slid1"] = get(slider1)
     var_table["slid2"] = get(slider2)
     var_table["slid3"] = get(slider3)
     var_table["slid4"] = get(slider4)
@@ -716,20 +716,7 @@ local var_table = {}
 
 
 
-    var_table["lpInt"] = get(lp_int) * 1000
-    var_table["lpFl"] = get(lpf) * 1000
     var_table["ardFl"] = get(ardf) * 1000
-    var_table["engFl"] = get(engf) * 1000
-    var_table["kmFl"] = get(kmf) * 1000
-    var_table["mrpInt"] = get(mrp_int) * 1000
-    var_table["ovhdInt"] = get(ovhd_int) * 1000
-    var_table["mlpInt"] = get(mlp_int) * 1000
-    var_table["ovhdF"] = get(ovhd_f) * 1000
-    var_table["ovhdB"] = get(ovhd_b) * 1000
-    var_table["fpFl"] = get(fpf) * 1000
-    var_table["mpFl"] = get(mpf) * 1000
-    var_table["rpFl"] = get(rpf) * 1000
-    var_table["rpInt"] = get(rp_int) * 1000
     var_table["tableUpR"] = get(table_up_R)
     var_table["tableUpL"] = get(table_up_L)
     var_table["efbEnabl"] = get(efb_enabled)
@@ -1132,8 +1119,6 @@ local function write_file()
         
         
 
-        savefile:write("slid0="..get(slider0).."\n")
-        savefile:write("slid1="..get(slider1).."\n")
         savefile:write("slid2="..get(slider2).."\n")
         savefile:write("slid3="..get(slider3).."\n")
         savefile:write("slid4="..get(slider4).."\n")
@@ -1210,20 +1195,7 @@ local function write_file()
         savefile:write("swit10="..get(switch10) .."\n")
         savefile:write("walkEnab="..get(enable_walk).."\n")
         
-        savefile:write("lpInt="..get(lp_int)*1000 .."\n")
-        savefile:write("lpFl="..get(lpf)*1000 .."\n")
         savefile:write("ardFl="..get(ardf)*1000 .."\n")
-        savefile:write("engFl="..get(engf)*1000 .."\n")
-        savefile:write("kmFl="..get(kmf)*1000 .."\n")
-        savefile:write("mrpInt="..get(mrp_int)*1000 .."\n")
-        savefile:write("ovhdInt="..get(ovhd_int)*1000 .."\n")
-        savefile:write("mlpInt="..get(mlp_int)*1000 .."\n")
-        savefile:write("ovhdF="..get(ovhd_f)*1000 .."\n")
-        savefile:write("ovhdB="..get(ovhd_b)*1000 .."\n")
-        savefile:write("fpFl="..get(fpf)*1000 .."\n")
-        savefile:write("mpFl="..get(mpf)*1000 .."\n")
-        savefile:write("rpFl="..get(rpf)*1000 .."\n")
-        savefile:write("rpInt="..get(rp_int)*1000 .."\n")
         savefile:write("tableUpR="..get(table_up_R).."\n")
         savefile:write("tableUpL="..get(table_up_L).."\n")
         savefile:write("efbEnabl="..get(efb_enabled).."\n")
@@ -1650,8 +1622,6 @@ local function read_file()
         
         
         
-        if var_table["slid0"] then set(slider0, var_table["slid0"]) end
-        if var_table["slid1"] then set(slider1, var_table["slid1"]) end
         if var_table["slid2"] then set(slider2, var_table["slid2"]) end
         if var_table["slid3"] then set(slider3, var_table["slid3"]) end
         if var_table["slid4"] then set(slider4, var_table["slid4"]) end
@@ -1733,20 +1703,7 @@ local function read_file()
         if var_table["walkEnab"] then set(enable_walk, var_table["walkEnab"]) end
         
         
-        if var_table["lpInt"] then set(lp_int, var_table["lpInt"]/1000) end
-        if var_table["lpFl"] then set(lpf, var_table["lpFl"]/1000) end
         if var_table["ardFl"] then set(ardf, var_table["ardFl"]/1000) end
-        if var_table["engFl"] then set(engf, var_table["engFl"]/1000) end
-        if var_table["kmFl"] then set(kmf, var_table["kmFl"]/1000) end
-        if var_table["mrpInt"] then set(mrp_int, var_table["mrpInt"]/1000) end
-        if var_table["ovhdInt"] then set(ovhd_int, var_table["ovhdInt"]/1000) end
-        if var_table["mlpInt"] then set(mlp_int, var_table["mlpInt"]/1000) end
-        if var_table["ovhdF"] then set(ovhd_f, var_table["ovhdF"]/1000) end
-        if var_table["ovhdB"] then set(ovhd_b, var_table["ovhdB"]/1000) end
-        if var_table["fpFl"] then set(fpf, var_table["fpFl"]/1000) end
-        if var_table["mpFl"] then set(mpf, var_table["mpFl"]/1000) end
-        if var_table["rpFl"] then set(rpf, var_table["rpFl"]/1000) end
-        if var_table["rpInt"] then set(rp_int, var_table["rpInt"]/1000) end
         if var_table["tableUpR"] then set(table_up_R, var_table["tableUpR"]) end
         if var_table["tableUpL"] then set(table_up_L, var_table["tableUpL"]) end
         if var_table["efbEnabl"] then set(efb_enabled, var_table["efbEnabl"]) end
@@ -2086,6 +2043,21 @@ local start_counter = 0
 local save_counter = 0
 local fileReaded = false
 
+-- 2026-12-08: side panel and engineer panel lights start at 30% (dataref_creator_1.lua), but at zero
+-- when the aircraft is loaded in full daylight. Checked once, at loading only.
+local DAYLIGHT_SUN = 6.0            -- sun higher than this above the horizon (deg) = full daylight
+local sun_pitch_load = globalPropertyf("sim/graphics/scenery/sun_pitch_degrees")
+local lightsChecked = false
+
+-- 2026-12-14: cabin lights at loading (overrides the saved switches, checked once):
+-- dusk/dark = only the side lights + entrance and galley lights on; daylight = all cabin lights off.
+-- Main ceiling and night (duty) lights start off. The EFB buttons work as before afterwards.
+local cabin_sw31 = globalPropertyf("sim/custom/cabin/sw_31")
+local cab_cent_efb = globalPropertyf("sim/custom/cabin/cent_light_efb")
+local cab_side_efb = globalPropertyf("sim/custom/cabin/side_light_efb")
+local cab_stby_efb = globalPropertyf("sim/custom/cabin/stby_light_efb")
+local cabinChecked = false
+
 
 function update()
     
@@ -2094,6 +2066,29 @@ function update()
 	start_counter = start_counter + passed
 	save_counter = save_counter + passed
 	
+
+	-- loaded in full daylight: side panel and engineer panel lights off
+	if start_counter > 2 and not lightsChecked then
+		lightsChecked = true
+		if get(sun_pitch_load) > DAYLIGHT_SUN then
+			set(lpf, 0)
+			set(rpf, 0)
+			set(engf, 0)
+		end
+	end
+
+	-- cabin lights default, once, after the saved state has been read
+	if fileReaded and start_counter > 3 and not cabinChecked then
+		cabinChecked = true
+		local dark = 1
+		if get(sun_pitch_load) > DAYLIGHT_SUN then dark = 0 end
+		set(switch1, 0) set(switch2, 0)                          -- main ceiling lights off
+		set(switch3, dark) set(switch4, dark)                    -- side lights
+		set(switch6, 0) set(cabin_sw31, 0) set(switch9, 0) set(switch10, 0)  -- night (duty) lights off
+		set(switch8, dark)                                       -- entrance lights
+		set(switch7, dark)                                       -- galley light
+		set(cab_cent_efb, 0) set(cab_side_efb, dark) set(cab_stby_efb, 0)  -- EFB buttons match
+	end
 
 	-- read the file once after open ACF
 	if start_counter >2 and not fileReaded then

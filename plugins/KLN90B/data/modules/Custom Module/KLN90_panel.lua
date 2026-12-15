@@ -76,6 +76,17 @@ defineProperty("kln_fail", globalPropertyi("tu154b2/custom/kln90/kln_fail_flag")
 --defineProperty("bus27_volt_left", globalPropertyf("tu154b2/custom/elec/bus27_volt_left")) -- напряжение сети 27
 defineProperty("kln_pow", globalPropertyi("tu154b2/custom/KLN_power"))
 defineProperty("gps_time", globalPropertyf("tu154b2/custom/kln90/kln_time"))
+-- 2026-11-29: active flight plan for the MFD-640 screens (cockpit v1), read in main_panel/mfd640.lua
+-- fpl_n = points in the active list (1 = FROM, 2 = active TO, ...), 0 = no plan; lat/lon in degrees;
+-- fpl_ids = idents separated by "|"; fpl_dist = distance to the active TO, nm. Filled by kln_fpl_export().
+local KLN_FPL_MAX = 40
+local kln_fpl_zero = {}
+for i = 1, KLN_FPL_MAX do kln_fpl_zero[i] = 0 end
+defineProperty("kln_fpl_n", createGlobalPropertyi("tu154b2/custom/kln90/fpl_n", 0))
+defineProperty("kln_fpl_lat", createGlobalPropertyfa("tu154b2/custom/kln90/fpl_lat", kln_fpl_zero))
+defineProperty("kln_fpl_lon", createGlobalPropertyfa("tu154b2/custom/kln90/fpl_lon", kln_fpl_zero))
+defineProperty("kln_fpl_ids", createGlobalPropertys("tu154b2/custom/kln90/fpl_ids", ""))
+defineProperty("kln_fpl_dist", createGlobalPropertyf("tu154b2/custom/kln90/fpl_dist", 0))
 defineProperty("frame_time", globalPropertyf("sim/operation/misc/frame_rate_period")) -- time of frame
 -- Text strings for SmartCopilot sync
 defineProperty("sc_gline_1", globalPropertys("tu154b2/custom/KLN90/gline_1"))
@@ -8551,6 +8562,37 @@ for i=1,3 do collectgarbage() end
 local power_on=0
 local power_154=0
 local power_prev=0
+-- 2026-11-29: export of the active flight plan for the MFD-640 (twice a second)
+local kln_fpl_timer = 0
+local kln_fpl_lat_t, kln_fpl_lon_t = {}, {}
+local function kln_fpl_export()
+	kln_fpl_timer = kln_fpl_timer + (get(frame_time) or 0)
+	if kln_fpl_timer < 0.5 then return end
+	kln_fpl_timer = 0
+	local A = values["activeWPT"]
+	local n = 0
+	local ids = {}
+	if get(power) == 1 and type(A) == "table" and (A["length"] or 0) >= 2 then
+		for i = 1, math.min(A["length"], KLN_FPL_MAX) do
+			local w = A[i]
+			if type(w) ~= "table" or type(w["lat"]) ~= "number" or type(w["lon"]) ~= "number" then break end
+			n = i
+			kln_fpl_lat_t[i] = w["lat"]
+			kln_fpl_lon_t[i] = w["lon"]
+			local id = string.gsub(string.gsub(tostring(w["ident"] or ""), "^%s+", ""), "%s+$", "")
+			if id == "$" then id = "" end
+			ids[i] = id
+		end
+	end
+	if n < 2 then n = 0 end
+	for i = n + 1, KLN_FPL_MAX do kln_fpl_lat_t[i] = 0 kln_fpl_lon_t[i] = 0 end
+	set(kln_fpl_lat, kln_fpl_lat_t)
+	set(kln_fpl_lon, kln_fpl_lon_t)
+	set(kln_fpl_ids, n > 0 and table.concat(ids, "|", 1, n) or "")
+	set(kln_fpl_dist, n > 0 and (tonumber(values["dist"]) or 0) or 0)
+	set(kln_fpl_n, n)
+end
+
 function update()
 	-- checking aircraft power
 	local passd=get(frame_time)
@@ -17931,6 +17973,7 @@ function update()
 		set(sc_bline_6, bline[6])
 		set(sc_bline_7, bline[7])
 		set(sc_cage,cagevisible)
+		pcall(kln_fpl_export) -- 2026-11-29: flight plan for the MFD-640
 	-- set results for Tu154 ABSU
 		if get(power) == 1 then
 			set(kln_course, values["DTK"])

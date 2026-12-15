@@ -41,6 +41,19 @@ local function fullBrightness()
 	end
 end
 
+-- Screen brightness knobs (the small knob on the left shaft of each Kurs-MP unit):
+-- 0..1, 1 = full. Same as the DME knobs (dme_display.lua): driven by click zones in
+-- tu154_cockpit.obj, knobs animated in cockpit_1_RUS.obj. Dims the lit digits and the
+-- comma glow (ils_freq_text.lua); the faint unlit segments keep following daylight.
+ils_bright_l = createGlobalPropertyf("tu154b2/custom/lights/ils_bright_l", 1.0)
+ils_bright_r = createGlobalPropertyf("tu154b2/custom/lights/ils_bright_r", 1.0)
+
+-- Night factor for the painted comma (0 = day, 1 = dark), written by ils_freq_text.lua.
+-- The painted comma mesh in cockpit_front_panel_RUS.obj / cockpit_front_panel_kontur_RUS.obj
+-- hides above 0.5; in the dark the screen draws a soft white comma at the same spot instead
+-- (no cockpit flood light reaches the overhead, so the paint went almost black at night).
+ils_comma_night = createGlobalPropertyf("tu154b2/custom/lights/ils_comma_night", 0.0)
+
 local function powered_1()
 	return get(sd67_on_1) == 1 and get(bus36_volt) > 30 and get(bus115_volt) > 100
 end
@@ -57,7 +70,7 @@ ils_display_r = avionicsDevice {
 	screenClear = true,
 	brightnessCallback = fullBrightness,
 	components = {
-		ils_freq_text { freqHz = nav2_freq_hz, powered = powered_2 }
+		ils_freq_text { freqHz = nav2_freq_hz, powered = powered_2, bright = ils_bright_r, commaNight = ils_comma_night }
 	}
 }
 
@@ -69,6 +82,6 @@ ils_display_l = avionicsDevice {
 	screenClear = true,
 	brightnessCallback = fullBrightness,
 	components = {
-		ils_freq_text { freqHz = nav1_freq_hz, powered = powered_1 }
+		ils_freq_text { freqHz = nav1_freq_hz, powered = powered_1, bright = ils_bright_l, commaNight = ils_comma_night }
 	}
 }

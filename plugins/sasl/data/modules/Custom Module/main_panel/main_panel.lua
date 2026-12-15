@@ -217,11 +217,9 @@ components = {
 	
 	misc_fails {},
 	
-	nav_draw {
-		position = {2067, 1660, 500, 400},
-	},
-	radar_test {
-		position = {1034, 1270, 666, 513},
+	-- 2026-11-29: Universal MFD-640 screens of cockpit v1 (mfd640.lua); the Kontur nav_draw / radar_test are gone
+	mfd640 {
+		position = {0, 0, 2048, 2048},
 	},
 	
 }

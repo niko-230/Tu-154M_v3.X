@@ -155,11 +155,22 @@ defineProperty("l9_0", globalProperty("sim/weapons/Prad[0]")) set(l9_0, 1)  --r
 defineProperty("l9_1", globalProperty("sim/weapons/Prad[1]")) set(l9_1, 0.7)  --g
 defineProperty("l9_2", globalProperty("sim/weapons/Prad[2]")) set(l9_2, 0.5)  --b
 defineProperty("l9_3", globalProperty("sim/weapons/Prad[3]")) set(l9_3, 1)  --alfa
-defineProperty("l9_4", globalProperty("sim/weapons/Prad[4]")) set(l9_4, 30) --size
+defineProperty("l9_4", globalProperty("sim/weapons/Prad[4]")) set(l9_4, 2.5) --size  -- 2026-12-14: was 30 (cabin lights reached the whole aircraft, big FPS cost); Lincoln value
 defineProperty("l9_5", globalProperty("sim/weapons/Prad[5]")) set(l9_5, 1)  --dx
 defineProperty("l9_6", globalProperty("sim/weapons/Prad[6]")) set(l9_6, 0.1)  --dy
 defineProperty("l9_7", globalProperty("sim/weapons/Prad[7]")) set(l9_7, 0)  --dz
 defineProperty("l9_8", globalProperty("sim/weapons/Prad[8]")) set(l9_8, 1)  --width
+
+-- 2026-12-14: cabin main ceiling lights (cent_light1/2 in cockpit_lt.obj): same as Prad but 5 m reach
+defineProperty("l12_0", globalProperty("sim/weapons/Rrad[0]")) set(l12_0, 1)  --r
+defineProperty("l12_1", globalProperty("sim/weapons/Rrad[1]")) set(l12_1, 0.7)  --g
+defineProperty("l12_2", globalProperty("sim/weapons/Rrad[2]")) set(l12_2, 0.5)  --b
+defineProperty("l12_3", globalProperty("sim/weapons/Rrad[3]")) set(l12_3, 1)  --alfa
+defineProperty("l12_4", globalProperty("sim/weapons/Rrad[4]")) set(l12_4, 5)  --size
+defineProperty("l12_5", globalProperty("sim/weapons/Rrad[5]")) set(l12_5, 1)  --dx
+defineProperty("l12_6", globalProperty("sim/weapons/Rrad[6]")) set(l12_6, 0.1)  --dy
+defineProperty("l12_7", globalProperty("sim/weapons/Rrad[7]")) set(l12_7, 0)  --dz
+defineProperty("l12_8", globalProperty("sim/weapons/Rrad[8]")) set(l12_8, 1)  --width
 
 -- свет для передней панели
 defineProperty("l10_0", globalProperty("sim/weapons/V_msc[0]")) set(l10_0, 6)  --r
@@ -178,7 +189,7 @@ defineProperty("l11_0", globalProperty("sim/weapons/Qrad[0]")) set(l11_0, 1)  --
 defineProperty("l11_1", globalProperty("sim/weapons/Qrad[1]")) set(l11_1, 0.7)  --g
 defineProperty("l11_2", globalProperty("sim/weapons/Qrad[2]")) set(l11_2, 0.35)  --b
 defineProperty("l11_3", globalProperty("sim/weapons/Qrad[3]")) set(l11_3, 0)  --alfa
-defineProperty("l11_4", globalProperty("sim/weapons/Qrad[4]")) set(l11_4, 15) --size
+defineProperty("l11_4", globalProperty("sim/weapons/Qrad[4]")) set(l11_4, 2.5) --size  -- 2026-12-14: was 15; Lincoln value
 defineProperty("l11_5", globalProperty("sim/weapons/Qrad[5]")) set(l11_5, 1)  --dx
 defineProperty("l11_6", globalProperty("sim/weapons/Qrad[6]")) set(l11_6, 0.1)  --dy
 defineProperty("l11_7", globalProperty("sim/weapons/Qrad[7]")) set(l11_7, 0)  --dz
@@ -256,6 +267,31 @@ local toilet_use_timer = 60
 
 
 
+-- Groza control panel on the front panel (Groza_Glass.obj): its lit labels follow the
+-- middle front panel light knob, but only at dusk/night (hidden in daylight)
+local rls_panel_lit = createGlobalPropertyf("tu154b2/custom/lights/rls_panel_lit", 0)
+local sun_pitch_rls = globalPropertyf("sim/graphics/scenery/sun_pitch_degrees")
+
+-- 2026-12-02 FPS: the instrument spill lights in objects/azs_panels.obj now exist once per position
+-- (instead of 10 copies, one per knob step). Each knob dims its lights through its own
+-- instrument_brightness_ratio channel, with the same 10 steps as before (power gating stays in the object).
+local inst_sp_channels = {
+	{ globalProperty("sim/cockpit2/switches/instrument_brightness_ratio[2]"), globalProperty("tu154b2/custom/lights/left_panel_int_set"), 1 },
+	{ globalProperty("sim/cockpit2/switches/instrument_brightness_ratio[3]"), globalProperty("tu154b2/custom/lights/mid_right_panel_int_set"), 1 },
+	{ globalProperty("sim/cockpit2/switches/instrument_brightness_ratio[5]"), globalProperty("tu154b2/custom/lights/right_panel_int_set"), 1 },
+	{ globalProperty("sim/cockpit2/switches/instrument_brightness_ratio[6]"), globalProperty("tu154b2/custom/switchers/airbleed/ground_cond_on_cap"), 1 },
+	{ globalProperty("sim/cockpit2/switches/instrument_brightness_ratio[7]"), globalProperty("tu154b2/custom/switchers/airbleed/skv_faster_work_cap"), 1 },
+	{ globalProperty("sim/cockpit2/switches/instrument_brightness_ratio[8]"), globalProperty("tu154b2/custom/lights/km_panel_flood_set"), 0.1 },
+}
+
+local function inst_sp_update()
+	for _, c in ipairs(inst_sp_channels) do
+		local step = math.ceil(get(c[2]) / c[3] - 0.001)
+		if step < 0 then step = 0 elseif step > 10 then step = 10 end
+		set(c[1], step / 10)
+	end
+end
+
 function update()
 
 local passed = get(frame_time)
@@ -283,6 +319,8 @@ set(right_panel_int, right_pan_int * 0.1)
 
 local mid_pan_int = get(mid_right_panel_int_set) * light_coef_115
 set(mid_right_panel_int, mid_pan_int * 0.1)
+local rls_night = math.max(0, math.min(1, (6 - get(sun_pitch_rls)) / 10)) -- 0 with the sun above +6 deg, full below -4 deg
+set(rls_panel_lit, mid_pan_int * 0.1 * rls_night)
 
 local ovhd_pan_int = get(ovhd_panel_int_set) * light_coef_115
 set(ovhd_panel_int, ovhd_pan_int * 0.1)
@@ -346,6 +384,7 @@ set(default_pedestal_flood, interpolate(bright_tbl, pedestal_flood) * non_HDR)
 --end
  
 set(l9_3, light_coef_27)
+set(l12_3, light_coef_27)
 set(l11_3, light_coef_27/8)
 
 -- cabin signs
@@ -381,5 +420,7 @@ set(cockpit_light_cc_left, current_27 * get(bus27_volt_left) / 58)
 set(cockpit_light_cc_right, current_27 * get(bus27_volt_right) / 58)
 
 
+
+inst_sp_update() -- 2026-12-02 FPS: azs_panels.obj instrument spill light brightness
 
 end

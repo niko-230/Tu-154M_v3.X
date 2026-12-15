@@ -69,36 +69,36 @@ LIGHT_SPILL_CUSTOM    0.0 -0.6 -8.20215 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cab
 ANIM_end
 ANIM_begin
 ANIM_hide 0.000000 0.000000 sim/custom/cabin/cent_light1
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -16.6241 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -15.9068 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -15.1924 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -14.4717 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -13.7525 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -13.0333 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -12.3115 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -11.5968 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -10.8793 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -10.1567 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -9.43929 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -16.6241 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -15.9068 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -15.1924 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -14.4717 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -13.7525 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -13.0333 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -12.3115 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -11.5968 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -10.8793 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -10.1567 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -9.43929 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
 ANIM_end
 ANIM_begin
 ANIM_hide 0.000000 0.000000 sim/custom/cabin/cent_light2
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -5.66095 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -4.94364 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -4.22919 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -3.50851 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -2.78936 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -2.07009 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -1.34835 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 -0.63366 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 0.08388 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 0.80649 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 1.52363 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 2.2452 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 2.96667 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 3.68608 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 4.40251 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
-LIGHT_SPILL_CUSTOM    0.0 -0.6 5.12005 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -5.66095 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -4.94364 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -4.22919 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -3.50851 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -2.78936 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -2.07009 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -1.34835 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 -0.63366 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 0.08388 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 0.80649 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 1.52363 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 2.2452 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 2.96667 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 3.68608 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 4.40251 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
+LIGHT_SPILL_CUSTOM    0.0 -0.6 5.12005 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
 ANIM_end
 ANIM_begin
 ANIM_hide 0.000000 0.000000 sim/custom/cabin/side_light1

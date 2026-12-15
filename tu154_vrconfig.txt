@@ -337,9 +337,9 @@ BEGIN_MANIP drag_axis tu154b2/custom/switchers/console/rls_mode
 	ACTION axis_knob 0 4 1 tu154b2/custom/switchers/console/rls_mode
 	DEG_PER_ACTION 30
 END_MANIP
-BEGIN_MANIP drag_axis tu154b2/custom/switchers/console/rls_distance
-	ACTION axis_knob 2 6 1 tu154b2/custom/switchers/console/rls_distance
-	DEG_PER_ACTION 30
+BEGIN_MANIP drag_axis tu154b2/custom/switchers/console/rls_scale
+	ACTION axis_knob 0 1 0.05 tu154b2/custom/switchers/console/rls_scale
+	DEG_PER_ACTION 10
 END_MANIP
 BEGIN_MANIP drag_axis tu154b2/custom/switchers/console/rls_contr
 	ACTION axis_knob 0 1 0.1 tu154b2/custom/switchers/console/rls_contr

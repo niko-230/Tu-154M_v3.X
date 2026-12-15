@@ -26,6 +26,7 @@ simDR_dt = find_dataref("tu154b2/custom/time/frame_time")
 simDR_altitude = find_dataref("sim/flightmodel2/position/pressure_altitude")
 simDR_xpdr_rply = find_dataref("sim/cockpit/radios/transponder_light")
 T154_kontur_90th = find_dataref("sim/custom/b2/kontur_90th")
+T154_kontur_on = find_dataref("tu154b2/custom/b2/kontur_on")   -- 2026-11-29: 1 = cockpit v1 (MFD-640 + v1 TCAS control panel)
 
 simDR_1000_up	= find_command("sim/radios/transponder_1000_up")
 simDR_1000_dn	= find_command("sim/radios/transponder_1000_down")
@@ -607,6 +608,11 @@ function tcas()
     else
         tcas_pwr = 0
     end
+    -- 2026-11-29: cockpit v1: its TCAS control panel has no display power button, so the display is
+    -- on whenever the transponder has power (27 V and the overhead transponder switch)
+    if T154_kontur_on == 1 then
+        if bus27 > 0 and simDR_tra67 > 0 then tcas_pwr = 1 else tcas_pwr = 0 end
+    end
     
 
     if tcas_pwr < 1 then 
@@ -617,10 +623,13 @@ function tcas()
     end
     
 
+    -- 2026-11-29: in cockpit v1 the TCAS mode knob of the v1 control panel sets tcas_mode itself
+    if T154_kontur_on ~= 1 then
     if mode < 3 then
        simDR_tcas_sw_mod = mode
     else
        simDR_tcas_sw_mod = mode -1
+    end
     end
     if SC_master~=1 then
 		if mode == -1 and tcas_test_start < 1 then
@@ -643,8 +652,18 @@ function tcas()
 		if simDR_tcas_disp_mod < 100 then
 			simDR_fid=string.format(char_arr[flt_nmb_1]..char_arr[flt_nmb_2]..char_arr[flt_nmb_3]..char_arr[flt_nmb_4]..char_arr[flt_nmb_5]..char_arr[flt_nmb_6]..char_arr[flt_nmb_7])
 			if simDR_tcas_disp_mod > -1 then
+				if T154_kontur_on == 1 then
+					-- 2026-11-29: cockpit v1: the v1 panel knobs set the X-Plane code (mfd640.lua);
+					-- keep this head's digits in step so cockpit v2 continues with the same code
+					code = simDR_sqwk
+					sqwk_1000 = math.floor(code*0.001)
+					sqwk_0100 = math.floor(code*0.01)-sqwk_1000*10
+					sqwk_0010 = math.floor(code*0.1)-sqwk_1000*100-sqwk_0100*10
+					sqwk_0001 = code-sqwk_1000*1000-sqwk_0100*100-sqwk_0010*10
+				else
 				code = sqwk_1000*1000+sqwk_0100*100+sqwk_0010*10+sqwk_0001
 				simDR_sqwk = code
+				end
 			end
 				
 			if xpdr_fail>0 or select12>0 then

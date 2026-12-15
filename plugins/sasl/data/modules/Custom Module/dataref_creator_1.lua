@@ -84,19 +84,19 @@ createGlobalPropertyi("tu154b2/custom/switchers/spu_3_source", 0) -- перек�
 createGlobalPropertyi("tu154b2/custom/switchers/spu_4_power", 1) -- переключатель питания на СПУ БИ
 createGlobalPropertyi("tu154b2/custom/switchers/spu_4_mode", 0) -- переключатель режимов на СПУ БИ
 createGlobalPropertyi("tu154b2/custom/switchers/spu_4_source", 0) -- переключатель источников на СПУ БИ
-createGlobalPropertyi("tu154b2/custom/lights/mid_left_panel_int_set", 3) -- регулятор встроенного освещения передней панели КВС
-createGlobalPropertyi("tu154b2/custom/lights/left_panel_int_set", 3) -- регулятор встроенного освещения левой панели
-createGlobalPropertyi("tu154b2/custom/lights/right_panel_int_set", 3) -- регулятор встроенного освещения правой панели
-createGlobalPropertyi("tu154b2/custom/lights/mid_right_panel_int_set", 3) -- регулятор встроенного освещения передней панели 2П
-createGlobalPropertyi("tu154b2/custom/lights/ovhd_panel_int_set", 3) -- регулятор встроенного освещения верхней панели
+createGlobalPropertyi("tu154b2/custom/lights/mid_left_panel_int_set", 0) -- регулятор встроенного освещения передней панели КВС
+createGlobalPropertyi("tu154b2/custom/lights/left_panel_int_set", 0) -- регулятор встроенного освещения левой панели
+createGlobalPropertyi("tu154b2/custom/lights/right_panel_int_set", 0) -- регулятор встроенного освещения правой панели
+createGlobalPropertyi("tu154b2/custom/lights/mid_right_panel_int_set", 0) -- регулятор встроенного освещения передней панели 2П
+createGlobalPropertyi("tu154b2/custom/lights/ovhd_panel_int_set", 0) -- регулятор встроенного освещения верхней панели
 createGlobalPropertyf("tu154b2/custom/lights/left_panel_flood_set", 0.3) -- регулятор яркости заливающего света левой панели
 createGlobalPropertyf("tu154b2/custom/lights/right_panel_flood_set", 0.3) -- регулятор яркости заливающего света правой панели
-createGlobalPropertyf("tu154b2/custom/lights/mid_panel_flood_set", 0.3) -- регулятор яркости заливающего света центральной панели
-createGlobalPropertyf("tu154b2/custom/lights/front_panel_flood_set", 0.3) -- регулятор яркости заливающего света передней панели
-createGlobalPropertyf("tu154b2/custom/lights/ovhd_front_panel_flood_set", 0.3) -- регулятор яркости заливающего света передней части оверхеда
-createGlobalPropertyf("tu154b2/custom/lights/ovhd_back_panel_flood_set", 0.3) -- регулятор яркости заливающего света заднией части оверхеда
+createGlobalPropertyf("tu154b2/custom/lights/mid_panel_flood_set", 0) -- регулятор яркости заливающего света центральной панели
+createGlobalPropertyf("tu154b2/custom/lights/front_panel_flood_set", 0) -- регулятор яркости заливающего света передней панели
+createGlobalPropertyf("tu154b2/custom/lights/ovhd_front_panel_flood_set", 0) -- регулятор яркости заливающего света передней части оверхеда
+createGlobalPropertyf("tu154b2/custom/lights/ovhd_back_panel_flood_set", 0) -- регулятор яркости заливающего света заднией части оверхеда
 createGlobalPropertyf("tu154b2/custom/lights/eng_panel_flood_set", 0.3) -- регулятор яркости освещения панели БИ
-createGlobalPropertyf("tu154b2/custom/lights/km_panel_flood_set", 0.3) -- регулятор яркости освещения панели КМ
+createGlobalPropertyf("tu154b2/custom/lights/km_panel_flood_set", 0) -- регулятор яркости освещения панели КМ
 createGlobalPropertyi("tu154b2/custom/lights/cabinl_flood_set", 0) -- выключатель освещения кабины
 createGlobalPropertyi("tu154b2/custom/lights/azs_panel_flood_set", 0) -- выключатель освещения панели АЗС
 createGlobalPropertyi("tu154b2/custom/lights/day_night_set", 0) -- переключатель день - ночь. 0 - день, 1 - ночь. приглушает яркость сигнальных ламп.
@@ -826,6 +826,13 @@ createGlobalPropertyi("tu154b2/custom/switchers/console/rls_distance", 4) -- д�
 createGlobalPropertyf("tu154b2/custom/switchers/console/rls_brt", 1) -- яркость РЛС
 createGlobalPropertyf("tu154b2/custom/switchers/console/rls_contr", 1) -- контраст РЛС
 createGlobalPropertyf("tu154b2/custom/switchers/console/rls_signs", 1) -- яркость меток РЛС
+createGlobalPropertyf("tu154b2/custom/switchers/console/rls_scale", 0) -- МАСШТАБ КМ ГР452, плавно 0..1 = 10..375 км (cockpit v2)
+createGlobalPropertyf("tu154b2/custom/switchers/console/rls_brt_2", 1) -- яркость индикатора РЛС 2/П
+createGlobalPropertyf("tu154b2/custom/switchers/console/rls_contr_2", 1) -- контраст индикатора РЛС 2/П
+createGlobalPropertyf("tu154b2/custom/switchers/console/rls_signs_2", 1) -- яркость меток индикатора РЛС 2/П
+createGlobalPropertyf("tu154b2/custom/lights/small/rls_lamp_ground", 0) -- лампа ЗЕМЛЯ ГР452
+createGlobalPropertyf("tu154b2/custom/lights/small/rls_lamp_kontur", 0) -- лампа КОНТУР ГР452
+createGlobalPropertyf("tu154b2/custom/lights/small/rls_lamp_contr", 0) -- лампа КОНТР ГР452
 createGlobalPropertyi("tu154b2/custom/switchers/console/absu_zpu_sel", 0) -- переключатель ЗПУ. лев - прав
 createGlobalPropertyi("tu154b2/custom/switchers/console/absu_nav_on", 1) -- стрелки навигация
 createGlobalPropertyi("tu154b2/custom/switchers/console/absu_landing_on", 0) -- стрелки посадка

@@ -8,6 +8,61 @@ defineProperty("rsbn_control_distance", globalPropertyi("tu154b2/custom/buttons/
 defineProperty("rsbn_ch_ten", globalPropertyi("tu154b2/custom/buttons/ovhd/rsbn_ch_ten")) -- установки десятков канала
 defineProperty("rsbn_ch_one", globalPropertyi("tu154b2/custom/buttons/ovhd/rsbn_ch_one")) -- установки единиц канала
 
+-- 2026-12-12 (user): M donor RSBN channel panel in cockpit v1, КАНАЛ knob exactly as M
+-- (M plugins/xtlua/init/scripts/T154.rsbn/T154.rsbn.lua, rsbn_l/rsbn_r handlers):
+--   click: channel -1 / +1, knob turned to -1 / +1 (tu154b2/custom/rsbn/channel_change) while held,
+--   held > 0.3 s: -1 / +1 every frame, held > 2 s: -5 / +5 every frame, release: knob back to 0.
+--   Down only while the channel is above 0; up has no limit (M). Channel is never below 0.
+-- The channel lives in the tens/ones settings the RSBN logic reads (channel = tens * 10 + ones).
+local rsbn_channel_change = createGlobalPropertyf("tu154b2/custom/rsbn/channel_change", 0)
+local rsbn_run_time = globalPropertyf("sim/time/total_running_time_sec")
+local function rsbn_channel_add(d)
+	local ch = get(rsbn_ch_ten) * 10 + get(rsbn_ch_one) + d
+	if ch < 0 then ch = 0 end
+	set(rsbn_ch_ten, math.floor(ch / 10))
+	set(rsbn_ch_one, ch % 10)
+end
+local function rsbn_channel_now() return get(rsbn_ch_ten) * 10 + get(rsbn_ch_one) end
+local rsbn_l_start, rsbn_r_start = 0, 0
+local function rsbn_l_handler(phase)
+	if phase == 0 then
+		rsbn_l_start = get(rsbn_run_time)
+		if rsbn_channel_now() > 0 then
+			rsbn_channel_add(-1)
+			set(rsbn_channel_change, -1)
+		end
+	elseif phase == 1 then
+		local duration = get(rsbn_run_time) - rsbn_l_start
+		if duration > 0.3 then
+			if rsbn_channel_now() > 0 then rsbn_channel_add(-1) end
+			if duration > 2 then
+				if rsbn_channel_now() > 0 then rsbn_channel_add(-5) end
+			end
+		end
+	elseif phase == 2 then
+		set(rsbn_channel_change, 0)
+	end
+	return 0
+end
+local function rsbn_r_handler(phase)
+	if phase == 0 then
+		rsbn_r_start = get(rsbn_run_time)
+		rsbn_channel_add(1)
+		set(rsbn_channel_change, 1)
+	elseif phase == 1 then
+		local duration = get(rsbn_run_time) - rsbn_r_start
+		if duration > 0.3 then rsbn_channel_add(1) end
+		if duration > 2 then rsbn_channel_add(5) end
+	elseif phase == 2 then
+		set(rsbn_channel_change, 0)
+	end
+	return 0
+end
+local rsbn_cmd_l = sasl.createCommand("rsbn/channel_l", "RSBN channel down")
+local rsbn_cmd_r = sasl.createCommand("rsbn/channel_r", "RSBN channel up")
+sasl.registerCommandHandler(rsbn_cmd_l, 0, rsbn_l_handler)
+sasl.registerCommandHandler(rsbn_cmd_r, 0, rsbn_r_handler)
+
 
 defineProperty("rsbn_on", globalPropertyi("tu154b2/custom/switchers/ovhd/rsbn_on")) -- питание РСБН
 defineProperty("rsbn_recon", globalPropertyi("tu154b2/custom/switchers/ovhd/rsbn_recon")) -- опознавание РСБН

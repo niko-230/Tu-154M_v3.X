@@ -10225,7 +10225,13 @@ TRIS 414 120
 ATTR_light_level_reset
 TRIS 534 759
 TRIS 1353 3
-TRIS 1677 18132
+TRIS 1677 2016
+# 2026-11-30 (user): 4 bolts around the dark round spot removed in v1 (shown in v2 only)
+ANIM_begin
+ANIM_hide 1 1 tu154b2/custom/b2/kontur_on
+TRIS 3693 1344
+ANIM_end
+TRIS 5037 14772
 # --- pedestal widened like LincolnCFCruz/TU-154M-CE (plate, side walls, left trim-switch housing) ---
 TRIS 26259 138
 TRIS 20577 5259

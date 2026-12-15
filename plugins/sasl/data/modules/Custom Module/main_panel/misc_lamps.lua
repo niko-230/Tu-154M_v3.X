@@ -84,6 +84,12 @@ defineProperty("rel_pitot2", globalPropertyi("sim/operation/failures/rel_pitot2"
 -- KLN
 defineProperty("WPTalert", globalPropertyi("custom/KLN90/WPT"))
 defineProperty("MSGalert", globalProperty("custom/KLN90/MSG"))
+-- 2026-11-29: WPT lamp for the UNS too. НВУ/СНС switch: 0 = НВУ (UNS = X-Plane FMS), 1 = СНС (KLN)
+defineProperty("nav_select", globalPropertyi("tu154b2/custom/switchers/nav_select"))
+local wpt_alert_out = createGlobalPropertyi("tu154b2/custom/nav/wpt_alert", 0) -- 1 = approaching the active waypoint (MFD-640 route blink)
+local uns_gs = globalPropertyf("sim/flightmodel/position/groundspeed")
+local uns_lat = globalPropertyd("sim/flightmodel/position/latitude")
+local uns_lon = globalPropertyd("sim/flightmodel/position/longitude")
 -- GNS
 defineProperty("has_gns", globalPropertyi("tu154b2/custom/anim/show_gns"))
 defineProperty("gns_ind", globalPropertyf("sim/cockpit/gps/destination_index"))
@@ -150,6 +156,48 @@ local MSG_counter = 0
 local MSG_lit = 0
 
 local TO_notReadyAct = 0
+
+-- 2026-11-29: UNS waypoint alert, as the KLN does it: on from 36 s before the active waypoint
+-- until X-Plane switches to the next one (or the aircraft moves away from it again)
+local uns_dest, uns_alert, uns_done, uns_min, uns_timer = -1, 0, false, 1e9, 0
+local uns_on = nil
+local uns_on_tries = 0
+local function unsPowered()
+	if not uns_on and uns_on_tries < 30 then
+		uns_on_tries = uns_on_tries + 1
+		local ok1, p1 = pcall(globalPropertyf, "sim/custom/uns1_on")
+		local ok2, p2 = pcall(globalPropertyf, "sim/custom/uns2_on")
+		if ok1 and p1 and ok2 and p2 and pcall(get, p1) then uns_on = { p1, p2 } end
+	end
+	if not uns_on then return true end
+	return get(uns_on[1]) > 0 or get(uns_on[2]) > 0
+end
+local function unsWptAlert(passed)
+	uns_timer = uns_timer + passed
+	if uns_timer < 0.25 then return uns_alert end
+	uns_timer = 0
+	local ok, dest = pcall(sasl.getDestinationFMSEntry)
+	local n = sasl.countFMSEntries() or 0
+	if not ok or type(dest) ~= "number" or dest < 0 or n < 2 or not unsPowered() then
+		uns_alert, uns_dest = 0, -1
+		return 0
+	end
+	if dest ~= uns_dest then uns_dest, uns_alert, uns_done, uns_min = dest, 0, false, 1e9 end
+	local _, _, _, _, la, lo = sasl.getFMSEntryInfo(dest)
+	if not la or not lo or (la == 0 and lo == 0) then uns_alert = 0 return 0 end
+	local p1, p2 = math.rad(get(uns_lat)), math.rad(la)
+	local dl = math.rad(lo - get(uns_lon))
+	local a = math.sin((p2 - p1) / 2) ^ 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ^ 2
+	local d = 2 * math.asin(math.min(1, math.sqrt(a))) * 3440.065 -- NM
+	local gs = get(uns_gs) * 1.943844                              -- kt
+	if uns_alert == 0 then
+		if not uns_done and gs > 30 and d / gs * 3600 <= 36 then uns_alert, uns_min = 1, d end
+	else
+		if d < uns_min then uns_min = d
+		elseif d > uns_min + 0.3 then uns_alert, uns_done = 0, true end
+	end
+	return uns_alert
+end
 
 
 function update()
@@ -257,8 +305,10 @@ function update()
 	if get(has_gns)==1 then
 		WP_alert=bool2int(get(gns_ind)~=-1 and get(gns_wp_time)<0.3 and get(gns_wp_time)~=0)
 	else
-		WP_alert=get(WPTalert)
+		-- 2026-11-29: the lamp follows the НВУ/СНС switch: СНС = KLN alert, НВУ = UNS alert
+		if get(nav_select) == 1 then WP_alert = get(WPTalert) else WP_alert = unsWptAlert(passed) end
 	end
+	set(wpt_alert_out, WP_alert)
 	if WP_alert == 1 then
 		WPT_counter = WPT_counter + passed
 		if WPT_counter > 0.3 then 

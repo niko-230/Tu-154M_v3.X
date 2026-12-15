@@ -303,7 +303,7 @@ local function switchers()
 	end	
 	changes_top_left_last = changes_top_left
 	
-	local changes_top_mid = pkp_left_on_sw + pkp_right_on_sw + mgv_contr_sw + tks_on_1_sw + tks_on_2_sw + tks_heat_sw + rv5_1_on_sw + rv5_2_on_sw + vhf_1_on_sw + vhf_2_on_sw + get(vhf_3) + stabil_ga_main_sw + stabil_ga_reserv_sw + tks_corr_1_sw + tks_corr_2_sw + sau_stu_on_sw + bkk_on_sw + rsbn_on_sw + rsbn_recon_sw + get(groz_1) + get(groz_2)
+	local changes_top_mid = pkp_left_on_sw + pkp_right_on_sw + mgv_contr_sw + tks_on_1_sw + tks_on_2_sw + tks_heat_sw + rv5_1_on_sw + rv5_2_on_sw + vhf_1_on_sw + vhf_2_on_sw + get(vhf_3) + stabil_ga_main_sw + stabil_ga_reserv_sw + tks_corr_1_sw + tks_corr_2_sw + sau_stu_on_sw + bkk_on_sw + rsbn_on_sw + rsbn_recon_sw + (get(groz_1) + get(groz_2)) * kont -- v2: these two toggles sit on the Groza panel
 	if changes_top_mid_last ~= changes_top_mid then
 		local z_pos=get(pilot_Z)
 		local x_pos=get(pilot_X)

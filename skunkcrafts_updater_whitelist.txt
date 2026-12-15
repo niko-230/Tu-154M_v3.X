@@ -1,5 +1,5 @@
 AviTab.json|1925732311
-KLNconfig.txt|4193424204
+KLNconfig.txt|1794991614
 README.md|1108412363
 airfoils/NACA 0009 (symmetrical).afl|3143184736
 airfoils/hstab.afl|1427296503
@@ -9,10 +9,6 @@ airfoils/wing_mod.afl|2994963053
 airfoils/wing_orig.afl|2361956735
 airfoils/wing_tip.afl|3602086378
 airfoils/wing_tip_orig.afl|1296979795
-black_box/03_11_26_000.bbox|3800067533
-black_box/10_11_26_000.bbox|2085348038
-black_box/14_11_26_000.bbox|1498640323
-black_box/15_11_26_000.bbox|2737090920
 cockpit/-PANELS-/Panel.png|1294082873
 cockpit/EFIS/EFIS maps/map_s_HM-1.png|746417493
 cockpit/EFIS/EFIS maps/map_s_HM-2.png|2086776577
@@ -1175,14 +1171,16 @@ cockpit_3d/generic/VBE2A/bg_M-1.png|213357545
 cockpit_3d/generic/VBE2A/bg_M.png|2920166466
 cockpit_3d/radios/GPS FMS/CDU739_screen.png|1299186924
 cockpit_3d/radios/GPS FMS/Garmin_530_screen.png|3016776006
-docs/ENG limitations.pdf|519159654
-docs/ENG tech-manual.pdf|4267685267
-docs/RUS limitations.pdf|1963919993
-docs/Readme.pdf|2930580346
-docs/Readme_rus.pdf|1431036751
-docs/Tu-154M Project Tupolev English Manual.pdf|3868996087
-docs/Tu-154M_practical aerodynamic_Russian - 1997.pdf|2781953952
-docs/Tu-154_readme_B2.pdf|3500407410
+docs/ENG/ENG limitations.pdf|519159654
+docs/ENG/ENG tech-manual.pdf|4267685267
+docs/ENG/Readme.pdf|2930580346
+docs/ENG/Tu-154M Project Tupolev English Manual.pdf|3868996087
+docs/KLN 90B Manual.pdf|1778708671
+docs/RUS/RUS limitations.pdf|1963919993
+docs/RUS/Readme_rus.pdf|1431036751
+docs/RUS/Tu-154M_practical aerodynamic_Russian - 1997.pdf|2781953952
+docs/RUS/Tu-154_readme_B2.pdf|3500407410
+docs/RUS/tu154 rle_test absu.pdf|1010454748
 docs/UNS-1_FMS_Operations_Manual_Tu-154M_v3.pdf|4156606775
 docs/real_docs/RUS RLE/Papka_1/Tu-154M_RLE_r1.pdf|1553212767
 docs/real_docs/RUS RLE/Papka_1/Tu-154M_RLE_r2.pdf|1717850104
@@ -1195,7 +1193,6 @@ docs/real_docs/RUS RLE/Papka_2/Tu-154M_RLE_r8.pdf|828607541
 docs/real_docs/RUS RLE/Papka_2/Tu-154M_RLE_r9.pdf|2864089717
 docs/real_docs/Tu-154M Flight Manual Book 1.pdf|2957798491
 docs/real_docs/Tu-154M Flight Manual Book 2.pdf|1154430057
-docs/tu154 rle_test absu.pdf|1010454748
 fmod/GUIDs.txt|684579397
 fmod/Master Bank.bank|3599197065
 fmod/Master Bank.strings.bank|1091576901
@@ -1217,23 +1214,16 @@ liveries/alrosa/objects/wings.png|3616749028
 liveries/alrosa/tu154_icon11.png|716440096
 liveries/alrosa/tu154_icon11_thumb.png|365540813
 mag_dec.dat|272610606
-objects/Cabin_Rain.png|1914850632
-objects/Cabin_Rain_Left.png|1914850632
-objects/Cabin_Rain_thermal.png|3705429068
-objects/Cockpit_glass_in.png|1914850632
 objects/Cockpit_glass_out.obj|317125254
 objects/Cockpit_glass_out.png|4091374038
-objects/Door_Right_Rain.png|1914850632
 objects/Floor.png|3355269007
 objects/Floor_LIT.png|1208099769
-objects/Groza_Glass.obj|1624590522
-objects/Groza_Glass.png|2055858894
+objects/Groza_Glass.obj|1648416491
+objects/Groza_Glass.png|470618212
+objects/Groza_Glass_LIT.png|959309481
+objects/Groza_Glass_NML.png|978790024
 objects/Ipad.png|3813904688
 objects/Ipad_NML.png|814613966
-objects/Planchet.obj|1753571807
-objects/Planchet.png|4271953549
-objects/Planchet_LIT.png|4212555587
-objects/Planchet_NML.png|4130529678
 objects/antenna.obj|3100674355
 objects/antenna.png|1731289868
 objects/antenna_NML.png|891662323
@@ -1243,85 +1233,78 @@ objects/aux_stuff_1.obj|2946357041
 objects/aux_stuff_1.png|1706899284
 objects/azs_panel.png|3950294998
 objects/azs_panel_LIT.png|47489282
-objects/azs_panels.obj|2951707834
+objects/azs_panels.obj|18582109
 objects/cabin_glass_out.obj|2272218505
-objects/cockpit_1.obj|875589475
-objects/cockpit_1.png|2779735781
-objects/cockpit_1_NML.png|4001591915
-objects/cockpit_1_RUS.obj|45476479
-objects/cockpit_1_RUS.png|1902100043
-objects/cockpit_1_RUS_LIT.png|400197713
-objects/cockpit_1_RUS_NML.png|3174991367
-objects/cockpit_2.obj|2368475654
+objects/cockpit_1_RUS.obj|2754854256
+objects/cockpit_1_RUS.png|3551912759
+objects/cockpit_1_RUS_LIT.png|1587884899
+objects/cockpit_1_RUS_NML.png|1862851333
+objects/cockpit_2.obj|3103208711
 objects/cockpit_2.png|1681218525
 objects/cockpit_2_LIT.png|4024883899
-objects/cockpit_center_panel.obj|3141048619
-objects/cockpit_center_panel_RUS.obj|720385204
+objects/cockpit_center_panel_RUS.obj|3589917240
 objects/cockpit_center_panel_RUS.png|1254855941
 objects/cockpit_center_panel_RUS_LIT.png|1082739747
 objects/cockpit_center_panel_RUS_NML.png|2323546716
 objects/cockpit_center_panel_blend_RUS.obj|411836873
-objects/cockpit_center_panel_v1_RUS.obj|2467398377
-objects/cockpit_center_panel_v1_RUS.png|1387117545
+objects/cockpit_center_panel_v1_RUS.obj|155365970
+objects/cockpit_center_panel_v1_RUS.png|2559118203
 objects/cockpit_center_panel_v1_RUS_LIT.png|726238536
 objects/cockpit_center_panel_v1_RUS_NML.png|3109606282
-objects/cockpit_chairs.obj|1375242585
-objects/cockpit_chairs.png|2650470757
+objects/cockpit_chairs.obj|616143344
+objects/cockpit_chairs.png|3056830649
 objects/cockpit_chairs_NML.png|3721951477
-objects/cockpit_details.obj|549426928
-objects/cockpit_details.png|3761200128
-objects/cockpit_details_NML.png|856661332
-objects/cockpit_eng_gauges_M_RUS.obj|2907617150
+objects/cockpit_details.obj|1273864771
+objects/cockpit_details.png|3072900088
+objects/cockpit_details_NML.png|548128640
+objects/cockpit_eng_gauges_M_RUS.obj|2337407399
 objects/cockpit_eng_gauges_M_RUS.png|269186567
 objects/cockpit_eng_gauges_M_RUS_LIT.png|152528651
-objects/cockpit_eng_glass_M_RUS.obj|1422761134
+objects/cockpit_eng_glass_M_RUS.obj|2394514560
 objects/cockpit_eng_glass_M_RUS.png|1651003390
-objects/cockpit_eng_lamps_M_RUS.obj|3721026855
+objects/cockpit_eng_lamps_M_RUS.obj|1792158225
 objects/cockpit_eng_lamps_M_RUS.png|616195820
 objects/cockpit_eng_lamps_M_RUS_LIT.png|1003470634
-objects/cockpit_eng_misc_M_RUS.obj|2012170107
+objects/cockpit_eng_misc_M_RUS.obj|1196545497
 objects/cockpit_eng_misc_M_RUS.png|589611043
 objects/cockpit_eng_misc_M_RUS_LIT.png|603628597
-objects/cockpit_eng_panel_RUS.obj|3468960347
-objects/cockpit_eng_panel_RUS.png|2865374119
+objects/cockpit_eng_panel_RUS.obj|3485758552
+objects/cockpit_eng_panel_RUS.png|3842404918
 objects/cockpit_eng_panel_RUS_LIT.png|2981392672
-objects/cockpit_eng_shell_M_RUS.obj|373824713
-objects/cockpit_eng_shell_M_RUS.png|388545710
+objects/cockpit_eng_shell_M_RUS.obj|3454895388
+objects/cockpit_eng_shell_M_RUS.png|1236957517
 objects/cockpit_eng_shell_M_RUS_LIT.png|3350826163
 objects/cockpit_eng_stp_B_RUS.obj|2600002560
-objects/cockpit_front_panel_RUS.obj|3599546477
-objects/cockpit_front_panel_RUS.png|3695919049
-objects/cockpit_front_panel_RUS_LIT.png|3246139668
-objects/cockpit_front_panel_RUS_NML.png|1152811260
-objects/cockpit_front_panel_blend_RUS.obj|2093338815
-objects/cockpit_front_panel_kontur_RUS.obj|389578925
-objects/cockpit_front_panel_kontur_RUS.png|410859158
+objects/cockpit_front_panel_RUS.obj|1989115315
+objects/cockpit_front_panel_RUS.png|3009541164
+objects/cockpit_front_panel_RUS_LIT.png|3211354796
+objects/cockpit_front_panel_RUS_NML.png|1862732618
+objects/cockpit_front_panel_blend_RUS.obj|3815429449
+objects/cockpit_front_panel_kontur_RUS.obj|3890997875
+objects/cockpit_front_panel_kontur_RUS.png|3474272359
 objects/cockpit_front_panel_kontur_RUS_NML.png|3697007778
-objects/cockpit_glass.obj|443533294
-objects/cockpit_glass.png|3901994029
+objects/cockpit_glass.obj|1007161769
+objects/cockpit_glass.png|4255432362
 objects/cockpit_glass_LIT.png|1291223038
-objects/cockpit_glass_NML.png|1150728792
-objects/cockpit_lamps_RUS.obj|3878544714
-objects/cockpit_lamps_RUS.png|1998942280
-objects/cockpit_lamps_RUS_LIT.png|3723819279
-objects/cockpit_lamps_v1_RUS.obj|2777286611
-objects/cockpit_lamps_v1_RUS.png|2237885086
-objects/cockpit_lamps_v1_RUS_LIT.png|3635468353
-objects/cockpit_lt.obj|1988476229
-objects/cockpit_prefill.obj|3235098260
+objects/cockpit_glass_NML.png|1447814131
+objects/cockpit_lamps_RUS.obj|1848544351
+objects/cockpit_lamps_RUS.png|2423393120
+objects/cockpit_lamps_RUS_LIT.png|2123132449
+objects/cockpit_lt.obj|3548292284
 objects/cockpit_shtorki.obj|739685473
 objects/cockpit_shtorki.png|3211810447
 objects/cockpit_shtorki_NML.png|1221710152
-objects/cockpit_side_panel_RUS.obj|2314961897
-objects/cockpit_side_panel_RUS.png|2337249131
-objects/cockpit_side_panel_RUS_LIT.png|2569089845
-objects/cockpit_side_panel_RUS_NML.png|1398836309
-objects/cockpit_side_panel_blend_RUS.obj|4007032766
-objects/cockpit_windows_RUS.obj|3068403121
-objects/cockpit_windows_RUS.png|351931516
-objects/drops_window.obj|2833305015
-objects/drops_window.png|902548881
-objects/drops_window_LIT.png|2205082963
+objects/cockpit_side_panel_RUS.obj|2585817583
+objects/cockpit_side_panel_RUS.png|3988462554
+objects/cockpit_side_panel_RUS_LIT.png|2950632612
+objects/cockpit_side_panel_RUS_NML.png|3924230411
+objects/cockpit_side_panel_blend_RUS.obj|1029931593
+objects/cockpit_side_panel_groza_RUS.obj|1075946354
+objects/cockpit_side_panel_groza_RUS.png|23575944
+objects/cockpit_side_panel_groza_RUS_LIT.png|3291629434
+objects/cockpit_side_panel_groza_RUS_NML.png|568979849
+objects/cockpit_windows_RUS.obj|4014099660
+objects/cockpit_windows_RUS.png|4079859291
 objects/engines.obj|1456186975
 objects/engines.png|1418007954
 objects/engines_NML.png|4038384922
@@ -1334,17 +1317,14 @@ objects/gears.png|1988345228
 objects/gears_NML.png|3266345967
 objects/glass.obj|110188888
 objects/glass.png|832392503
-objects/glass2.png|1439950380
-objects/glass2_LIT.png|182879220
-objects/glass2_NML.png|2662120511
 objects/glass_LIT.png|4180819564
 objects/glass_NML.png|2662120511
 objects/glass_out.png|4092664209
 objects/glass_outside_doors.obj|765420023
-objects/gns430.obj|1355510642
-objects/gns430.png|1364139620
-objects/gns430_LIT.png|1364944192
-objects/gps.obj|4257216490
+objects/gns430.obj|2319037488
+objects/gns430.png|2463728641
+objects/gns430_LIT.png|1135280494
+objects/gps.obj|3302453024
 objects/gps.png|1095161610
 objects/gps_LIT.png|2920839496
 objects/ground.obj|1503750194
@@ -1352,7 +1332,6 @@ objects/ground.png|3491672178
 objects/ground_civil/gpu_hobart.obj|3194093783
 objects/ground_civil/gpu_hobart.png|3965390024
 objects/ground_civil/gpu_hobart_LIT.png|2170747766
-objects/ground_civil/ground copy.obj|2662646270
 objects/ground_civil/ground.obj|1651453722
 objects/ground_civil/ground.png|1981303898
 objects/ground_civil/ground_lit.png|1919347166
@@ -1363,6 +1342,8 @@ objects/ground_def/ground.obj|697877269
 objects/ground_def/ground.png|2901492998
 objects/ground_def/ground_lit.png|1707369570
 objects/ground_lit.png|1919347166
+objects/ground_vvs/Groza_Glass.obj|115074741
+objects/ground_vvs/Groza_Glass_NML.png|1707550992
 objects/ground_vvs/gpu_hobart.obj|3194093783
 objects/ground_vvs/gpu_hobart.png|2410232736
 objects/ground_vvs/gpu_hobart_LIT.png|2170747766
@@ -1370,17 +1351,14 @@ objects/ground_vvs/ground.obj|717745519
 objects/ground_vvs/ground.png|1794922035
 objects/ground_vvs/ground_lit.png|1919347166
 objects/ipad.obj|203739363
-objects/kln.obj|2839957202
+objects/kln.obj|908535814
 objects/kln.png|642130278
-objects/kln90b_screen.obj|196173456
 objects/kln_NML.png|4026407826
-objects/kursmp_digit_background.obj|3531466561
 objects/lamps.obj|3068876718
 objects/lamps.png|1818992829
 objects/lamps_LIT.png|3794550326
 objects/lites.obj|3348798170
 objects/lites.png|2288562687
-objects/lites_inside.obj|3294239496
 objects/outside_misc.obj|2710254612
 objects/outside_misc.png|3153306431
 objects/particles/aircraft_particles.png|2598893857
@@ -1388,7 +1366,6 @@ objects/particles/aircraft_particles.pss|1926493226
 objects/particles/particles.obj|66256958
 objects/plackards.obj|2585673336
 objects/plackards.png|2205193085
-objects/prefill.obj|3045401947
 objects/salon.obj|284609054
 objects/salon.png|207548374
 objects/salon2.obj|242817647
@@ -1408,39 +1385,20 @@ objects/side_wiper.png|2795817853
 objects/snow_on_fuse.obj|866482546
 objects/snow_on_fuse.png|2371783371
 objects/snow_on_fuse_NML.png|520408085
-objects/snow_window.obj|266730664
-objects/snow_window.png|342933848
-objects/snow_window_LIT.png|2033646503
-objects/srd_panel_RUS.png|1085055320
-objects/srd_panel_RUS_LIT.png|3291304809
 objects/srd_panel_b2_RUS.png|1085055320
-objects/srpbz_knob_v1.obj|3381505534
-objects/textures_rus/GrozaBody_ALB.png|2482035251
-objects/textures_rus/GrozaBody_LIT.png|2770465968
-objects/textures_rus/GrozaBody_MAT.png|1549589703
-objects/textures_rus/GrozaBody_NRM.png|1420889032
-objects/textures_rus/GrozaGlass_ALB.png|4044117388
-objects/textures_rus/GrozaGlass_LIT.png|4110209324
-objects/textures_rus/GrozaGlass_MAT.png|3970365985
-objects/textures_rus/GrozaGlass_NRM.png|2569660255
-objects/textures_rus/WXR_Screen.png|1203229946
+objects/srpbz_knob_v1.obj|1664598328
 objects/tks_scale_RUS.obj|3481563616
 objects/tks_scale_RUS.png|4150692280
 objects/tks_scale_RUS_LIT.png|3294666674
 objects/vm15_scale.obj|291662801
 objects/vm15_scale.png|1802933560
 objects/vm15_scale_LIT.png|3048920610
-objects/windshield_thermal.png|2766508969
 objects/windshield_thermal_cabin.png|1318016605
 objects/windshield_thermal_out.png|199659623
 objects/windshield_thermal_side.png|1197933461
 objects/wings.obj|609081508
 objects/wings.png|176230894
 objects/wings_NML.png|1933418046
-objects/wings_b2.png|3719715911
-objects/wings_b2_NML.png|2765239761
-objects/wiper.png|1324392964
-objects/wiper_out.png|3224037843
 objects/wipers.png|2164995692
 pa3/gen_plans/LBWN-LBSF.json|362394294
 pa3/gen_plans/USRR-UWUU.json|1958861853
@@ -1504,7 +1462,7 @@ plugins/KLN90B/data/modules/Custom Module/KLN90_2D_display.lua|1946697649
 plugins/KLN90B/data/modules/Custom Module/KLN90_2_0.dds|3566028547
 plugins/KLN90B/data/modules/Custom Module/KLN90_3.fnt|3872656922
 plugins/KLN90B/data/modules/Custom Module/KLN90_3_0.dds|129238993
-plugins/KLN90B/data/modules/Custom Module/KLN90_panel.lua|927677566
+plugins/KLN90B/data/modules/Custom Module/KLN90_panel.lua|4238176191
 plugins/KLN90B/data/modules/Custom Module/KLN90_panel.lua.backup|927677566
 plugins/KLN90B/data/modules/Custom Module/KLN90_panel_sc.lua|1438595594
 plugins/KLN90B/data/modules/Custom Module/KLN90_panel_sc2.lua|1047270534
@@ -1553,11 +1511,11 @@ plugins/KLN90B/data/modules/configuration/ovrdconfiguration.ini|1930847585
 plugins/KLN90B/data/modules/configuration/readme.txt|598693735
 plugins/KLN90B/data/modules/configuration/widgetResources/SourceCodePro-LICENSE.txt|3071477787
 plugins/KLN90B/data/modules/configuration/widgetResources/SourceCodePro.ttf|193207767
-plugins/KLN90B/data/modules/configuration/wprefs.ini|4267642933
+plugins/KLN90B/data/modules/configuration/wprefs.ini|2973708068
 plugins/KLN90B/data/modules/main.lua|3535876057
 plugins/KLN90B/data/modules/popupsPositions.txt|1935643396
-plugins/KLN90B/data/modules/state.txt|4066669596
-plugins/KLN90B/data/output/SASLLog.txt|881456239
+plugins/KLN90B/data/modules/state.txt|3284617089
+plugins/KLN90B/data/output/SASLLog.txt|3340171792
 plugins/KLN90B/data/output/readme.txt|1889794412
 plugins/KLN90B/functions.txt|3249875689
 plugins/KLN90B/liblinux/libc++.so|644484154
@@ -1705,13 +1663,8 @@ plugins/sasl/data/modules/Custom Module/arc_LIT.lua|2231617903
 plugins/sasl/data/modules/Custom Module/arc_alpha_decay.lua|1056793961
 plugins/sasl/data/modules/Custom Module/basic_font.fnt|2606671770
 plugins/sasl/data/modules/Custom Module/basic_font_0.png|2855065150
-plugins/sasl/data/modules/Custom Module/black_box/01_07_59_007.bbox|1442208826
-plugins/sasl/data/modules/Custom Module/black_box/25_06_59_005.bbox|3107197779
-plugins/sasl/data/modules/Custom Module/black_box/26_06_59_006.bbox|4013094554
 plugins/sasl/data/modules/Custom Module/black_digit_strip.png|3719846
-plugins/sasl/data/modules/Custom Module/black_digit_strip.psd|2684129675
 plugins/sasl/data/modules/Custom Module/bold_digit_strip.png|337613646
-plugins/sasl/data/modules/Custom Module/bold_digit_strip.psd|2809799231
 plugins/sasl/data/modules/Custom Module/brake_system/brake_system.lua|1503710279
 plugins/sasl/data/modules/Custom Module/camera_shake.lua|577045963
 plugins/sasl/data/modules/Custom Module/clickable.lua|943487698
@@ -1726,7 +1679,7 @@ plugins/sasl/data/modules/Custom Module/controls/nosewheel.lua|2655821626
 plugins/sasl/data/modules/Custom Module/controls/trimmers.lua|1069990597
 plugins/sasl/data/modules/Custom Module/creator_script.lua|3810326189
 plugins/sasl/data/modules/Custom Module/creator_script_SC.lua|111584067
-plugins/sasl/data/modules/Custom Module/dataref_creator_1.lua|3008080666
+plugins/sasl/data/modules/Custom Module/dataref_creator_1.lua|2385323582
 plugins/sasl/data/modules/Custom Module/dataref_creator_2.lua|1207094524
 plugins/sasl/data/modules/Custom Module/dataref_creator_3.lua|3857652991
 plugins/sasl/data/modules/Custom Module/digit_background.png|1692763091
@@ -1776,7 +1729,6 @@ plugins/sasl/data/modules/Custom Module/fuel_system/fuel_system.lua|3322382118
 plugins/sasl/data/modules/Custom Module/fuel_system/fuel_tanks.lua|2153138065
 plugins/sasl/data/modules/Custom Module/functions.lua|1317632995
 plugins/sasl/data/modules/Custom Module/green_digit_strip.png|461111927
-plugins/sasl/data/modules/Custom Module/green_digit_strip.psd|2418764855
 plugins/sasl/data/modules/Custom Module/hydro_system/hydro_fails.lua|4022167922
 plugins/sasl/data/modules/Custom Module/hydro_system/hydro_logic.lua|1923035557
 plugins/sasl/data/modules/Custom Module/hydro_system/hydro_logic_old.lua|2556970490
@@ -1791,7 +1743,7 @@ plugins/sasl/data/modules/Custom Module/kskv/kskv_panel.lua|2993057878
 plugins/sasl/data/modules/Custom Module/kskv/kskv_sard.lua|649720222
 plugins/sasl/data/modules/Custom Module/lever.lua|1111308067
 plugins/sasl/data/modules/Custom Module/lever_hor.lua|3928778329
-plugins/sasl/data/modules/Custom Module/lights_system/cockpit_lights.lua|1990200505
+plugins/sasl/data/modules/Custom Module/lights_system/cockpit_lights.lua|1403210847
 plugins/sasl/data/modules/Custom Module/lights_system/cockpit_lights_bright.lua|3343264481
 plugins/sasl/data/modules/Custom Module/lights_system/ext_lights.lua|3550814695
 plugins/sasl/data/modules/Custom Module/lights_system/light_commands.lua|2898357829
@@ -1821,19 +1773,24 @@ plugins/sasl/data/modules/Custom Module/main_panel/diss/diss.lua|45584016
 plugins/sasl/data/modules/Custom Module/main_panel/diss/diss_logic.lua|1735054668
 plugins/sasl/data/modules/Custom Module/main_panel/diss/diss_panel.lua|2179588713
 plugins/sasl/data/modules/Custom Module/main_panel/dme_display.lua|3920205207
-plugins/sasl/data/modules/Custom Module/main_panel/dme_dist_text.lua|415555706
+plugins/sasl/data/modules/Custom Module/main_panel/dme_dist_text.lua|610448200
 plugins/sasl/data/modules/Custom Module/main_panel/door_panel.lua|327954315
 plugins/sasl/data/modules/Custom Module/main_panel/eup53.lua|1690184004
 plugins/sasl/data/modules/Custom Module/main_panel/gns430.lua|1613272055
-plugins/sasl/data/modules/Custom Module/main_panel/ils_display.lua|448002147
-plugins/sasl/data/modules/Custom Module/main_panel/ils_freq_text.lua|2466107672
+plugins/sasl/data/modules/Custom Module/main_panel/ils_display.lua|1385232252
+plugins/sasl/data/modules/Custom Module/main_panel/ils_freq_text.lua|916794884
 plugins/sasl/data/modules/Custom Module/main_panel/ins_test.lua|2161270574
 plugins/sasl/data/modules/Custom Module/main_panel/mach_meters.lua|1123370734
-plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|866753830
+plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|1333439868
 plugins/sasl/data/modules/Custom Module/main_panel/mech_aneroid.lua|887324924
+plugins/sasl/data/modules/Custom Module/main_panel/mfd640.lua|2096739985
+plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-Medium.ttf|219253981
+plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-OFL.txt|674222683
+plugins/sasl/data/modules/Custom Module/main_panel/mfd640_terrain_10m.bin|111736334
+plugins/sasl/data/modules/Custom Module/main_panel/mfd640_terrain_10m_CC-BY.txt|2752633948
 plugins/sasl/data/modules/Custom Module/main_panel/mgv.lua|2062529328
 plugins/sasl/data/modules/Custom Module/main_panel/misc_fails.lua|3044151566
-plugins/sasl/data/modules/Custom Module/main_panel/misc_lamps.lua|4267202113
+plugins/sasl/data/modules/Custom Module/main_panel/misc_lamps.lua|1835164075
 plugins/sasl/data/modules/Custom Module/main_panel/msrp_clock.lua|0
 plugins/sasl/data/modules/Custom Module/main_panel/nav_draw.lua|1441848334
 plugins/sasl/data/modules/Custom Module/main_panel/nd_marks.png|48685744
@@ -1855,14 +1812,16 @@ plugins/sasl/data/modules/Custom Module/main_panel/nvu/pa3_handdrawn_vert.glsl|1
 plugins/sasl/data/modules/Custom Module/main_panel/nvu/rsbn_names_ru.lua|1852044540
 plugins/sasl/data/modules/Custom Module/main_panel/pkp.lua|1949808281
 plugins/sasl/data/modules/Custom Module/main_panel/pnp.lua|1607642456
-plugins/sasl/data/modules/Custom Module/main_panel/radar/radar.lua|4021315243
+plugins/sasl/data/modules/Custom Module/main_panel/radar/radar.lua|3845504117
 plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_angle_scale.png|395874987
-plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_exp.lua|827025924
+plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_exp.lua|463610560
+plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_kontur.lua|1786423347
 plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_line.png|786570983
 plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_mask.png|1808843093
-plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_mask_drift.png|3131120754
-plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_mask_drift2.png|2868637760
-plugins/sasl/data/modules/Custom Module/main_panel/radar_kontur.lua|3441807386
+plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_mask_drift.png|2626403364
+plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_mask_drift2.png|2371221807
+plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_screen.png|990455590
+plugins/sasl/data/modules/Custom Module/main_panel/radar_kontur.lua|1633105368
 plugins/sasl/data/modules/Custom Module/main_panel/radar_test.lua|4084577334
 plugins/sasl/data/modules/Custom Module/main_panel/radar_test_draw.lua|1514156573
 plugins/sasl/data/modules/Custom Module/main_panel/radio/ark15.lua|2342067845
@@ -1877,7 +1836,9 @@ plugins/sasl/data/modules/Custom Module/main_panel/radio_display.lua|1341484219
 plugins/sasl/data/modules/Custom Module/main_panel/rmi.lua|1269609717
 plugins/sasl/data/modules/Custom Module/main_panel/rsbn/rsbn.lua|1400300496
 plugins/sasl/data/modules/Custom Module/main_panel/rsbn/rsbn_logic.lua|560172129
-plugins/sasl/data/modules/Custom Module/main_panel/rsbn/rsbn_panel.lua|1617299044
+plugins/sasl/data/modules/Custom Module/main_panel/rsbn/rsbn_panel.lua|2935439746
+plugins/sasl/data/modules/Custom Module/main_panel/rsbn_ch_text.lua|3562066741
+plugins/sasl/data/modules/Custom Module/main_panel/rsbn_display.lua|3988476312
 plugins/sasl/data/modules/Custom Module/main_panel/rv5.lua|2725353282
 plugins/sasl/data/modules/Custom Module/main_panel/sc_controls.lua|1190921477
 plugins/sasl/data/modules/Custom Module/main_panel/svs.lua|3501248850
@@ -1893,24 +1854,20 @@ plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_map_top.lua|12996085
 plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_test.lua|1076032883
 plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_welcome.lua|2222705326
 plugins/sasl/data/modules/Custom Module/main_panel/taws/side_draw.lua|3616757311
-plugins/sasl/data/modules/Custom Module/main_panel/taws/taws.lua|3480317222
+plugins/sasl/data/modules/Custom Module/main_panel/taws/taws.lua|4149846446
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws.ttf|4045856595
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_clock.png|1893762444
-plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_clock.psd|75840836
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_logic.lua|2991961609
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_msg.lua|3132897319
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_panel.lua|1028761549
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scale.png|1583575147
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scale_1.png|877751742
-plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scale_1.psd|1178870705
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scale_2.png|1730098549
-plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scale_2.psd|4118011956
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scr.fnt|2742511865
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scr_0.png|1388118370
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_sound.lua|2677479727
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_warn_logic.lua|1038301062
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_welcome.png|279030940
-plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_welcome.psd|3116753238
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/fl_text.lua|3470149742
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/segmental.fnt|2853166380
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/segmental_0.png|3229792377
@@ -1920,11 +1877,8 @@ plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_draw.lua|574958340
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_gau.lua|752855316
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_logic.lua|1777595690
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_marks.png|2811310534
-plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_marks.psd|1977074679
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_panel.lua|3114094878
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_scale.png|3342513694
-plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_scale.psd|2710904175
-plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_scale_RA.psd|4282705440
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_scale_climb.png|676989286
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_scale_climb_10.png|2277558761
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/tcas_scale_descend.png|1419134027
@@ -1952,7 +1906,6 @@ plugins/sasl/data/modules/Custom Module/main_panel/usvp.lua|4041490179
 plugins/sasl/data/modules/Custom Module/main_panel/uvid_15fk.lua|3677281228
 plugins/sasl/data/modules/Custom Module/main_panel/vbe_altimeter/vbe_altimeter.lua|2037726062
 plugins/sasl/data/modules/Custom Module/main_panel/vbe_altimeter/vbe_scale.png|2788738693
-plugins/sasl/data/modules/Custom Module/main_panel/vbe_altimeter/vbe_scale.psd|2344225948
 plugins/sasl/data/modules/Custom Module/main_panel/vbe_altimeter/vbe_scale2.png|3268808992
 plugins/sasl/data/modules/Custom Module/main_panel/vent.lua|577254796
 plugins/sasl/data/modules/Custom Module/main_panel/vers.lua|3459965402
@@ -1966,11 +1919,9 @@ plugins/sasl/data/modules/Custom Module/msrp/msrp_panel.lua|3867963128
 plugins/sasl/data/modules/Custom Module/nav_funcs.lua|4241203495
 plugins/sasl/data/modules/Custom Module/needle.lua|341026696
 plugins/sasl/data/modules/Custom Module/needleLit.lua|3852558775
-plugins/sasl/data/modules/Custom Module/overhead/overhead.lua|3826572603
-plugins/sasl/data/modules/Custom Module/panels_2d/Repair.psd|2095386632
+plugins/sasl/data/modules/Custom Module/overhead/overhead.lua|807759419
 plugins/sasl/data/modules/Custom Module/panels_2d/UPhone/UConvert.lua|1661056937
 plugins/sasl/data/modules/Custom Module/panels_2d/UPhone/UConvert.png|2797625326
-plugins/sasl/data/modules/Custom Module/panels_2d/UPhone/UConvert.psd|3429487984
 plugins/sasl/data/modules/Custom Module/panels_2d/UPhone/UHUD.lua|1708287409
 plugins/sasl/data/modules/Custom Module/panels_2d/UPhone/UHUD.png|239345133
 plugins/sasl/data/modules/Custom Module/panels_2d/UPhone/UMETAR.lua|4231762420
@@ -1983,20 +1934,16 @@ plugins/sasl/data/modules/Custom Module/panels_2d/UPhone/UTurn.lua|2393876424
 plugins/sasl/data/modules/Custom Module/panels_2d/UPhone/UTurn.png|3792356327
 plugins/sasl/data/modules/Custom Module/panels_2d/UPhone/rotated_tapeLit.lua|3829287640
 plugins/sasl/data/modules/Custom Module/panels_2d/absu_bk.png|3359251536
-plugins/sasl/data/modules/Custom Module/panels_2d/absu_bk.psd|608125523
 plugins/sasl/data/modules/Custom Module/panels_2d/absu_bk_RUS.png|449301451
 plugins/sasl/data/modules/Custom Module/panels_2d/absu_ess.png|3495035500
-plugins/sasl/data/modules/Custom Module/panels_2d/absu_ess.psd|3785111812
 plugins/sasl/data/modules/Custom Module/panels_2d/absu_ess_RUS copy.png|2470939074
 plugins/sasl/data/modules/Custom Module/panels_2d/absu_ess_RUS.png|3882779261
 plugins/sasl/data/modules/Custom Module/panels_2d/absu_panel_2d.lua|3810928944
 plugins/sasl/data/modules/Custom Module/panels_2d/absu_panel_2d_bak.lua|2335301117
 plugins/sasl/data/modules/Custom Module/panels_2d/cam_panel.png|3016867308
-plugins/sasl/data/modules/Custom Module/panels_2d/cam_panel.psd|2927335455
 plugins/sasl/data/modules/Custom Module/panels_2d/camera.lua|3430277087
 plugins/sasl/data/modules/Custom Module/panels_2d/checklist_panel_2d.lua|2561281872
 plugins/sasl/data/modules/Custom Module/panels_2d/checklist_tex.png|1495373687
-plugins/sasl/data/modules/Custom Module/panels_2d/checklist_tex.psd|1699617342
 plugins/sasl/data/modules/Custom Module/panels_2d/checklist_tex_RUS.png|47407452
 plugins/sasl/data/modules/Custom Module/panels_2d/fail_runtime.lua|221793929
 plugins/sasl/data/modules/Custom Module/panels_2d/failures_2d.lua|2460270945
@@ -2004,25 +1951,19 @@ plugins/sasl/data/modules/Custom Module/panels_2d/failures_draw.lua|3502140682
 plugins/sasl/data/modules/Custom Module/panels_2d/fuel_tables.lua|1716972960
 plugins/sasl/data/modules/Custom Module/panels_2d/ground_panel.lua|3052892739
 plugins/sasl/data/modules/Custom Module/panels_2d/ground_tex.png|1237942129
-plugins/sasl/data/modules/Custom Module/panels_2d/ground_tex.psd|3257100802
 plugins/sasl/data/modules/Custom Module/panels_2d/ground_tex_RUS.png|604554375
 plugins/sasl/data/modules/Custom Module/panels_2d/load_panel.lua|1783608554
 plugins/sasl/data/modules/Custom Module/panels_2d/load_panel.png|458834075
-plugins/sasl/data/modules/Custom Module/panels_2d/load_panel.psd|2055659224
 plugins/sasl/data/modules/Custom Module/panels_2d/load_panel_RUS.png|3788486630
 plugins/sasl/data/modules/Custom Module/panels_2d/loading.png|1157535651
 plugins/sasl/data/modules/Custom Module/panels_2d/menus.png|3583683635
-plugins/sasl/data/modules/Custom Module/panels_2d/menus.psd|1509028049
 plugins/sasl/data/modules/Custom Module/panels_2d/nvu_panel_2d.lua|3683302914
 plugins/sasl/data/modules/Custom Module/panels_2d/nvu_tex.png|2312318730
-plugins/sasl/data/modules/Custom Module/panels_2d/nvu_tex.psd|1817506446
 plugins/sasl/data/modules/Custom Module/panels_2d/nvu_tex_RUS.png|2314430197
 plugins/sasl/data/modules/Custom Module/panels_2d/overhead_2d.lua|199208189
 plugins/sasl/data/modules/Custom Module/panels_2d/overhead_tex.png|2267808789
-plugins/sasl/data/modules/Custom Module/panels_2d/overhead_tex.psd|1190412874
 plugins/sasl/data/modules/Custom Module/panels_2d/overhead_tex_RUS.png|62361477
 plugins/sasl/data/modules/Custom Module/panels_2d/palette.png|3373855947
-plugins/sasl/data/modules/Custom Module/panels_2d/palette.psd|4201241998
 plugins/sasl/data/modules/Custom Module/panels_2d/palette_2d.lua|656350420
 plugins/sasl/data/modules/Custom Module/panels_2d/panels_2d.lua|979152253
 plugins/sasl/data/modules/Custom Module/panels_2d/png_backup/absu_bk.png|3359251536
@@ -2039,8 +1980,9 @@ plugins/sasl/data/modules/Custom Module/panels_2d/yellow_digits.png|4026104290
 plugins/sasl/data/modules/Custom Module/readme.txt|417127972
 plugins/sasl/data/modules/Custom Module/rectangle_ctr.lua|1928446887
 plugins/sasl/data/modules/Custom Module/rectangle_ctr_fuel.lua|887126476
-plugins/sasl/data/modules/Custom Module/red_digit_strip.png|1663845042
-plugins/sasl/data/modules/Custom Module/save_state.lua|771852169
+plugins/sasl/data/modules/Custom Module/red_digit_strip.png|1226108864
+plugins/sasl/data/modules/Custom Module/rsbn_reds.png|711549242
+plugins/sasl/data/modules/Custom Module/save_state.lua|3729444545
 plugins/sasl/data/modules/Custom Module/sounds/FE_top_sounds.lua|2582599660
 plugins/sasl/data/modules/Custom Module/sounds/cabin_sounds.lua|2449393311
 plugins/sasl/data/modules/Custom Module/sounds/cabin_sounds2.lua|1411482904
@@ -2086,11 +2028,11 @@ plugins/sasl/data/modules/Custom Module/uns_fms/DejaVu-LICENSE.txt|1610945640
 plugins/sasl/data/modules/Custom Module/uns_fms/DejaVuSansMono-Bold.ttf|2680652186
 plugins/sasl/data/modules/Custom Module/uns_fms/UNS_2d.png|376972993
 plugins/sasl/data/modules/Custom Module/uns_fms/UNS_2d_screen.png|1748740394
-plugins/sasl/data/modules/Custom Module/uns_fms/uns_core.lua|127965431
-plugins/sasl/data/modules/Custom Module/uns_fms/uns_display.lua|3863005210
-plugins/sasl/data/modules/Custom Module/uns_fms/uns_popup.lua|646270568
-plugins/sasl/data/modules/Custom Module/uns_fms/uns_screen.lua|3510612593
-plugins/sasl/data/modules/Custom Module/uns_logic.lua|3707487927
+plugins/sasl/data/modules/Custom Module/uns_fms/uns_core.lua|1322287372
+plugins/sasl/data/modules/Custom Module/uns_fms/uns_display.lua|1548715659
+plugins/sasl/data/modules/Custom Module/uns_fms/uns_popup.lua|2835745348
+plugins/sasl/data/modules/Custom Module/uns_fms/uns_screen.lua|2749514278
+plugins/sasl/data/modules/Custom Module/uns_logic.lua|2674618869
 plugins/sasl/data/modules/Custom Module/walk.lua|2363159110
 plugins/sasl/data/modules/Custom Sounds/ROD_OFF.wav|4024833285
 plugins/sasl/data/modules/Custom Sounds/ROD_OFF_L.wav|3395022817
@@ -2702,16 +2644,8 @@ plugins/sasl/data/modules/Custom Sounds/engines/inn_apu_right.wav|3478916327
 plugins/sasl/data/modules/Custom Sounds/engines/inn_middle_left.wav|4196969277
 plugins/sasl/data/modules/Custom Sounds/engines/inn_middle_right.wav|2263094326
 plugins/sasl/data/modules/Custom Sounds/engines/inn_reverse.wav|611835131
-plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_cutout_L.wav|4140371353
-plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_cutout_L_new.wav|4140371353
-plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_cutout_R.wav|436059496
-plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_cutout_R_new.wav|436059496
-plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_left - копия copy.wav|3007561554
-plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_left - копия.wav|3007561554
 plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_left.wav|3007561554
 plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_left_new.wav|1168836927
-plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_right - копия copy.wav|312968978
-plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_right - копия.wav|2902332975
 plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_right.wav|2902332975
 plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_right_new.wav|3569056564
 plugins/sasl/data/modules/Custom Sounds/engines/kvd_start_inn_L.wav|174628929
@@ -2733,10 +2667,8 @@ plugins/sasl/data/modules/Custom Sounds/engines/out_starter_cutout_L.wav|8950534
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_cutout_L_new.wav|895053447
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_cutout_R.wav|2644009039
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_cutout_R_new.wav|2644009039
-plugins/sasl/data/modules/Custom Sounds/engines/out_starter_left - копия.wav|4263696506
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_left.wav|4263696506
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_left_new.wav|101313637
-plugins/sasl/data/modules/Custom Sounds/engines/out_starter_right - копия.wav|3228928573
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_right.wav|3228928573
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_right_new.wav|1433164518
 plugins/sasl/data/modules/Custom Sounds/engines/whine_left.wav|1548571648
@@ -2819,7 +2751,6 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/door_lock_R.wav|2960038880
 plugins/sasl/data/modules/Custom Sounds/new_snds/door_move_L.wav|677501623
 plugins/sasl/data/modules/Custom Sounds/new_snds/door_move_R.wav|163665472
 plugins/sasl/data/modules/Custom Sounds/new_snds/door_open.wav|3909032630
-plugins/sasl/data/modules/Custom Sounds/new_snds/door_open1.wav|2120670016
 plugins/sasl/data/modules/Custom Sounds/new_snds/door_open_L.wav|274102298
 plugins/sasl/data/modules/Custom Sounds/new_snds/door_open_R.wav|946313305
 plugins/sasl/data/modules/Custom Sounds/new_snds/door_unlock_L.wav|3115280104
@@ -2871,13 +2802,9 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/touchdown.wav|2635121532
 plugins/sasl/data/modules/Custom Sounds/new_snds/tr_run.wav|111985710
 plugins/sasl/data/modules/Custom Sounds/new_snds/trimm.wav|4127731690
 plugins/sasl/data/modules/Custom Sounds/new_snds/trimm_EL.wav|3728539912
-plugins/sasl/data/modules/Custom Sounds/new_snds/trimm_EL_L.wav|2711696451
-plugins/sasl/data/modules/Custom Sounds/new_snds/trimm_EL_R.wav|4064157283
 plugins/sasl/data/modules/Custom Sounds/new_snds/trimm_L.wav|3193184659
 plugins/sasl/data/modules/Custom Sounds/new_snds/trimm_R.wav|2272114992
 plugins/sasl/data/modules/Custom Sounds/new_snds/trimm_RN.wav|991936887
-plugins/sasl/data/modules/Custom Sounds/new_snds/trimm_RN_L.wav|3505973008
-plugins/sasl/data/modules/Custom Sounds/new_snds/trimm_RN_R.wav|3546612604
 plugins/sasl/data/modules/Custom Sounds/new_snds/vu6_run_L.wav|3338168308
 plugins/sasl/data/modules/Custom Sounds/new_snds/vu6_run_R.wav|1911249018
 plugins/sasl/data/modules/Custom Sounds/new_snds/vu6_start_L.wav|372818794
@@ -2895,7 +2822,6 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/window_slide2_R.wav|2288217672
 plugins/sasl/data/modules/Custom Sounds/new_snds/window_slide_L.wav|4034911049
 plugins/sasl/data/modules/Custom Sounds/new_snds/window_slide_R.wav|2200155262
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_eng.wav|1459822539
-plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_eng2.wav|2375001405
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_eng_L.wav|2622244794
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_eng_R.wav|3820801603
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_fast.wav|602114732
@@ -2914,17 +2840,9 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/yoke_up.wav|1191177330
 plugins/sasl/data/modules/Custom Sounds/new_snds/yoke_up_L.wav|3402104440
 plugins/sasl/data/modules/Custom Sounds/new_snds/yoke_up_R.wav|3108285687
 plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rn_run.wav|3606974362
-plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rn_run_L.wav|1550601550
-plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rn_run_R.wav|1995930223
 plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rn_stop.wav|3776795705
-plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rn_stop_L.wav|903811133
-plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rn_stop_R.wav|2095215738
 plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rv_run.wav|3565541444
-plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rv_run_L.wav|1604181087
-plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rv_run_R.wav|251865953
 plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rv_stop.wav|781334815
-plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rv_stop_L.wav|3338377101
-plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rv_stop_R.wav|205211270
 plugins/sasl/data/modules/Custom Sounds/noise.wav|1403848246
 plugins/sasl/data/modules/Custom Sounds/parking_off.wav|3669287463
 plugins/sasl/data/modules/Custom Sounds/parking_off_L.wav|332066925
@@ -3011,22 +2929,6 @@ plugins/sasl/data/modules/Custom Sounds/tcas/increase_descend.wav|629734377
 plugins/sasl/data/modules/Custom Sounds/tcas/maintain_crossing.wav|1509636301
 plugins/sasl/data/modules/Custom Sounds/tcas/maintain_v_speed.wav|305211810
 plugins/sasl/data/modules/Custom Sounds/tcas/monitor_v_speed.wav|3451532853
-plugins/sasl/data/modules/Custom Sounds/tcas/old/ajust_v_speed.wav|971099566
-plugins/sasl/data/modules/Custom Sounds/tcas/old/clear_conflict.wav|2460973412
-plugins/sasl/data/modules/Custom Sounds/tcas/old/climb.wav|2317996496
-plugins/sasl/data/modules/Custom Sounds/tcas/old/climb_crossing.wav|2309415181
-plugins/sasl/data/modules/Custom Sounds/tcas/old/climb_now.wav|3331489905
-plugins/sasl/data/modules/Custom Sounds/tcas/old/descend.wav|2117967709
-plugins/sasl/data/modules/Custom Sounds/tcas/old/descend_crossing.wav|1221109849
-plugins/sasl/data/modules/Custom Sounds/tcas/old/descend_now.wav|2280119129
-plugins/sasl/data/modules/Custom Sounds/tcas/old/increase_climb.wav|2495481567
-plugins/sasl/data/modules/Custom Sounds/tcas/old/increase_descend.wav|2190525049
-plugins/sasl/data/modules/Custom Sounds/tcas/old/maintain_crossing.wav|2968712741
-plugins/sasl/data/modules/Custom Sounds/tcas/old/maintain_v_speed.wav|2676088389
-plugins/sasl/data/modules/Custom Sounds/tcas/old/monitor_v_speed.wav|2481657475
-plugins/sasl/data/modules/Custom Sounds/tcas/old/tcas_test.wav|1930059424
-plugins/sasl/data/modules/Custom Sounds/tcas/old/tcas_test_passed.wav|98804480
-plugins/sasl/data/modules/Custom Sounds/tcas/old/traffic.wav|3275917507
 plugins/sasl/data/modules/Custom Sounds/tcas/tcas_test_fail.wav|1006630173
 plugins/sasl/data/modules/Custom Sounds/tcas/tcas_test_passed.wav|2302825265
 plugins/sasl/data/modules/Custom Sounds/tcas/traffic.wav|454153629
@@ -3051,10 +2953,10 @@ plugins/sasl/data/modules/configuration/readme.txt|598693735
 plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro-LICENSE.txt|3071477787
 plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro.ttf|193207767
 plugins/sasl/data/modules/configuration/wprefs.ini|2180162431
-plugins/sasl/data/modules/main.lua|2136362114
-plugins/sasl/data/modules/state.txt|2880636254
+plugins/sasl/data/modules/main.lua|3554999022
+plugins/sasl/data/modules/state.txt|2564791004
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|672109564
+plugins/sasl/data/output/SASLLog.txt|3353073614
 plugins/sasl/data/output/readme.txt|1889794412
 plugins/sasl/data/scripts/init.lua|2732355382
 plugins/sasl/functions.txt|3249875689
@@ -3078,11 +2980,11 @@ plugins/xtlua/init/scripts/T154.btwo/T154.btwo.lua|1200801371
 plugins/xtlua/init/scripts/T154.config_i/T154.config_i.lua|490124425
 plugins/xtlua/init/scripts/T154.egpws/T154.egpws.lua|1775297070
 plugins/xtlua/init/scripts/T154.ipad/T154.ipad.lua|469341947
-plugins/xtlua/init/scripts/T154.kontur/T154.kontur.lua|4192993624
+plugins/xtlua/init/scripts/T154.kontur/T154.kontur.lua|3719476511
 plugins/xtlua/init/scripts/T154.radio/T154.radio.lua|2758145694
 plugins/xtlua/init/scripts/T154.systems/T154.systems.lua|3554891135
-plugins/xtlua/init/scripts/T154.tcasCAS67/T154.tcasCAS67.lua|3164984505
-plugins/xtlua/init/scripts/T154.ubs/T154.ubs.lua|2929049591
+plugins/xtlua/init/scripts/T154.tcasCAS67/T154.tcasCAS67.lua|3206230473
+plugins/xtlua/init/scripts/T154.ubs/T154.ubs.lua|3724950678
 plugins/xtlua/init/scripts/T154.vbe_cm/T154.vbe_cm.lua|2790642189
 plugins/xtlua/init/scripts/T154.xsmooth_lights_blink/T154.xsmooth_lights_blink.lua|27021044
 plugins/xtlua/init/scripts/T154.zmisc/T154.zmisc.lua|1109938832
@@ -3156,12 +3058,12 @@ sounds/systems/click.wav|2005905547
 sounds/systems/flap.wav|2005905547
 sounds/systems/gear.wav|2005905547
 sounds/weather/wind.wav|1395809330
-tu154.acf|742336680
-tu154_cockpit.obj|1272792389
-tu154_icon11.png|2122720943
-tu154_icon11_thumb.png|2481236692
+tu154.acf|2281727942
+tu154_cockpit.obj|1266741690
+tu154_icon11.png|3209582602
+tu154_icon11_thumb.png|1246344774
 tu154_paint.png|1900202556
 tu154_paint2.png|50155071
-tu154_prefs.txt|3657385794
-tu154_vrconfig.txt|1305436609
+tu154_prefs.txt|2444492246
+tu154_vrconfig.txt|391466990
 version.mak|1415776742

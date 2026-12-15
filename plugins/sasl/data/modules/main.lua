@@ -184,6 +184,10 @@ include("ils_display.lua")
 -- so it must also load after the components table.
 include("vhf2_display.lua")
 
+-- RSBN channel number screen (cockpit v1, M donor RSBN panel), same method as VHF2 (2026-12-12, user).
+-- Reads tu154b2/custom/radio/rsbn_cc and the rsbn_ch_ten/one settings, so it loads after the components table too.
+include("rsbn_display.lua")
+
 -- UNS screen (cockpit v1): 3D screen device, UNS 2D panel and Aircraft > UNS menu.
 -- Reads tu154b2/custom/uns1_on (dataref_creator_1), so it loads after the components table too.
 include("uns_display.lua")

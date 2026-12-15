@@ -41,6 +41,10 @@ local POINT_EXTRA = 8      -- extra px added to the gap that holds the decimal p
 local DIGIT_COLOR = {0.89, 0.23, 0.17, 1}   -- LED red-orange (the comma's glow; the digits are red in the picture)
 local BRIGHT_MIN = 0.50      -- lit-digit brightness at the knob's lowest stop (50% of full)
 local LIT_COLOR = {1, 1, 1, 1}  -- brightness of the red picture (knob)
+-- 2026-12-12 (user, segment picker): DME unlit brightness 14%, unlit colour 61 (lit digits unchanged).
+-- Applied as colour multipliers on the digit picture (fitted to the picker's look; no new picture).
+local LIT_TINT = {1.0, 1.0, 1.0}   -- lit digits kept at full strength (daylight readability)
+local UNLIT_TINT = {0.202, 0.278, 0.338}   -- picker colour, raised to the old ghosts' strength: darker disappears in X-Plane's lit layer
 local UNLIT_SEGMENTS = true    -- faint "888.8" behind the digits, like a real LED display
 local UNLIT_LEVEL = 0.20       -- brightness of the unlit segments in daylight (0.20 = 20%; was 0.33 --
                                -- lowered 2026-11-12: the МСРП digit picture is brighter than the old font).
@@ -137,11 +141,10 @@ local function updateUnlitColor(isPowered)
 	-- (cockpit lights do not change the ghosts)
 	local light = unlitDaylight()
 	if isPowered and UNLIT_POWERED_NIGHT > light then light = UNLIT_POWERED_NIGHT end
-	local k = UNLIT_LEVEL * light
-	UNLIT_COLOR[1] = k   -- the picture is already red: dim it evenly
-	UNLIT_COLOR[2] = k
-	UNLIT_COLOR[3] = k
-	return k
+	UNLIT_COLOR[1] = UNLIT_TINT[1] * light   -- picker values (UNLIT_TINT), x daylight
+	UNLIT_COLOR[2] = UNLIT_TINT[2] * light
+	UNLIT_COLOR[3] = UNLIT_TINT[3] * light
+	return math.max(UNLIT_TINT[1], UNLIT_TINT[2], UNLIT_TINT[3]) * light
 end
 
 -- ===== Backlit rim around the painted comma =====
@@ -153,6 +156,15 @@ end
 local RIM_WIDTH = 3.3    -- how far the glow reaches past the comma's edge (screen px)
 local RIM_LEVEL = 0.10   -- glow strength right at the edge (0..1), fades outward
 local RIM_STEPS = 4      -- soft fade made of this many bands (outer = faint, inner = strong)
+-- 2026-12-08: the glow is drawn only in (almost) full darkness; it is hundreds of small drawing
+-- calls per frame, so skipping it by day and at dusk saves FPS. Same values in ils_freq_text.lua.
+local GLOW_START_SUN = -4.0   -- sun pitch (deg): above this no glow at all
+local GLOW_FULL_SUN = -6.0    -- sun pitch (deg): fully dark, full glow
+local function glowFactor()
+	local t = (GLOW_START_SUN - get(sun_pitch_unlit)) / (GLOW_START_SUN - GLOW_FULL_SUN)
+	if t <= 0 then return 0 elseif t >= 1 then return 1 end
+	return t * t * (3 - 2 * t)
+end
 -- comma shape/position: must match the 3D comma mesh (same numbers it was built from)
 local COMMA_SIZE = 5.5   -- radius of the round head (screen px)
 local COMMA_TAIL = 10.5  -- tail length below the head (screen px)
@@ -258,6 +270,42 @@ local function drawRim(k)
 end
 -- ==================================================
 
+-- 2026-12-12 (user): the glow is drawn ONCE into a small picture (render target) the first
+-- time it is needed; every frame after that it is one drawTexture call (was ~950 drawing
+-- calls per comma per frame). Same shape and colours; brightness k scales the picture.
+local RIM_PAD = RIM_WIDTH * RES + 2
+local rimX0, rimY0, rimW, rimH
+do
+	local x0, y0, x1, y1 = math.huge, math.huge, -math.huge, -math.huge
+	for _, p in ipairs(RIM_PTS) do
+		if p[1] < x0 then x0 = p[1] end
+		if p[1] > x1 then x1 = p[1] end
+		if p[2] < y0 then y0 = p[2] end
+		if p[2] > y1 then y1 = p[2] end
+	end
+	rimX0 = math.floor(x0 - RIM_PAD); rimY0 = math.floor(y0 - RIM_PAD)
+	rimW = math.ceil(x1 + RIM_PAD) - rimX0; rimH = math.ceil(y1 + RIM_PAD) - rimY0
+end
+local rimTex = nil
+local RIM_TEX_COLOR = {1, 1, 1, 1}
+-- made before the screen picture target is switched on (never one target inside another)
+local function ensureRimTex()
+	if rimTex or RIM_LEVEL <= 0 or RIM_WIDTH <= 0 then return end
+	rimTex = sasl.gl.createRenderTarget(rimW, rimH)
+	sasl.gl.setRenderTarget(rimTex, true)
+	saveGraphicsContext()
+	setTranslateTransform(-rimX0, -rimY0)
+	drawRim(1)
+	restoreGraphicsContext()
+	sasl.gl.restoreRenderTarget()
+end
+local function drawRimTex(k)
+	if RIM_LEVEL <= 0 or RIM_WIDTH <= 0 then return end
+	ensureRimTex()
+	RIM_TEX_COLOR[1] = k; RIM_TEX_COLOR[2] = k; RIM_TEX_COLOR[3] = k
+	drawTexture(rimTex, rimX0, rimY0, rimW, rimH, RIM_TEX_COLOR)
+end
+
 local function formatDist(dist)
 	-- Truncate to 0.1 like the M donor (small +0.03 so e.g. 12.3999 shows 12.4),
 	-- which counts like a real display instead of flickering on rounding.
@@ -281,16 +329,10 @@ local function drawChar(i, ch, color)
 	drawTexture(img, x, y, DRAW_W, DRAW_H, color or LIT_COLOR)
 end
 
-function draw()
+local function drawScreen(isPowered)
 	drawRectangle(0, 0, size[1], size[2], 0, 0, 0, 1)  -- black background
 
 	-- called every frame (it also drives the MILE/KM lamps)
-	local isPowered
-	if type(get(powered)) == "function" then
-		isPowered = get(powered)()
-	else
-		isPowered = get(powered)
-	end
 
 	-- faint unlit segments first (always visible, powered or not, like the
 	-- physical segment pattern of a real display), lit digits on top
@@ -316,12 +358,13 @@ function draw()
 		if b == nil then b = 1 end
 		if b < 0 then b = 0 elseif b > 1 then b = 1 end
 		local k = BRIGHT_MIN + (1 - BRIGHT_MIN) * b
-		LIT_COLOR[1] = k   -- the picture is already red: dim it evenly
-		LIT_COLOR[2] = k
-		LIT_COLOR[3] = k
+		LIT_COLOR[1] = LIT_TINT[1] * k   -- picker values (LIT_TINT) x knob
+		LIT_COLOR[2] = LIT_TINT[2] * k
+		LIT_COLOR[3] = LIT_TINT[3] * k
 
 		-- backlit rim around the painted comma (behind the paint, before the digits)
-		drawRim(k)
+		local glow = glowFactor()
+		if glow > 0.01 then drawRimTex(k * glow) end
 
 		local text = formatDist(dist)
 		text = text:sub(1, 3) .. " " .. text:sub(5)   -- drop the point (painted comma on the glass)
@@ -330,4 +373,45 @@ function draw()
 		end
 	end
 
+end
+
+-- ===== 2026-12-12 (user): screen picture kept between frames =====
+-- The whole screen is drawn into its own picture only when something shown changes
+-- (number, power, brightness knob, day/night level); every other frame it is 1 drawTexture.
+local screenCache, lastKey = nil, nil
+local CACHE_COLOR = {1, 1, 1, 1}
+local function q(x) return math.floor((x or 0) * 500 + 0.5) end
+local function showCached(key, isPowered)
+	if screenCache and key == lastKey then
+		drawTexture(screenCache, 0, 0, size[1], size[2], CACHE_COLOR)
+		return
+	end
+	ensureRimTex()
+	if not screenCache then screenCache = sasl.gl.createRenderTarget(size[1], size[2]) end
+	sasl.gl.setRenderTarget(screenCache, true)
+	drawScreen(isPowered)
+	sasl.gl.restoreRenderTarget()
+	lastKey = key
+	drawTexture(screenCache, 0, 0, size[1], size[2], CACHE_COLOR)
+end
+
+function draw()
+	-- called every frame (it also drives the MILE/KM lamps)
+	local isPowered
+	if type(get(powered)) == "function" then
+		isPowered = get(powered)()
+	else
+		isPowered = get(powered)
+	end
+	local u = UNLIT_SEGMENTS and updateUnlitColor(isPowered) or 0
+	local key
+	if isPowered then
+		local mk = get(mileKm)
+		local dist = get(distNm)
+		if mk == 1 then dist = dist * 1.852 end
+		key = string.format("P%s|%d|%d|%d|%d", formatDist(dist), mk, q(get(bright) or 1), q(glowFactor()), q(u))
+	else
+		key = string.format("O|%d", q(u))
+	end
+	showCached(key, isPowered)
 end
