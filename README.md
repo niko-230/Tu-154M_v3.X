@@ -4,7 +4,7 @@ This mod is based entirely on Tu-154B-2 CE
 
 It comes with 2 optional cockpits:
 
-1. UNS/KLN navigation + Kontur
+1. UNS/KLN navigation + UNS MFD640 /or Kontur/
 2. KLN/NVU navigation
 
 Introduced cahnges on top of B-2:
@@ -32,6 +32,10 @@ In v3.2.3.1
 - In ground equipment if you set Civil, you get soft engine covers. Military and Default keep hard covers
 - some visual and sound refinements
 
+In v3.3
+- UNS MFD640 replaces Kontur
+- Groza M 154 radar recreated and fully functional
+
 Future development:
-- refinements
+- Kontur option
 - English cockpit version
