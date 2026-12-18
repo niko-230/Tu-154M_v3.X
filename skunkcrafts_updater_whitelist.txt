@@ -1236,7 +1236,7 @@ objects/azs_panel.png|3950294998
 objects/azs_panel_LIT.png|47489282
 objects/azs_panels.obj|18582109
 objects/cabin_glass_out.obj|2272218505
-objects/cockpit_1_RUS.obj|2754854256
+objects/cockpit_1_RUS.obj|3342587254
 objects/cockpit_1_RUS.png|3551912759
 objects/cockpit_1_RUS_LIT.png|2625382336
 objects/cockpit_1_RUS_NML.png|1862851333
@@ -1276,12 +1276,12 @@ objects/cockpit_eng_shell_M_RUS.obj|3454895388
 objects/cockpit_eng_shell_M_RUS.png|1236957517
 objects/cockpit_eng_shell_M_RUS_LIT.png|3350826163
 objects/cockpit_eng_stp_B_RUS.obj|2600002560
-objects/cockpit_front_panel_RUS.obj|1989115315
-objects/cockpit_front_panel_RUS.png|3009541164
-objects/cockpit_front_panel_RUS_LIT.png|3211354796
+objects/cockpit_front_panel_RUS.obj|3764158477
+objects/cockpit_front_panel_RUS.png|3021190826
+objects/cockpit_front_panel_RUS_LIT.png|3785001856
 objects/cockpit_front_panel_RUS_NML.png|1862732618
-objects/cockpit_front_panel_blend_RUS.obj|3815429449
-objects/cockpit_front_panel_kontur_RUS.obj|3890997875
+objects/cockpit_front_panel_blend_RUS.obj|2674938565
+objects/cockpit_front_panel_kontur_RUS.obj|783032770
 objects/cockpit_front_panel_kontur_RUS.png|3474272359
 objects/cockpit_front_panel_kontur_RUS_NML.png|3697007778
 objects/cockpit_glass.obj|1007161769
@@ -1779,11 +1779,11 @@ plugins/sasl/data/modules/Custom Module/main_panel/dme_dist_text.lua|610448200
 plugins/sasl/data/modules/Custom Module/main_panel/door_panel.lua|327954315
 plugins/sasl/data/modules/Custom Module/main_panel/eup53.lua|1690184004
 plugins/sasl/data/modules/Custom Module/main_panel/gns430.lua|1613272055
-plugins/sasl/data/modules/Custom Module/main_panel/ils_display.lua|1385232252
+plugins/sasl/data/modules/Custom Module/main_panel/ils_display.lua|2785263125
 plugins/sasl/data/modules/Custom Module/main_panel/ils_freq_text.lua|916794884
 plugins/sasl/data/modules/Custom Module/main_panel/ins_test.lua|2161270574
 plugins/sasl/data/modules/Custom Module/main_panel/mach_meters.lua|1123370734
-plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|1333439868
+plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|756275714
 plugins/sasl/data/modules/Custom Module/main_panel/mech_aneroid.lua|887324924
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640.lua|2096739985
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-Medium.ttf|219253981
