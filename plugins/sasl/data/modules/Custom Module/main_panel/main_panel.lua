@@ -223,3 +223,15 @@ components = {
 	},
 	
 }
+
+-- 2026-12-18: cockpit v1 TCAS display goes dark blue-black while the TCAS is off.
+-- Drawn after all components, so over mfd640.lua's display background (same place, same power check).
+local tx_kontur = globalPropertyi("tu154b2/custom/b2/kontur_on")
+local tx_pwr    = globalPropertyf("sim/custom/tcas2000/tcas_pwr")
+local TX_BG_OFF = { 0.04, 0.04, 0.08, 1 }
+function draw()
+	drawAll(components)
+	if get(tx_kontur) == 1 and get(tx_pwr) < 1 then
+		sasl.gl.drawRectangle(1015.75, 7, 390.5, 86, TX_BG_OFF)
+	end
+end

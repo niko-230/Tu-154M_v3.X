@@ -366715,6 +366715,8 @@ TRIS 198303 24
 ATTR_cull
 ATTR_light_level_reset
 # Kurs-MP small knobs: NAV1 left / NAV2 left = screen brightness (like the DME knobs), the two right ones stay fixed
+# 2026-12-18 (user): YARK / ZVUK knob caps lit together with their Kurs-MP face (SD-75 1 / SD-75 2 on and powered)
+ATTR_light_level 0.000000 1.000000 tu154b2/custom/lights/kursmp_face_1
 ANIM_begin
 ANIM_trans -0.243985 -1.106380 -21.258499 -0.243985 -1.106380 -21.258499 0.000000 0.000000 none
 ANIM_rotate 0.000000 0.843400 -0.537287 0.000000 270.000000 0.000000 1.000000 tu154b2/custom/lights/ils_bright_l
@@ -366722,6 +366724,7 @@ ANIM_trans 0.243985 1.106380 21.258499 0.243985 1.106380 21.258499 0.000000 0.00
 TRIS 198327 90
 ANIM_end
 TRIS 198417 90
+ATTR_light_level 0.000000 1.000000 tu154b2/custom/lights/kursmp_face_2
 ANIM_begin
 ANIM_trans 0.158234 -1.106380 -21.258499 0.158234 -1.106380 -21.258499 0.000000 0.000000 none
 ANIM_rotate 0.000000 0.843400 -0.537287 0.000000 270.000000 0.000000 1.000000 tu154b2/custom/lights/ils_bright_r
@@ -366729,6 +366732,7 @@ ANIM_trans -0.158234 1.106380 21.258499 -0.158234 1.106380 21.258499 0.000000 0.
 TRIS 198507 90
 ANIM_end
 TRIS 198597 90
+ATTR_light_level_reset
 ANIM_begin
 ANIM_trans -0.245700 -1.083050 -21.230400 -0.245700 -1.083050 -21.230400 0.000000 0.000000 none
 ANIM_rotate 1.000000 0.000000 0.000000 40.000000 -40.000000 0.000000 1.000000 tu154b2/custom/switchers/nav_1_mode

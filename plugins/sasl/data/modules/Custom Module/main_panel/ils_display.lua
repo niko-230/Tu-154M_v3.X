@@ -54,12 +54,21 @@ ils_bright_r = createGlobalPropertyf("tu154b2/custom/lights/ils_bright_r", 1.0)
 -- (no cockpit flood light reaches the overhead, so the paint went almost black at night).
 ils_comma_night = createGlobalPropertyf("tu154b2/custom/lights/ils_comma_night", 0.0)
 
+-- 2026-12-18 (user): the Kurs-MP face lit textures follow SD-75 1 / SD-75 2 power too (same check as the
+-- screens): 1 = powered. Used by ATTR_light_level in cockpit_front_panel_RUS.obj / cockpit_front_panel_kontur_RUS.obj.
+kursmp_face_1 = createGlobalPropertyf("tu154b2/custom/lights/kursmp_face_1", 0)
+kursmp_face_2 = createGlobalPropertyf("tu154b2/custom/lights/kursmp_face_2", 0)
+
 local function powered_1()
-	return get(sd67_on_1) == 1 and get(bus36_volt) > 30 and get(bus115_volt) > 100
+	local p = get(sd67_on_1) == 1 and get(bus36_volt) > 30 and get(bus115_volt) > 100
+	set(kursmp_face_1, p and 1 or 0)
+	return p
 end
 
 local function powered_2()
-	return get(sd67_on_2) == 1 and get(bus36_volt) > 30 and get(bus115_volt) > 100
+	local p = get(sd67_on_2) == 1 and get(bus36_volt) > 30 and get(bus115_volt) > 100
+	set(kursmp_face_2, p and 1 or 0)
+	return p
 end
 
 -- RIGHT screen = NAV2

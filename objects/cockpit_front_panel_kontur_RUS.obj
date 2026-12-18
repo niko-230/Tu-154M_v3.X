@@ -74767,7 +74767,10 @@ ATTR_solid_camera
 ATTR_light_level 0.000000 1.000000 tu154b2/custom/light/no_LIT
 TRIS 0 7770
 # 2026-12-12 (user): M donor RSBN channel panel (box, face, bolts) at M coordinates - cockpit v1 (this object is v1-only); art copied 1:1 into the old DME spot / bottom-left of cockpit_front_panel_kontur_RUS.png
+# 2026-12-18 (user): RSBN panel lit texture on only while the RSBN is powered (like Kurs-MP / VHF), was no_LIT
+ATTR_light_level 0.000000 1.000000 tu154b2/custom/radio/rsbn_cc
 TRIS 111423 1074
+ATTR_light_level 0.000000 1.000000 tu154b2/custom/light/no_LIT
 ATTR_no_solid_camera
 ATTR_light_level_reset
 TRIS 7770 6780
@@ -74955,10 +74958,6 @@ ANIM_rotate 0.000000 -0.139148 -0.990272 0.000000 5.000000 0.000000 10.000000 si
 ANIM_trans -0.039832 1.669630 21.585217 -0.039832 1.669630 21.585217 0.000000 0.000000 none
 TRIS 22515 144
 ANIM_end
-ATTR_light_level 0.000000 1.000000 tu154b2/custom/radio/nav1_pow_cc
-TRIS 22659 132
-ATTR_light_level 0.000000 1.000000 tu154b2/custom/radio/nav2_pow_cc
-TRIS 22791 132
 ATTR_light_level_reset
 # DME painted white comma (left + right screen) - uses a plain white spot of this object's texture,
 # so it is lit like any other painted surface (sun, cockpit lights, shadows), never glowing.
