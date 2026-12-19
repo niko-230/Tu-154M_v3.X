@@ -1,6 +1,6 @@
 AviTab.json|1925732311
 KLNconfig.txt|1794991614
-README.md|1108412363
+README.md|2529595717
 airfoils/NACA 0009 (symmetrical).afl|3143184736
 airfoils/hstab.afl|1427296503
 airfoils/vstab.afl|3305887970
@@ -1283,7 +1283,6 @@ objects/cockpit_front_panel_RUS_NML.png|1862732618
 objects/cockpit_front_panel_blend_RUS.obj|2674938565
 objects/cockpit_front_panel_kontur_RUS.obj|783032770
 objects/cockpit_front_panel_kontur_RUS.png|3474272359
-objects/cockpit_front_panel_kontur_RUS_NML.png|3697007778
 objects/cockpit_glass.obj|1007161769
 objects/cockpit_glass.png|4255432362
 objects/cockpit_glass_LIT.png|1291223038
@@ -1310,7 +1309,7 @@ objects/engines.obj|1456186975
 objects/engines.png|1418007954
 objects/engines_NML.png|4038384922
 objects/ext_stuff.png|2179852355
-objects/fuselage.obj|155301577
+objects/fuselage.obj|459305829
 objects/fuselage.png|2401801060
 objects/fuselage_NML.png|398479388
 objects/gears.obj|2693320172
@@ -1515,7 +1514,7 @@ plugins/KLN90B/data/modules/configuration/widgetResources/SourceCodePro.ttf|1932
 plugins/KLN90B/data/modules/configuration/wprefs.ini|2973708068
 plugins/KLN90B/data/modules/main.lua|3535876057
 plugins/KLN90B/data/modules/popupsPositions.txt|1935643396
-plugins/KLN90B/data/modules/state.txt|3284617089
+plugins/KLN90B/data/modules/state.txt|4135917669
 plugins/KLN90B/data/output/SASLLog.txt|3340171792
 plugins/KLN90B/data/output/readme.txt|1889794412
 plugins/KLN90B/functions.txt|3249875689
@@ -1665,6 +1664,8 @@ plugins/sasl/data/modules/Custom Module/arc_alpha_decay.lua|1056793961
 plugins/sasl/data/modules/Custom Module/basic_font.fnt|2606671770
 plugins/sasl/data/modules/Custom Module/basic_font_0.png|2855065150
 plugins/sasl/data/modules/Custom Module/black_box/01_07_59_007.bbox|1442208826
+plugins/sasl/data/modules/Custom Module/black_box/25_06_59_005.bbox|3107197779
+plugins/sasl/data/modules/Custom Module/black_box/26_06_59_006.bbox|4013094554
 plugins/sasl/data/modules/Custom Module/black_digit_strip.png|3719846
 plugins/sasl/data/modules/Custom Module/bold_digit_strip.png|337613646
 plugins/sasl/data/modules/Custom Module/brake_system/brake_system.lua|1503710279
@@ -2956,9 +2957,9 @@ plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro-LICENSE.tx
 plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro.ttf|193207767
 plugins/sasl/data/modules/configuration/wprefs.ini|2180162431
 plugins/sasl/data/modules/main.lua|3554999022
-plugins/sasl/data/modules/state.txt|2564791004
+plugins/sasl/data/modules/state.txt|3318087508
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|3353073614
+plugins/sasl/data/output/SASLLog.txt|4278896000
 plugins/sasl/data/output/readme.txt|1889794412
 plugins/sasl/data/scripts/init.lua|2732355382
 plugins/sasl/functions.txt|3249875689

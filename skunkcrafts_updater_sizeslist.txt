@@ -1,6 +1,6 @@
 AviTab.json|124
 KLNconfig.txt|653
-README.md|1045
+README.md|1320
 airfoils/NACA 0009 (symmetrical).afl|25075
 airfoils/hstab.afl|25047
 airfoils/vstab.afl|24843
@@ -1283,7 +1283,6 @@ objects/cockpit_front_panel_RUS_NML.png|7194358
 objects/cockpit_front_panel_blend_RUS.obj|457501
 objects/cockpit_front_panel_kontur_RUS.obj|5739655
 objects/cockpit_front_panel_kontur_RUS.png|16191758
-objects/cockpit_front_panel_kontur_RUS_NML.png|8309948
 objects/cockpit_glass.obj|520573
 objects/cockpit_glass.png|2145750
 objects/cockpit_glass_LIT.png|46733
@@ -1310,7 +1309,7 @@ objects/engines.obj|1786107
 objects/engines.png|1998536
 objects/engines_NML.png|2357273
 objects/ext_stuff.png|20464
-objects/fuselage.obj|2295732
+objects/fuselage.obj|2378160
 objects/fuselage.png|5796635
 objects/fuselage_NML.png|962543
 objects/gears.obj|5432333
@@ -1665,6 +1664,8 @@ plugins/sasl/data/modules/Custom Module/arc_alpha_decay.lua|29569
 plugins/sasl/data/modules/Custom Module/basic_font.fnt|14720
 plugins/sasl/data/modules/Custom Module/basic_font_0.png|25281
 plugins/sasl/data/modules/Custom Module/black_box/01_07_59_007.bbox|3038775
+plugins/sasl/data/modules/Custom Module/black_box/25_06_59_005.bbox|2823903
+plugins/sasl/data/modules/Custom Module/black_box/26_06_59_006.bbox|2204400
 plugins/sasl/data/modules/Custom Module/black_digit_strip.png|5262
 plugins/sasl/data/modules/Custom Module/bold_digit_strip.png|5728
 plugins/sasl/data/modules/Custom Module/brake_system/brake_system.lua|23086
@@ -2958,7 +2959,7 @@ plugins/sasl/data/modules/configuration/wprefs.ini|274
 plugins/sasl/data/modules/main.lua|4966
 plugins/sasl/data/modules/state.txt|2716
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|37822
+plugins/sasl/data/output/SASLLog.txt|36990
 plugins/sasl/data/output/readme.txt|57
 plugins/sasl/data/scripts/init.lua|43226
 plugins/sasl/functions.txt|6374
