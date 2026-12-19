@@ -1282,7 +1282,7 @@ objects/cockpit_front_panel_RUS_LIT.png|3785001856
 objects/cockpit_front_panel_RUS_NML.png|1862732618
 objects/cockpit_front_panel_blend_RUS.obj|2674938565
 objects/cockpit_front_panel_kontur_RUS.obj|783032770
-objects/cockpit_front_panel_kontur_RUS.png|3474272359
+objects/cockpit_front_panel_kontur_RUS.png|1236854954
 objects/cockpit_glass.obj|1007161769
 objects/cockpit_glass.png|4255432362
 objects/cockpit_glass_LIT.png|1291223038
