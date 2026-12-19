@@ -49,6 +49,9 @@ defineProperty("hydro_long_control_cap", globalPropertyi("tu154b2/custom/switche
 
 defineProperty("ZK_select", globalPropertyi("tu154b2/custom/switchers/ZK_select")) -- 
 defineProperty("nav_select", globalPropertyi("tu154b2/custom/switchers/nav_select")) -- 
+defineProperty("kontur_on_absu", globalPropertyi("tu154b2/custom/b2/kontur_on")) -- cockpit v1 (Kontur) = 1
+defineProperty("uns_lamp_v1", globalPropertyf("tu154b2/custom/lights/uns_lamp_v1")) -- cockpit v1: UNS lamp next to СНС (created in dataref_creator_1.lua)
+local uns_lamp_v1_val = 0
 defineProperty("vbe_select", globalPropertyi("tu154b2/custom/switchers/vbe_select")) -- 
 
 
@@ -982,6 +985,17 @@ local function lamps()
 	
 	local sns_lamp_brt = math.max(bool2int(roll_mode >= 1 and roll_submode == 3 and get(nav_select) == 1) * lamps_brt * day_night, test_btn)
 	set(sns_lamp, sns_lamp_brt)
+	
+	-- cockpit v1: UNS lamp (source switch on UNS, former НВУ position), smoothed like the other lamps
+	local uns_lamp_brt = 0
+	if get(kontur_on_absu) == 1 then
+		uns_lamp_brt = math.max(bool2int(roll_mode >= 1 and roll_submode == 3 and get(nav_select) == 0) * lamps_brt * day_night, test_btn)
+	end
+	local uns_f = math.min(1.0, 11 * get(frame_time))
+	uns_lamp_v1_val = uns_lamp_v1_val + (uns_lamp_brt - uns_lamp_v1_val) * uns_f
+	if uns_lamp_brt <= 0.001 and uns_lamp_v1_val <= 0.01 then uns_lamp_v1_val = 0 end
+	if uns_lamp_brt >= 0.999 and uns_lamp_v1_val >= 0.99 then uns_lamp_v1_val = 1 end
+	set(uns_lamp_v1, uns_lamp_v1_val)
 	
 	
 	local stab_h_brt = math.max(bool2int(pitch_mode == 2 and pitch_submode == 4) * lamps_brt * day_night, test_btn)
