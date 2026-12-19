@@ -1287,9 +1287,9 @@ objects/cockpit_glass.obj|1007161769
 objects/cockpit_glass.png|4255432362
 objects/cockpit_glass_LIT.png|1291223038
 objects/cockpit_glass_NML.png|1447814131
-objects/cockpit_lamps_RUS.obj|1848544351
-objects/cockpit_lamps_RUS.png|2423393120
-objects/cockpit_lamps_RUS_LIT.png|2123132449
+objects/cockpit_lamps_RUS.obj|2866531962
+objects/cockpit_lamps_RUS.png|3139230359
+objects/cockpit_lamps_RUS_LIT.png|3718937530
 objects/cockpit_lt.obj|3548292284
 objects/cockpit_shtorki.obj|739685473
 objects/cockpit_shtorki.png|3211810447
@@ -1309,7 +1309,7 @@ objects/engines.obj|1456186975
 objects/engines.png|1418007954
 objects/engines_NML.png|4038384922
 objects/ext_stuff.png|2179852355
-objects/fuselage.obj|459305829
+objects/fuselage.obj|155301577
 objects/fuselage.png|2401801060
 objects/fuselage_NML.png|398479388
 objects/gears.obj|2693320172
@@ -1514,7 +1514,7 @@ plugins/KLN90B/data/modules/configuration/widgetResources/SourceCodePro.ttf|1932
 plugins/KLN90B/data/modules/configuration/wprefs.ini|2973708068
 plugins/KLN90B/data/modules/main.lua|3535876057
 plugins/KLN90B/data/modules/popupsPositions.txt|1935643396
-plugins/KLN90B/data/modules/state.txt|4135917669
+plugins/KLN90B/data/modules/state.txt|2478822028
 plugins/KLN90B/data/output/SASLLog.txt|3340171792
 plugins/KLN90B/data/output/readme.txt|1889794412
 plugins/KLN90B/functions.txt|3249875689
@@ -1682,7 +1682,7 @@ plugins/sasl/data/modules/Custom Module/controls/nosewheel.lua|2655821626
 plugins/sasl/data/modules/Custom Module/controls/trimmers.lua|1069990597
 plugins/sasl/data/modules/Custom Module/creator_script.lua|3810326189
 plugins/sasl/data/modules/Custom Module/creator_script_SC.lua|111584067
-plugins/sasl/data/modules/Custom Module/dataref_creator_1.lua|2385323582
+plugins/sasl/data/modules/Custom Module/dataref_creator_1.lua|3828902852
 plugins/sasl/data/modules/Custom Module/dataref_creator_2.lua|1207094524
 plugins/sasl/data/modules/Custom Module/dataref_creator_3.lua|3857652991
 plugins/sasl/data/modules/Custom Module/digit_background.png|1692763091
@@ -1761,7 +1761,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_fails.lua|903252600
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_indicator.lua|1856700851
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_integrator.lua|17986017
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_mode.lua|741582506
-plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_panel.lua|1351297743
+plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_panel.lua|2767381738
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_ppn.lua|3610092110
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_svk.lua|3747036409
 plugins/sasl/data/modules/Custom Module/main_panel/absu/ra56_pitch_logic.lua|1530428543
@@ -1784,9 +1784,9 @@ plugins/sasl/data/modules/Custom Module/main_panel/ils_display.lua|2785263125
 plugins/sasl/data/modules/Custom Module/main_panel/ils_freq_text.lua|916794884
 plugins/sasl/data/modules/Custom Module/main_panel/ins_test.lua|2161270574
 plugins/sasl/data/modules/Custom Module/main_panel/mach_meters.lua|1123370734
-plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|756275714
+plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|1333439868
 plugins/sasl/data/modules/Custom Module/main_panel/mech_aneroid.lua|887324924
-plugins/sasl/data/modules/Custom Module/main_panel/mfd640.lua|2096739985
+plugins/sasl/data/modules/Custom Module/main_panel/mfd640.lua|3642796575
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-Medium.ttf|219253981
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-OFL.txt|674222683
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_terrain_10m.bin|111736334
@@ -2957,9 +2957,9 @@ plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro-LICENSE.tx
 plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro.ttf|193207767
 plugins/sasl/data/modules/configuration/wprefs.ini|2180162431
 plugins/sasl/data/modules/main.lua|3554999022
-plugins/sasl/data/modules/state.txt|3318087508
+plugins/sasl/data/modules/state.txt|3069193049
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|4278896000
+plugins/sasl/data/output/SASLLog.txt|1899770705
 plugins/sasl/data/output/readme.txt|1889794412
 plugins/sasl/data/scripts/init.lua|2732355382
 plugins/sasl/functions.txt|3249875689

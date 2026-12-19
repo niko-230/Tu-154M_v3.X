@@ -1287,9 +1287,9 @@ objects/cockpit_glass.obj|520573
 objects/cockpit_glass.png|2145750
 objects/cockpit_glass_LIT.png|46733
 objects/cockpit_glass_NML.png|232
-objects/cockpit_lamps_RUS.obj|7861848
-objects/cockpit_lamps_RUS.png|13561283
-objects/cockpit_lamps_RUS_LIT.png|9329945
+objects/cockpit_lamps_RUS.obj|7996026
+objects/cockpit_lamps_RUS.png|15050202
+objects/cockpit_lamps_RUS_LIT.png|9964095
 objects/cockpit_lt.obj|14004
 objects/cockpit_shtorki.obj|1247615
 objects/cockpit_shtorki.png|4944257
@@ -1309,7 +1309,7 @@ objects/engines.obj|1786107
 objects/engines.png|1998536
 objects/engines_NML.png|2357273
 objects/ext_stuff.png|20464
-objects/fuselage.obj|2378160
+objects/fuselage.obj|2295732
 objects/fuselage.png|5796635
 objects/fuselage_NML.png|962543
 objects/gears.obj|5432333
@@ -1682,7 +1682,7 @@ plugins/sasl/data/modules/Custom Module/controls/nosewheel.lua|6036
 plugins/sasl/data/modules/Custom Module/controls/trimmers.lua|16839
 plugins/sasl/data/modules/Custom Module/creator_script.lua|2326
 plugins/sasl/data/modules/Custom Module/creator_script_SC.lua|2082
-plugins/sasl/data/modules/Custom Module/dataref_creator_1.lua|165864
+plugins/sasl/data/modules/Custom Module/dataref_creator_1.lua|166011
 plugins/sasl/data/modules/Custom Module/dataref_creator_2.lua|82941
 plugins/sasl/data/modules/Custom Module/dataref_creator_3.lua|20693
 plugins/sasl/data/modules/Custom Module/digit_background.png|13168
@@ -1761,7 +1761,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_fails.lua|17176
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_indicator.lua|1778
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_integrator.lua|4943
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_mode.lua|51297
-plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_panel.lua|54598
+plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_panel.lua|55521
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_ppn.lua|6738
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_svk.lua|55973
 plugins/sasl/data/modules/Custom Module/main_panel/absu/ra56_pitch_logic.lua|14222
@@ -1784,9 +1784,9 @@ plugins/sasl/data/modules/Custom Module/main_panel/ils_display.lua|4446
 plugins/sasl/data/modules/Custom Module/main_panel/ils_freq_text.lua|19158
 plugins/sasl/data/modules/Custom Module/main_panel/ins_test.lua|1779
 plugins/sasl/data/modules/Custom Module/main_panel/mach_meters.lua|2261
-plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|12508
+plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|11994
 plugins/sasl/data/modules/Custom Module/main_panel/mech_aneroid.lua|16543
-plugins/sasl/data/modules/Custom Module/main_panel/mfd640.lua|65024
+plugins/sasl/data/modules/Custom Module/main_panel/mfd640.lua|65131
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-Medium.ttf|157456
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-OFL.txt|4394
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_terrain_10m.bin|4669920
