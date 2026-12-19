@@ -1,18 +1,11 @@
 state = {
+    ['legacyPopups'] = {
+    };
     ['contextWindows'] = {
-        ['MD41'] = {
-            ['position'] = {
-                [1] = 120;
-                [2] = 522;
-                [3] = 411;
-                [4] = 177;
-            };
-            ['visible'] = false;
+        ['KLN90B'] = {
             ['mode'] = {
                 [1] = 0;
             };
-        };
-        ['KLN90B'] = {
             ['position'] = {
                 [1] = 428;
                 [2] = 143;
@@ -20,11 +13,11 @@ state = {
                 [4] = 257;
             };
             ['visible'] = false;
+        };
+        ['KLN90B_DISPLAY'] = {
             ['mode'] = {
                 [1] = 0;
             };
-        };
-        ['KLN90B_DISPLAY'] = {
             ['position'] = {
                 [1] = 127;
                 [2] = 381;
@@ -32,11 +25,18 @@ state = {
                 [4] = 282;
             };
             ['visible'] = false;
+        };
+        ['MD41'] = {
             ['mode'] = {
                 [1] = 0;
             };
+            ['position'] = {
+                [1] = 120;
+                [2] = 522;
+                [3] = 411;
+                [4] = 177;
+            };
+            ['visible'] = false;
         };
-    };
-    ['legacyPopups'] = {
     };
 };

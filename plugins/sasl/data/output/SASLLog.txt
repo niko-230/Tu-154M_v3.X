@@ -465,7 +465,7 @@
 [TU154M INFO]: [LUA]: requesting	uns_core
 [TU154M INFO]: [LUA]: loading	uns_popup
 [TU154M INFO]: [LUA]: requesting	uns_core
-[TU154M INFO]: Scripts loading time: 0.8080
+[TU154M INFO]: Scripts loading time: 0.8297
 [TU154M INFO]: Module loaded
 [TU154M INFO]: Initializing modules...
 [TU154M DEBUG]: [LUA]: Tiles created
@@ -556,12 +556,6 @@
 [TU154M DEBUG]: [LUA]: PA-3 Config: APT hidden
 [TU154M INFO]: [LUA]: "crew_voices"	PREPARE
 [TU154M INFO]: [LUA]: "save_state"	reading last state: OK
-[TU154M INFO]: [LUA]: requesting	uns_core
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=1 op=true rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=8576 err=- sweep=-10.7 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=1 op=true rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=78272 err=- sweep=20.5 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=1 op=true rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=140857 err=- sweep=-32.3 km=229
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=2 op=true rt=415 api=true precip_here=0.000 wx_cells=16/816 max=255 probe_hits=166516 err=- sweep=45.3 km=236
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=2 op=true rt=415 api=true precip_here=0.000 wx_cells=110/816 max=255 probe_hits=166516 err=- sweep=-61.2 km=236
 [TU154M INFO]: Disabling...
 [TU154M INFO]: [LUA]: "flight_controls"	flight controls released
 [TU154M INFO]: [LUA]: "rud_logic"	throttles released

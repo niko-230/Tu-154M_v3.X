@@ -32,6 +32,13 @@ In v3.2.3.1
 - In ground equipment if you set Civil, you get soft engine covers. Military and Default keep hard covers
 - some visual and sound refinements
 
+In v3.3
+- MFD640 replaces Kontur, shows also KLN route. Kontur wiil be an option in UNS cockpit later on
+- Groza M 154 radar comes in and gets full functionality
+- UNS-1 updated and it's Manual edited to follow the reshuffle
+- improvements to save recources on your system
+
+
 Future development:
 - refinements
 - English cockpit version
