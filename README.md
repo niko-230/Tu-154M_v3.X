@@ -4,7 +4,7 @@ This mod is based entirely on Tu-154B-2 CE
 
 It comes with 2 optional cockpits:
 
-1. UNS/KLN navigation + Kontur
+1. UNS/KLN navigation
 2. KLN/NVU navigation
 
 Introduced cahnges on top of B-2:
