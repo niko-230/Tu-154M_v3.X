@@ -1277,7 +1277,7 @@ objects/cockpit_eng_shell_M_RUS.png|1236957517
 objects/cockpit_eng_shell_M_RUS_LIT.png|3350826163
 objects/cockpit_eng_stp_B_RUS.obj|2600002560
 objects/cockpit_front_panel_RUS.obj|2349911174
-objects/cockpit_front_panel_RUS.png|1658287945
+objects/cockpit_front_panel_RUS.png|1456254656
 objects/cockpit_front_panel_RUS_LIT.png|3785001856
 objects/cockpit_front_panel_RUS_NML.png|2759887495
 objects/cockpit_front_panel_blend_RUS.obj|2178216303
