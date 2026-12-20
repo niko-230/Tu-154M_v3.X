@@ -1501,6 +1501,9 @@ createGlobalPropertyf("tu154b2/custom/controlls/debug4", 1)
 createGlobalPropertyf("tu154b2/custom/controlls/debug5", 1)
 createGlobalPropertyf("tu154b2/custom/controlls/debug6", 1)
 createGlobalPropertys("tu154b2/custom/controlls/debugstr")
+-- 2026-12-20 (user): v1 pressure table card on the captain radar box lid (pressure_table_v1.obj).
+-- 1 = card shown (default on load), 0 = hidden. Toggled by the click zone on the card.
+createGlobalPropertyi("tu154b2/custom/misc/pressure_table_show", 1)
 -- UNS brightness knob (instrument_brightness_ratio[16], shared with real Garmin knob at
 -- same index) loads near-max by X-Plane's own native default; no aircraft script anywhere
 -- in this project sets it. One-time startup override to minimum. This runs once, at plugin

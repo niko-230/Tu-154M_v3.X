@@ -9,7 +9,7 @@
 [TU154M INFO]: [LUA]: loading	dataref_creator_1
 [TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <sim/cockpit2/switches/instrument_brightness_ratio[16]> not found
 [TU154M WARN]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProperties.lua:297 in function <globalPropertyf>
-[TU154M WARN]: [STACK]:| ...ns/sasl/data/modules/Custom Module/dataref_creator_1.lua:1509 in function <f>
+[TU154M WARN]: [STACK]:| ...ns/sasl/data/modules/Custom Module/dataref_creator_1.lua:1512 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <dataref_creator_1>
 [TU154M WARN]: [STACK]:| ...2/Aircraft/Tu-154M_v3/plugins/sasl/data/modules/main.lua:131 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <c>
@@ -465,7 +465,7 @@
 [TU154M INFO]: [LUA]: requesting	uns_core
 [TU154M INFO]: [LUA]: loading	uns_popup
 [TU154M INFO]: [LUA]: requesting	uns_core
-[TU154M INFO]: Scripts loading time: 0.8033
+[TU154M INFO]: Scripts loading time: 0.8481
 [TU154M INFO]: Module loaded
 [TU154M INFO]: Initializing modules...
 [TU154M DEBUG]: [LUA]: Tiles created
@@ -556,6 +556,15 @@
 [TU154M DEBUG]: [LUA]: PA-3 Config: APT hidden
 [TU154M INFO]: [LUA]: "crew_voices"	PREPARE
 [TU154M INFO]: [LUA]: "save_state"	reading last state: OK
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=415 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
 [TU154M INFO]: Disabling...
 [TU154M INFO]: [LUA]: "flight_controls"	flight controls released
 [TU154M INFO]: [LUA]: "rud_logic"	throttles released
