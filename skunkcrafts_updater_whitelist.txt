@@ -1499,7 +1499,7 @@ plugins/KLN90B/data/modules/configuration/widgetResources/SourceCodePro.ttf|1932
 plugins/KLN90B/data/modules/configuration/wprefs.ini|2973708068
 plugins/KLN90B/data/modules/main.lua|3535876057
 plugins/KLN90B/data/modules/popupsPositions.txt|1935643396
-plugins/KLN90B/data/modules/state.txt|2060148263
+plugins/KLN90B/data/modules/state.txt|2538766956
 plugins/KLN90B/data/output/SASLLog.txt|3340171792
 plugins/KLN90B/data/output/readme.txt|1889794412
 plugins/KLN90B/functions.txt|3249875689
@@ -1769,7 +1769,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/ils_display.lua|2785263125
 plugins/sasl/data/modules/Custom Module/main_panel/ils_freq_text.lua|916794884
 plugins/sasl/data/modules/Custom Module/main_panel/ins_test.lua|2161270574
 plugins/sasl/data/modules/Custom Module/main_panel/mach_meters.lua|1123370734
-plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|1333439868
+plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|2928939618
 plugins/sasl/data/modules/Custom Module/main_panel/mech_aneroid.lua|887324924
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640.lua|3642796575
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-Medium.ttf|219253981
@@ -1816,7 +1816,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/radio/ark15.lua|2342067845
 plugins/sasl/data/modules/Custom Module/main_panel/radio/course_mp.lua|1786879442
 plugins/sasl/data/modules/Custom Module/main_panel/radio/dme.lua|3994353610
 plugins/sasl/data/modules/Custom Module/main_panel/radio/mrp.lua|3143167202
-plugins/sasl/data/modules/Custom Module/main_panel/radio/radio.lua|3616071491
+plugins/sasl/data/modules/Custom Module/main_panel/radio/radio.lua|1881502681
 plugins/sasl/data/modules/Custom Module/main_panel/radio/radio_fails.lua|1006523615
 plugins/sasl/data/modules/Custom Module/main_panel/radio/spu.lua|2438027140
 plugins/sasl/data/modules/Custom Module/main_panel/radio/vhf.lua|2652120818
@@ -2942,9 +2942,9 @@ plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro-LICENSE.tx
 plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro.ttf|193207767
 plugins/sasl/data/modules/configuration/wprefs.ini|2180162431
 plugins/sasl/data/modules/main.lua|3554999022
-plugins/sasl/data/modules/state.txt|2904564202
+plugins/sasl/data/modules/state.txt|3655394908
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|503582291
+plugins/sasl/data/output/SASLLog.txt|2027082948
 plugins/sasl/data/output/readme.txt|1889794412
 plugins/sasl/data/scripts/init.lua|2732355382
 plugins/sasl/functions.txt|3249875689
@@ -3047,7 +3047,7 @@ sounds/systems/flap.wav|2005905547
 sounds/systems/gear.wav|2005905547
 sounds/weather/wind.wav|1395809330
 tu154.acf|1005818630
-tu154_cockpit.obj|4160248458
+tu154_cockpit.obj|2993056379
 tu154_icon11.png|3209582602
 tu154_icon11_thumb.png|1246344774
 tu154_paint.png|1900202556

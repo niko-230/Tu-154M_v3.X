@@ -1769,7 +1769,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/ils_display.lua|4446
 plugins/sasl/data/modules/Custom Module/main_panel/ils_freq_text.lua|19158
 plugins/sasl/data/modules/Custom Module/main_panel/ins_test.lua|1779
 plugins/sasl/data/modules/Custom Module/main_panel/mach_meters.lua|2261
-plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|11994
+plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|12104
 plugins/sasl/data/modules/Custom Module/main_panel/mech_aneroid.lua|16543
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640.lua|65131
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-Medium.ttf|157456
@@ -1816,7 +1816,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/radio/ark15.lua|15671
 plugins/sasl/data/modules/Custom Module/main_panel/radio/course_mp.lua|13286
 plugins/sasl/data/modules/Custom Module/main_panel/radio/dme.lua|1667
 plugins/sasl/data/modules/Custom Module/main_panel/radio/mrp.lua|4241
-plugins/sasl/data/modules/Custom Module/main_panel/radio/radio.lua|8222
+plugins/sasl/data/modules/Custom Module/main_panel/radio/radio.lua|7276
 plugins/sasl/data/modules/Custom Module/main_panel/radio/radio_fails.lua|2509
 plugins/sasl/data/modules/Custom Module/main_panel/radio/spu.lua|14082
 plugins/sasl/data/modules/Custom Module/main_panel/radio/vhf.lua|15762
@@ -2944,7 +2944,7 @@ plugins/sasl/data/modules/configuration/wprefs.ini|274
 plugins/sasl/data/modules/main.lua|4966
 plugins/sasl/data/modules/state.txt|2716
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|354953
+plugins/sasl/data/output/SASLLog.txt|37343
 plugins/sasl/data/output/readme.txt|57
 plugins/sasl/data/scripts/init.lua|43226
 plugins/sasl/functions.txt|6374
@@ -3047,7 +3047,7 @@ sounds/systems/flap.wav|2188
 sounds/systems/gear.wav|2188
 sounds/weather/wind.wav|520560
 tu154.acf|2333230
-tu154_cockpit.obj|1803254
+tu154_cockpit.obj|1803559
 tu154_icon11.png|128557
 tu154_icon11_thumb.png|10696
 tu154_paint.png|6686
