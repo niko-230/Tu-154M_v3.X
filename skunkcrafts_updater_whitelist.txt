@@ -1270,7 +1270,7 @@ objects/cockpit_glass.obj|1124804195
 objects/cockpit_glass.png|3973577171
 objects/cockpit_glass_LIT.png|2990297914
 objects/cockpit_glass_NML.png|1447814131
-objects/cockpit_lamps_RUS.obj|574825444
+objects/cockpit_lamps_RUS.obj|2845475011
 objects/cockpit_lamps_RUS.png|582975053
 objects/cockpit_lamps_RUS_LIT.png|4057118701
 objects/cockpit_lt.obj|3548292284
@@ -1499,7 +1499,7 @@ plugins/KLN90B/data/modules/configuration/widgetResources/SourceCodePro.ttf|1932
 plugins/KLN90B/data/modules/configuration/wprefs.ini|2973708068
 plugins/KLN90B/data/modules/main.lua|3535876057
 plugins/KLN90B/data/modules/popupsPositions.txt|1935643396
-plugins/KLN90B/data/modules/state.txt|2538766956
+plugins/KLN90B/data/modules/state.txt|3469042751
 plugins/KLN90B/data/output/SASLLog.txt|3340171792
 plugins/KLN90B/data/output/readme.txt|1889794412
 plugins/KLN90B/functions.txt|3249875689
@@ -1616,15 +1616,6 @@ plugins/sasl/data/init/initTableHelpers.lua|4131520496
 plugins/sasl/data/init/readme.txt|2409820552
 plugins/sasl/data/modules/3rd-modules/json.lua|1024322645
 plugins/sasl/data/modules/3rd-modules/readme.txt|4035264026
-plugins/sasl/data/modules/3rd-modules/stb_stitch.lua|1793406360
-plugins/sasl/data/modules/3rd-modules/stb_stitch/BUILD.md|3885090449
-plugins/sasl/data/modules/3rd-modules/stb_stitch/CMakeLists.txt|3983630487
-plugins/sasl/data/modules/3rd-modules/stb_stitch/lin64.so|3671307314
-plugins/sasl/data/modules/3rd-modules/stb_stitch/mac.dylib|687094799
-plugins/sasl/data/modules/3rd-modules/stb_stitch/stb_image.h|1634844724
-plugins/sasl/data/modules/3rd-modules/stb_stitch/stb_image_write.h|3233375141
-plugins/sasl/data/modules/3rd-modules/stb_stitch/stb_image_write_lib.c|1547310178
-plugins/sasl/data/modules/3rd-modules/stb_stitch/win64.dll|4290076989
 plugins/sasl/data/modules/Custom Module/AVIA.ttf|1368415574
 plugins/sasl/data/modules/Custom Module/DataRefsTu154_1.txt|3525253911
 plugins/sasl/data/modules/Custom Module/DataRefsTu154_fail.txt|824404045
@@ -1784,20 +1775,9 @@ plugins/sasl/data/modules/Custom Module/main_panel/nav_draw.lua|1441848334
 plugins/sasl/data/modules/Custom Module/main_panel/nd_marks.png|48685744
 plugins/sasl/data/modules/Custom Module/main_panel/nd_route_draw.lua|335868090
 plugins/sasl/data/modules/Custom Module/main_panel/nvu/drefs.txt|985135991
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/editor/editor_background.lua|2677748391
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/editor/editor_button.lua|3593250814
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/editor/editor_label.lua|1076207770
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/editor/editor_leg.lua|1232633778
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/editor/editor_textfield.lua|2876467327
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/fpln_editor.lua|2745926293
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/moving_map.lua|1569931838
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/navaid_cache.lua|1156525842
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/nvu.lua|1358670451
+plugins/sasl/data/modules/Custom Module/main_panel/nvu/nvu.lua|2193306451
 plugins/sasl/data/modules/Custom Module/main_panel/nvu/nvu_logic.lua|3508682884
 plugins/sasl/data/modules/Custom Module/main_panel/nvu/nvu_panel.lua|2689689171
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/pa3_handdrawn_frag.glsl|4093923675
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/pa3_handdrawn_vert.glsl|1960375413
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/rsbn_names_ru.lua|1852044540
 plugins/sasl/data/modules/Custom Module/main_panel/pkp.lua|1949808281
 plugins/sasl/data/modules/Custom Module/main_panel/pnp.lua|1607642456
 plugins/sasl/data/modules/Custom Module/main_panel/radar/radar.lua|3845504117
@@ -1818,7 +1798,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/radio/dme.lua|3994353610
 plugins/sasl/data/modules/Custom Module/main_panel/radio/mrp.lua|3143167202
 plugins/sasl/data/modules/Custom Module/main_panel/radio/radio.lua|1881502681
 plugins/sasl/data/modules/Custom Module/main_panel/radio/radio_fails.lua|1006523615
-plugins/sasl/data/modules/Custom Module/main_panel/radio/spu.lua|2438027140
+plugins/sasl/data/modules/Custom Module/main_panel/radio/spu.lua|3196543162
 plugins/sasl/data/modules/Custom Module/main_panel/radio/vhf.lua|2652120818
 plugins/sasl/data/modules/Custom Module/main_panel/radio_display.lua|1341484219
 plugins/sasl/data/modules/Custom Module/main_panel/rmi.lua|1269609717
@@ -2942,9 +2922,9 @@ plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro-LICENSE.tx
 plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro.ttf|193207767
 plugins/sasl/data/modules/configuration/wprefs.ini|2180162431
 plugins/sasl/data/modules/main.lua|3554999022
-plugins/sasl/data/modules/state.txt|3655394908
+plugins/sasl/data/modules/state.txt|826659564
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|2027082948
+plugins/sasl/data/output/SASLLog.txt|4019622150
 plugins/sasl/data/output/readme.txt|1889794412
 plugins/sasl/data/scripts/init.lua|2732355382
 plugins/sasl/functions.txt|3249875689
@@ -2969,7 +2949,7 @@ plugins/xtlua/init/scripts/T154.config_i/T154.config_i.lua|490124425
 plugins/xtlua/init/scripts/T154.egpws/T154.egpws.lua|1775297070
 plugins/xtlua/init/scripts/T154.ipad/T154.ipad.lua|469341947
 plugins/xtlua/init/scripts/T154.kontur/T154.kontur.lua|3719476511
-plugins/xtlua/init/scripts/T154.radio/T154.radio.lua|2758145694
+plugins/xtlua/init/scripts/T154.radio/T154.radio.lua|3037202243
 plugins/xtlua/init/scripts/T154.systems/T154.systems.lua|3554891135
 plugins/xtlua/init/scripts/T154.tcasCAS67/T154.tcasCAS67.lua|3206230473
 plugins/xtlua/init/scripts/T154.ubs/T154.ubs.lua|3724950678
@@ -3047,7 +3027,7 @@ sounds/systems/flap.wav|2005905547
 sounds/systems/gear.wav|2005905547
 sounds/weather/wind.wav|1395809330
 tu154.acf|1005818630
-tu154_cockpit.obj|2993056379
+tu154_cockpit.obj|1177416137
 tu154_icon11.png|3209582602
 tu154_icon11_thumb.png|1246344774
 tu154_paint.png|1900202556

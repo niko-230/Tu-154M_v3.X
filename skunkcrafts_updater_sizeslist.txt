@@ -1616,15 +1616,6 @@ plugins/sasl/data/init/initTableHelpers.lua|3666
 plugins/sasl/data/init/readme.txt|47
 plugins/sasl/data/modules/3rd-modules/json.lua|9638
 plugins/sasl/data/modules/3rd-modules/readme.txt|52
-plugins/sasl/data/modules/3rd-modules/stb_stitch.lua|10556
-plugins/sasl/data/modules/3rd-modules/stb_stitch/BUILD.md|1856
-plugins/sasl/data/modules/3rd-modules/stb_stitch/CMakeLists.txt|1256
-plugins/sasl/data/modules/3rd-modules/stb_stitch/lin64.so|146664
-plugins/sasl/data/modules/3rd-modules/stb_stitch/mac.dylib|392760
-plugins/sasl/data/modules/3rd-modules/stb_stitch/stb_image.h|283010
-plugins/sasl/data/modules/3rd-modules/stb_stitch/stb_image_write.h|71221
-plugins/sasl/data/modules/3rd-modules/stb_stitch/stb_image_write_lib.c|1371
-plugins/sasl/data/modules/3rd-modules/stb_stitch/win64.dll|117248
 plugins/sasl/data/modules/Custom Module/AVIA.ttf|47124
 plugins/sasl/data/modules/Custom Module/DataRefsTu154_1.txt|119657
 plugins/sasl/data/modules/Custom Module/DataRefsTu154_fail.txt|11630
@@ -1784,20 +1775,9 @@ plugins/sasl/data/modules/Custom Module/main_panel/nav_draw.lua|17198
 plugins/sasl/data/modules/Custom Module/main_panel/nd_marks.png|2044
 plugins/sasl/data/modules/Custom Module/main_panel/nd_route_draw.lua|8622
 plugins/sasl/data/modules/Custom Module/main_panel/nvu/drefs.txt|1811
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/editor/editor_background.lua|431
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/editor/editor_button.lua|1414
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/editor/editor_label.lua|249
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/editor/editor_leg.lua|2628
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/editor/editor_textfield.lua|6506
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/fpln_editor.lua|7779
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/moving_map.lua|101547
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/navaid_cache.lua|20994
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/nvu.lua|3880
+plugins/sasl/data/modules/Custom Module/main_panel/nvu/nvu.lua|210
 plugins/sasl/data/modules/Custom Module/main_panel/nvu/nvu_logic.lua|19487
 plugins/sasl/data/modules/Custom Module/main_panel/nvu/nvu_panel.lua|28870
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/pa3_handdrawn_frag.glsl|76
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/pa3_handdrawn_vert.glsl|389
-plugins/sasl/data/modules/Custom Module/main_panel/nvu/rsbn_names_ru.lua|9561
 plugins/sasl/data/modules/Custom Module/main_panel/pkp.lua|16239
 plugins/sasl/data/modules/Custom Module/main_panel/pnp.lua|20139
 plugins/sasl/data/modules/Custom Module/main_panel/radar/radar.lua|36939
@@ -1818,7 +1798,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/radio/dme.lua|1667
 plugins/sasl/data/modules/Custom Module/main_panel/radio/mrp.lua|4241
 plugins/sasl/data/modules/Custom Module/main_panel/radio/radio.lua|7276
 plugins/sasl/data/modules/Custom Module/main_panel/radio/radio_fails.lua|2509
-plugins/sasl/data/modules/Custom Module/main_panel/radio/spu.lua|14082
+plugins/sasl/data/modules/Custom Module/main_panel/radio/spu.lua|14566
 plugins/sasl/data/modules/Custom Module/main_panel/radio/vhf.lua|15762
 plugins/sasl/data/modules/Custom Module/main_panel/radio_display.lua|915
 plugins/sasl/data/modules/Custom Module/main_panel/rmi.lua|6336
@@ -2944,7 +2924,7 @@ plugins/sasl/data/modules/configuration/wprefs.ini|274
 plugins/sasl/data/modules/main.lua|4966
 plugins/sasl/data/modules/state.txt|2716
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|37343
+plugins/sasl/data/output/SASLLog.txt|32404
 plugins/sasl/data/output/readme.txt|57
 plugins/sasl/data/scripts/init.lua|43226
 plugins/sasl/functions.txt|6374
@@ -2969,7 +2949,7 @@ plugins/xtlua/init/scripts/T154.config_i/T154.config_i.lua|4235
 plugins/xtlua/init/scripts/T154.egpws/T154.egpws.lua|8838
 plugins/xtlua/init/scripts/T154.ipad/T154.ipad.lua|48300
 plugins/xtlua/init/scripts/T154.kontur/T154.kontur.lua|15870
-plugins/xtlua/init/scripts/T154.radio/T154.radio.lua|24827
+plugins/xtlua/init/scripts/T154.radio/T154.radio.lua|24861
 plugins/xtlua/init/scripts/T154.systems/T154.systems.lua|24239
 plugins/xtlua/init/scripts/T154.tcasCAS67/T154.tcasCAS67.lua|27261
 plugins/xtlua/init/scripts/T154.ubs/T154.ubs.lua|1886
@@ -3047,7 +3027,7 @@ sounds/systems/flap.wav|2188
 sounds/systems/gear.wav|2188
 sounds/weather/wind.wav|520560
 tu154.acf|2333230
-tu154_cockpit.obj|1803559
+tu154_cockpit.obj|1802950
 tu154_icon11.png|128557
 tu154_icon11_thumb.png|10696
 tu154_paint.png|6686
