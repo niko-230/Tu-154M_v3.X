@@ -1219,10 +1219,6 @@ objects/Cockpit_glass_out.obj|317125254
 objects/Cockpit_glass_out.png|4091374038
 objects/Floor.png|3355269007
 objects/Floor_LIT.png|1208099769
-objects/Groza_Glass.obj|1648416491
-objects/Groza_Glass.png|470618212
-objects/Groza_Glass_LIT.png|959309481
-objects/Groza_Glass_NML.png|978790024
 objects/Ipad.png|3813904688
 objects/Ipad_NML.png|814613966
 objects/antenna.obj|3100674355
@@ -1236,10 +1232,10 @@ objects/azs_panel.png|3950294998
 objects/azs_panel_LIT.png|47489282
 objects/azs_panels.obj|18582109
 objects/cabin_glass_out.obj|2272218505
-objects/cockpit_1_RUS.obj|2184343029
-objects/cockpit_1_RUS.png|4179312952
-objects/cockpit_1_RUS_LIT.png|2625382336
-objects/cockpit_1_RUS_NML.png|1862851333
+objects/cockpit_1_RUS.obj|1326347081
+objects/cockpit_1_RUS.png|1209964277
+objects/cockpit_1_RUS_LIT.png|1651645786
+objects/cockpit_1_RUS_NML.png|351830312
 objects/cockpit_2.obj|3103208711
 objects/cockpit_2.png|1681218525
 objects/cockpit_2_LIT.png|4024883899
@@ -1256,26 +1252,13 @@ objects/cockpit_chairs.obj|1161058252
 objects/cockpit_chairs.png|3056830649
 objects/cockpit_chairs_NML.png|3721951477
 objects/cockpit_details.obj|1273864771
-objects/cockpit_details.png|3072900088
+objects/cockpit_details.png|3158211655
 objects/cockpit_details_NML.png|548128640
-objects/cockpit_eng_gauges_M_RUS.obj|2337407399
-objects/cockpit_eng_gauges_M_RUS.png|269186567
-objects/cockpit_eng_gauges_M_RUS_LIT.png|152528651
-objects/cockpit_eng_glass_M_RUS.obj|2394514560
+objects/cockpit_eng_glass_M_RUS.obj|3658300174
 objects/cockpit_eng_glass_M_RUS.png|1651003390
-objects/cockpit_eng_lamps_M_RUS.obj|1792158225
-objects/cockpit_eng_lamps_M_RUS.png|616195820
-objects/cockpit_eng_lamps_M_RUS_LIT.png|1003470634
-objects/cockpit_eng_misc_M_RUS.obj|1196545497
-objects/cockpit_eng_misc_M_RUS.png|589611043
-objects/cockpit_eng_misc_M_RUS_LIT.png|603628597
-objects/cockpit_eng_panel_RUS.obj|3485758552
-objects/cockpit_eng_panel_RUS.png|3842404918
-objects/cockpit_eng_panel_RUS_LIT.png|2981392672
-objects/cockpit_eng_shell_M_RUS.obj|1713709254
-objects/cockpit_eng_shell_M_RUS.png|1236957517
-objects/cockpit_eng_shell_M_RUS_LIT.png|3350826163
-objects/cockpit_eng_stp_B_RUS.obj|2600002560
+objects/cockpit_eng_panel_RUS.obj|3510741085
+objects/cockpit_eng_panel_RUS.png|122740144
+objects/cockpit_eng_panel_RUS_LIT.png|198017170
 objects/cockpit_front_panel_RUS.obj|2349911174
 objects/cockpit_front_panel_RUS.png|1456254656
 objects/cockpit_front_panel_RUS_LIT.png|3785001856
@@ -1283,14 +1266,18 @@ objects/cockpit_front_panel_RUS_NML.png|2759887495
 objects/cockpit_front_panel_blend_RUS.obj|2178216303
 objects/cockpit_front_panel_kontur_RUS.obj|3726470360
 objects/cockpit_front_panel_kontur_RUS.png|1236854954
-objects/cockpit_glass.obj|356945035
-objects/cockpit_glass.png|4255432362
-objects/cockpit_glass_LIT.png|1291223038
+objects/cockpit_glass.obj|1124804195
+objects/cockpit_glass.png|3973577171
+objects/cockpit_glass_LIT.png|2990297914
 objects/cockpit_glass_NML.png|1447814131
-objects/cockpit_lamps_RUS.obj|1893604562
-objects/cockpit_lamps_RUS.png|3139230359
-objects/cockpit_lamps_RUS_LIT.png|3718937530
+objects/cockpit_lamps_RUS.obj|574825444
+objects/cockpit_lamps_RUS.png|582975053
+objects/cockpit_lamps_RUS_LIT.png|4057118701
 objects/cockpit_lt.obj|3548292284
+objects/cockpit_misc_RUS.obj|702900432
+objects/cockpit_misc_RUS.png|306697742
+objects/cockpit_misc_RUS_LIT.png|559711857
+objects/cockpit_misc_RUS_NML.png|774198514
 objects/cockpit_shtorki.obj|739685473
 objects/cockpit_shtorki.png|3211810447
 objects/cockpit_shtorki_NML.png|1221710152
@@ -1303,8 +1290,8 @@ objects/cockpit_side_panel_groza_RUS.obj|1075946354
 objects/cockpit_side_panel_groza_RUS.png|2213463115
 objects/cockpit_side_panel_groza_RUS_LIT.png|3291629434
 objects/cockpit_side_panel_groza_RUS_NML.png|568979849
-objects/cockpit_windows_RUS.obj|2351989823
-objects/cockpit_windows_RUS.png|4079859291
+objects/cockpit_windows_RUS.obj|3161541133
+objects/cockpit_windows_RUS.png|1996530564
 objects/engines.obj|1456186975
 objects/engines.png|1418007954
 objects/engines_NML.png|4038384922
@@ -1512,7 +1499,7 @@ plugins/KLN90B/data/modules/configuration/widgetResources/SourceCodePro.ttf|1932
 plugins/KLN90B/data/modules/configuration/wprefs.ini|2973708068
 plugins/KLN90B/data/modules/main.lua|3535876057
 plugins/KLN90B/data/modules/popupsPositions.txt|1935643396
-plugins/KLN90B/data/modules/state.txt|2187596208
+plugins/KLN90B/data/modules/state.txt|2060148263
 plugins/KLN90B/data/output/SASLLog.txt|3340171792
 plugins/KLN90B/data/output/readme.txt|1889794412
 plugins/KLN90B/functions.txt|3249875689
@@ -1716,7 +1703,7 @@ plugins/sasl/data/modules/Custom Module/engines_system/rt12.lua|3745828307
 plugins/sasl/data/modules/Custom Module/engines_system/rud_logic.lua|2141206285
 plugins/sasl/data/modules/Custom Module/engines_system/vibration_logic.lua|2595737452
 plugins/sasl/data/modules/Custom Module/fire_system/fire_logic.lua|3958958369
-plugins/sasl/data/modules/Custom Module/fire_system/fire_panel.lua|1358288316
+plugins/sasl/data/modules/Custom Module/fire_system/fire_panel.lua|1301935603
 plugins/sasl/data/modules/Custom Module/fire_system/fire_system.lua|3545672572
 plugins/sasl/data/modules/Custom Module/flap_aero.lua|2351478395
 plugins/sasl/data/modules/Custom Module/flaps.lua|3427179002
@@ -2955,9 +2942,9 @@ plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro-LICENSE.tx
 plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro.ttf|193207767
 plugins/sasl/data/modules/configuration/wprefs.ini|2180162431
 plugins/sasl/data/modules/main.lua|3554999022
-plugins/sasl/data/modules/state.txt|3758977633
+plugins/sasl/data/modules/state.txt|2904564202
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|3942914781
+plugins/sasl/data/output/SASLLog.txt|503582291
 plugins/sasl/data/output/readme.txt|1889794412
 plugins/sasl/data/scripts/init.lua|2732355382
 plugins/sasl/functions.txt|3249875689
@@ -3059,7 +3046,7 @@ sounds/systems/click.wav|2005905547
 sounds/systems/flap.wav|2005905547
 sounds/systems/gear.wav|2005905547
 sounds/weather/wind.wav|1395809330
-tu154.acf|2171998265
+tu154.acf|1005818630
 tu154_cockpit.obj|1003944368
 tu154_icon11.png|3209582602
 tu154_icon11_thumb.png|1246344774
