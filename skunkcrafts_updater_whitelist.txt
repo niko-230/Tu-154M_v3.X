@@ -1385,13 +1385,6 @@ objects/wings.obj|609081508
 objects/wings.png|176230894
 objects/wings_NML.png|1933418046
 objects/wipers.png|2164995692
-pa3/gen_plans/LBWN-LBSF.json|362394294
-pa3/gen_plans/USRR-UWUU.json|1958861853
-pa3/gen_plans/fpln.json|2869203586
-pa3/nvu_map-assets/nvu_map.png|1370362143
-pa3/nvu_map.png|2393828143
-pa3/scroll_01.json|1211262817
-pa3/scroll_01.png|637475312
 panels.txt|2641456210
 paperwork/Readme RUS.txt|281795520
 paperwork/Readme.txt|3460208150
@@ -2002,40 +1995,29 @@ plugins/sasl/data/modules/Custom Module/uns_fms/uns_popup.lua|2835745348
 plugins/sasl/data/modules/Custom Module/uns_fms/uns_screen.lua|2749514278
 plugins/sasl/data/modules/Custom Module/uns_logic.lua|2674618869
 plugins/sasl/data/modules/Custom Module/walk.lua|2363159110
-plugins/sasl/data/modules/Custom Sounds/ROD_OFF.wav|4024833285
 plugins/sasl/data/modules/Custom Sounds/ROD_OFF_L.wav|3395022817
 plugins/sasl/data/modules/Custom Sounds/ROD_OFF_R.wav|4065948225
-plugins/sasl/data/modules/Custom Sounds/ROD_ON.wav|120477067
 plugins/sasl/data/modules/Custom Sounds/ROD_ON_L.wav|2143958636
 plugins/sasl/data/modules/Custom Sounds/ROD_ON_R.wav|2883171297
 plugins/sasl/data/modules/Custom Sounds/TCAS_click_L.wav|3957715134
 plugins/sasl/data/modules/Custom Sounds/TCAS_click_R.wav|67378772
-plugins/sasl/data/modules/Custom Sounds/TCAS_press_L.wav|603134295
-plugins/sasl/data/modules/Custom Sounds/TCAS_press_R.wav|3158549139
 plugins/sasl/data/modules/Custom Sounds/TCAS_release_L.wav|1651218343
 plugins/sasl/data/modules/Custom Sounds/TCAS_release_R.wav|381210041
 plugins/sasl/data/modules/Custom Sounds/TCAS_rot_L.wav|3845016160
 plugins/sasl/data/modules/Custom Sounds/TCAS_rot_R.wav|3211311011
-plugins/sasl/data/modules/Custom Sounds/absu_dn.wav|1922496431
 plugins/sasl/data/modules/Custom Sounds/absu_dn_L.wav|2049701580
 plugins/sasl/data/modules/Custom Sounds/absu_dn_R.wav|3038742398
-plugins/sasl/data/modules/Custom Sounds/absu_up.wav|3974977614
 plugins/sasl/data/modules/Custom Sounds/absu_up_L.wav|2729400227
 plugins/sasl/data/modules/Custom Sounds/absu_up_R.wav|352576962
-plugins/sasl/data/modules/Custom Sounds/acs_btn.wav|1146445419
 plugins/sasl/data/modules/Custom Sounds/acs_btn_L.wav|3214740901
 plugins/sasl/data/modules/Custom Sounds/acs_btn_R.wav|2780257347
-plugins/sasl/data/modules/Custom Sounds/acs_tik_tik.wav|2279463224
 plugins/sasl/data/modules/Custom Sounds/acs_tik_tik_L.wav|1776023776
 plugins/sasl/data/modules/Custom Sounds/acs_tik_tik_R.wav|3503591992
 plugins/sasl/data/modules/Custom Sounds/air_noise.wav|3730105465
-plugins/sasl/data/modules/Custom Sounds/ark_inn.wav|3094744786
 plugins/sasl/data/modules/Custom Sounds/ark_inn_L.wav|3352579871
 plugins/sasl/data/modules/Custom Sounds/ark_inn_R.wav|787747921
-plugins/sasl/data/modules/Custom Sounds/ark_mid.wav|2710787241
 plugins/sasl/data/modules/Custom Sounds/ark_mid_L.wav|2922961331
 plugins/sasl/data/modules/Custom Sounds/ark_mid_R.wav|2860246849
-plugins/sasl/data/modules/Custom Sounds/ark_out.wav|4244360226
 plugins/sasl/data/modules/Custom Sounds/ark_out_L.wav|80707466
 plugins/sasl/data/modules/Custom Sounds/ark_out_R.wav|2385412856
 plugins/sasl/data/modules/Custom Sounds/cap.wav|245046232
@@ -2402,10 +2384,8 @@ plugins/sasl/data/modules/Custom Sounds/chklist/rus/nav/takeoff_data.wav|2053237
 plugins/sasl/data/modules/Custom Sounds/chklist/rus/nav/takeoff_start.wav|282640044
 plugins/sasl/data/modules/Custom Sounds/chklist/rus/nav/trim.wav|709409034
 plugins/sasl/data/modules/Custom Sounds/chklist/rus/nav/vents.wav|2213641998
-plugins/sasl/data/modules/Custom Sounds/cockpit_fan.wav|1655070730
 plugins/sasl/data/modules/Custom Sounds/cockpit_fan_L.wav|3356261836
 plugins/sasl/data/modules/Custom Sounds/cockpit_fan_R.wav|466877424
-plugins/sasl/data/modules/Custom Sounds/com.wav|3274113049
 plugins/sasl/data/modules/Custom Sounds/com_L.wav|3520235638
 plugins/sasl/data/modules/Custom Sounds/com_R.wav|1989792945
 plugins/sasl/data/modules/Custom Sounds/crew/eng/copilot/brakes_check.wav|1659961711
@@ -2594,7 +2574,6 @@ plugins/sasl/data/modules/Custom Sounds/cursmp.wav|2744695436
 plugins/sasl/data/modules/Custom Sounds/cursmp_L.wav|240077953
 plugins/sasl/data/modules/Custom Sounds/cursmp_R.wav|2845700428
 plugins/sasl/data/modules/Custom Sounds/dash_MORSE.wav|884461490
-plugins/sasl/data/modules/Custom Sounds/deice_out.wav|3609266417
 plugins/sasl/data/modules/Custom Sounds/dot_MORSE.wav|3673965336
 plugins/sasl/data/modules/Custom Sounds/engines/XBBN2SHUT.wav|3754575870
 plugins/sasl/data/modules/Custom Sounds/engines/blast_far_L.wav|1808415968
@@ -2612,9 +2591,7 @@ plugins/sasl/data/modules/Custom Sounds/engines/inn_apu_right.wav|3478916327
 plugins/sasl/data/modules/Custom Sounds/engines/inn_middle_left.wav|4196969277
 plugins/sasl/data/modules/Custom Sounds/engines/inn_middle_right.wav|2263094326
 plugins/sasl/data/modules/Custom Sounds/engines/inn_reverse.wav|611835131
-plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_left.wav|3007561554
 plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_left_new.wav|1168836927
-plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_right.wav|2902332975
 plugins/sasl/data/modules/Custom Sounds/engines/inn_starter_right_new.wav|3569056564
 plugins/sasl/data/modules/Custom Sounds/engines/kvd_start_inn_L.wav|174628929
 plugins/sasl/data/modules/Custom Sounds/engines/kvd_start_inn_R.wav|3646731468
@@ -2628,25 +2605,16 @@ plugins/sasl/data/modules/Custom Sounds/engines/out_idle_left.wav|539898669
 plugins/sasl/data/modules/Custom Sounds/engines/out_idle_right.wav|4085125637
 plugins/sasl/data/modules/Custom Sounds/engines/out_mid_left.wav|1355707994
 plugins/sasl/data/modules/Custom Sounds/engines/out_mid_right.wav|3178234517
-plugins/sasl/data/modules/Custom Sounds/engines/out_reverse.wav|1628002049
 plugins/sasl/data/modules/Custom Sounds/engines/out_reverse_left.wav|3792875496
 plugins/sasl/data/modules/Custom Sounds/engines/out_reverse_right.wav|2988434082
-plugins/sasl/data/modules/Custom Sounds/engines/out_starter_cutout_L.wav|895053447
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_cutout_L_new.wav|895053447
-plugins/sasl/data/modules/Custom Sounds/engines/out_starter_cutout_R.wav|2644009039
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_cutout_R_new.wav|2644009039
-plugins/sasl/data/modules/Custom Sounds/engines/out_starter_left.wav|4263696506
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_left_new.wav|101313637
-plugins/sasl/data/modules/Custom Sounds/engines/out_starter_right.wav|3228928573
 plugins/sasl/data/modules/Custom Sounds/engines/out_starter_right_new.wav|1433164518
-plugins/sasl/data/modules/Custom Sounds/engines/whine_left.wav|1548571648
-plugins/sasl/data/modules/Custom Sounds/engines/whine_right.wav|3434714932
 plugins/sasl/data/modules/Custom Sounds/flaps_hnd.wav|3762363311
 plugins/sasl/data/modules/Custom Sounds/flaps_hnd_L.wav|2999320743
 plugins/sasl/data/modules/Custom Sounds/flaps_hnd_R.wav|4248162218
-plugins/sasl/data/modules/Custom Sounds/geal_lvr.wav|736870769
 plugins/sasl/data/modules/Custom Sounds/geal_lvr_L.wav|485684245
-plugins/sasl/data/modules/Custom Sounds/geal_lvr_R.wav|1051812465
 plugins/sasl/data/modules/Custom Sounds/gear_emer_L.wav|2059341267
 plugins/sasl/data/modules/Custom Sounds/gear_emer_R.wav|626291570
 plugins/sasl/data/modules/Custom Sounds/gear_lock.wav|3608810962
@@ -2662,8 +2630,6 @@ plugins/sasl/data/modules/Custom Sounds/gpu_stop_L.wav|1279172073
 plugins/sasl/data/modules/Custom Sounds/gpu_stop_R.wav|2967579394
 plugins/sasl/data/modules/Custom Sounds/gpu_stop_inn.wav|729641988
 plugins/sasl/data/modules/Custom Sounds/gpu_stop_out.wav|1727206310
-plugins/sasl/data/modules/Custom Sounds/inverters - ¦¦¦-¦¬¦¬TП.wav|1291847664
-plugins/sasl/data/modules/Custom Sounds/inverters - копия.wav|1291847664
 plugins/sasl/data/modules/Custom Sounds/inverters.wav|1291847664
 plugins/sasl/data/modules/Custom Sounds/inverters_L.wav|882310377
 plugins/sasl/data/modules/Custom Sounds/inverters_R.wav|1918779380
@@ -2672,25 +2638,18 @@ plugins/sasl/data/modules/Custom Sounds/inverters_res_R.wav|1918779380
 plugins/sasl/data/modules/Custom Sounds/lights_noise.wav|1304326817
 plugins/sasl/data/modules/Custom Sounds/long_siren.wav|1261144197
 plugins/sasl/data/modules/Custom Sounds/long_speaker.wav|2019451883
-plugins/sasl/data/modules/Custom Sounds/metal_switch!!!.wav|3028481307
-plugins/sasl/data/modules/Custom Sounds/metal_switch!!.wav|1656175750
-plugins/sasl/data/modules/Custom Sounds/metal_switch!.wav|1637850387
 plugins/sasl/data/modules/Custom Sounds/metal_switch.wav|48542977
 plugins/sasl/data/modules/Custom Sounds/metal_switch2.wav|3061537612
 plugins/sasl/data/modules/Custom Sounds/metal_switch2_L.wav|2216684499
 plugins/sasl/data/modules/Custom Sounds/metal_switch2_R.wav|1407646245
 plugins/sasl/data/modules/Custom Sounds/metal_switch_L.wav|3783594126
 plugins/sasl/data/modules/Custom Sounds/metal_switch_R.wav|2878581940
-plugins/sasl/data/modules/Custom Sounds/metal_switch_small_L.wav|273111510
-plugins/sasl/data/modules/Custom Sounds/metal_switch_small_R.wav|2184398849
 plugins/sasl/data/modules/Custom Sounds/mrp_bell.wav|911380086
 plugins/sasl/data/modules/Custom Sounds/mrp_bell2.wav|2485261382
 plugins/sasl/data/modules/Custom Sounds/new_snds/ARM406.wav|3129776831
 plugins/sasl/data/modules/Custom Sounds/new_snds/WalkSound.wav|2515772991
-plugins/sasl/data/modules/Custom Sounds/new_snds/absu_mode_chg.wav|339556746
 plugins/sasl/data/modules/Custom Sounds/new_snds/absu_mode_chg_L.wav|3641929861
 plugins/sasl/data/modules/Custom Sounds/new_snds/absu_mode_chg_R.wav|1949438951
-plugins/sasl/data/modules/Custom Sounds/new_snds/agr_72.wav|20889503
 plugins/sasl/data/modules/Custom Sounds/new_snds/agr_72_L.wav|524848648
 plugins/sasl/data/modules/Custom Sounds/new_snds/agr_72_R.wav|2689902791
 plugins/sasl/data/modules/Custom Sounds/new_snds/ambient_wind_t154_left.wav|1990913218
@@ -2704,7 +2663,6 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/bat_conn_L.wav|149157717
 plugins/sasl/data/modules/Custom Sounds/new_snds/bat_conn_R.wav|478096088
 plugins/sasl/data/modules/Custom Sounds/new_snds/bat_disc_L.wav|1711127967
 plugins/sasl/data/modules/Custom Sounds/new_snds/bat_disc_R.wav|1413691048
-plugins/sasl/data/modules/Custom Sounds/new_snds/deice_out.wav|3609266417
 plugins/sasl/data/modules/Custom Sounds/new_snds/deice_out_L.wav|1041481382
 plugins/sasl/data/modules/Custom Sounds/new_snds/deice_out_R.wav|4013706387
 plugins/sasl/data/modules/Custom Sounds/new_snds/dlt.wav|2316368033
@@ -2723,7 +2681,6 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/door_open_L.wav|274102298
 plugins/sasl/data/modules/Custom Sounds/new_snds/door_open_R.wav|946313305
 plugins/sasl/data/modules/Custom Sounds/new_snds/door_unlock_L.wav|3115280104
 plugins/sasl/data/modules/Custom Sounds/new_snds/door_unlock_R.wav|4181606491
-plugins/sasl/data/modules/Custom Sounds/new_snds/engine_howl.wav|3539987411
 plugins/sasl/data/modules/Custom Sounds/new_snds/eup53_L.wav|2395722587
 plugins/sasl/data/modules/Custom Sounds/new_snds/eup53_R.wav|2992615263
 plugins/sasl/data/modules/Custom Sounds/new_snds/fuel_click_L.wav|3085270975
@@ -2739,7 +2696,6 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/lustra_skrip_R.wav|3338189991
 plugins/sasl/data/modules/Custom Sounds/new_snds/po_run.wav|1487467272
 plugins/sasl/data/modules/Custom Sounds/new_snds/po_start.wav|714582034
 plugins/sasl/data/modules/Custom Sounds/new_snds/po_stop.wav|1115225020
-plugins/sasl/data/modules/Custom Sounds/new_snds/ppo.wav|3479754916
 plugins/sasl/data/modules/Custom Sounds/new_snds/ppo_L.wav|4063400834
 plugins/sasl/data/modules/Custom Sounds/new_snds/ppo_R.wav|1922206360
 plugins/sasl/data/modules/Custom Sounds/new_snds/pts_run.wav|2937973433
@@ -2747,7 +2703,6 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/pts_start.wav|2985801934
 plugins/sasl/data/modules/Custom Sounds/new_snds/rain_inflight.wav|1689365871
 plugins/sasl/data/modules/Custom Sounds/new_snds/rain_outside_L.wav|3701718587
 plugins/sasl/data/modules/Custom Sounds/new_snds/rain_outside_R.wav|393999212
-plugins/sasl/data/modules/Custom Sounds/new_snds/rain_sound.wav|70702238
 plugins/sasl/data/modules/Custom Sounds/new_snds/rain_sound2.wav|1774058787
 plugins/sasl/data/modules/Custom Sounds/new_snds/refuel.wav|93207972
 plugins/sasl/data/modules/Custom Sounds/new_snds/roll_asphalt.wav|2505222152
@@ -2761,7 +2716,6 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/seat_move.wav|759859115
 plugins/sasl/data/modules/Custom Sounds/new_snds/seat_move_L.wav|4243892493
 plugins/sasl/data/modules/Custom Sounds/new_snds/seat_move_R.wav|635377022
 plugins/sasl/data/modules/Custom Sounds/new_snds/smoke_alarm.wav|2004983940
-plugins/sasl/data/modules/Custom Sounds/new_snds/table.wav|3427987263
 plugins/sasl/data/modules/Custom Sounds/new_snds/table_L.wav|2247528193
 plugins/sasl/data/modules/Custom Sounds/new_snds/table_R.wav|3328433531
 plugins/sasl/data/modules/Custom Sounds/new_snds/touch_main_asph.wav|3207937655
@@ -2777,34 +2731,24 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/vu6_run_L.wav|3338168308
 plugins/sasl/data/modules/Custom Sounds/new_snds/vu6_run_R.wav|1911249018
 plugins/sasl/data/modules/Custom Sounds/new_snds/vu6_start_L.wav|372818794
 plugins/sasl/data/modules/Custom Sounds/new_snds/vu6_start_R.wav|2147331159
-plugins/sasl/data/modules/Custom Sounds/new_snds/window_close.wav|3960758315
 plugins/sasl/data/modules/Custom Sounds/new_snds/window_close_L.wav|2191907239
 plugins/sasl/data/modules/Custom Sounds/new_snds/window_close_R.wav|1109638309
-plugins/sasl/data/modules/Custom Sounds/new_snds/window_open.wav|3831305673
 plugins/sasl/data/modules/Custom Sounds/new_snds/window_open_L.wav|4286347018
 plugins/sasl/data/modules/Custom Sounds/new_snds/window_open_R.wav|852673360
-plugins/sasl/data/modules/Custom Sounds/new_snds/window_slide.wav|617602925
-plugins/sasl/data/modules/Custom Sounds/new_snds/window_slide2.wav|4100891149
 plugins/sasl/data/modules/Custom Sounds/new_snds/window_slide2_L.wav|1583271168
 plugins/sasl/data/modules/Custom Sounds/new_snds/window_slide2_R.wav|2288217672
 plugins/sasl/data/modules/Custom Sounds/new_snds/window_slide_L.wav|4034911049
 plugins/sasl/data/modules/Custom Sounds/new_snds/window_slide_R.wav|2200155262
-plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_eng.wav|1459822539
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_eng_L.wav|2622244794
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_eng_R.wav|3820801603
-plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_fast.wav|602114732
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_fast_L.wav|1857848375
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_fast_R.wav|4271164694
-plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_off.wav|1462566783
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_off_L.wav|1004672943
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_off_R.wav|2335871347
-plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_slow.wav|1128006841
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_slow_L.wav|2268474784
 plugins/sasl/data/modules/Custom Sounds/new_snds/wiper_slow_R.wav|25485159
-plugins/sasl/data/modules/Custom Sounds/new_snds/yoke_down.wav|1314368215
 plugins/sasl/data/modules/Custom Sounds/new_snds/yoke_down_L.wav|4146059925
 plugins/sasl/data/modules/Custom Sounds/new_snds/yoke_down_R.wav|3026095845
-plugins/sasl/data/modules/Custom Sounds/new_snds/yoke_up.wav|1191177330
 plugins/sasl/data/modules/Custom Sounds/new_snds/yoke_up_L.wav|3402104440
 plugins/sasl/data/modules/Custom Sounds/new_snds/yoke_up_R.wav|3108285687
 plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rn_run.wav|3606974362
@@ -2812,22 +2756,16 @@ plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rn_stop.wav|3776795705
 plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rv_run.wav|3565541444
 plugins/sasl/data/modules/Custom Sounds/new_snds/zagr_rv_stop.wav|781334815
 plugins/sasl/data/modules/Custom Sounds/noise.wav|1403848246
-plugins/sasl/data/modules/Custom Sounds/parking_off.wav|3669287463
 plugins/sasl/data/modules/Custom Sounds/parking_off_L.wav|332066925
 plugins/sasl/data/modules/Custom Sounds/parking_off_R.wav|510612712
-plugins/sasl/data/modules/Custom Sounds/parking_on.wav|3995091450
 plugins/sasl/data/modules/Custom Sounds/parking_on_L.wav|808362334
 plugins/sasl/data/modules/Custom Sounds/parking_on_R.wav|2827341953
-plugins/sasl/data/modules/Custom Sounds/phones.wav|4656319
-plugins/sasl/data/modules/Custom Sounds/plastic_btn!.wav|1922496431
 plugins/sasl/data/modules/Custom Sounds/plastic_btn.wav|3974977614
 plugins/sasl/data/modules/Custom Sounds/plastic_btn_L.wav|2729400227
 plugins/sasl/data/modules/Custom Sounds/plastic_btn_R.wav|352576962
 plugins/sasl/data/modules/Custom Sounds/plastic_switch.wav|1008295139
 plugins/sasl/data/modules/Custom Sounds/plastic_switch_L.wav|107635090
 plugins/sasl/data/modules/Custom Sounds/plastic_switch_R.wav|995974299
-plugins/sasl/data/modules/Custom Sounds/pong.wav|4198652563
-plugins/sasl/data/modules/Custom Sounds/roll_inn-old1.wav|510076239
 plugins/sasl/data/modules/Custom Sounds/roll_inn.wav|4162324535
 plugins/sasl/data/modules/Custom Sounds/rot_click.wav|3097170297
 plugins/sasl/data/modules/Custom Sounds/rot_click_L.wav|1429824451
@@ -2838,7 +2776,6 @@ plugins/sasl/data/modules/Custom Sounds/rot_click_big_R.wav|1306490233
 plugins/sasl/data/modules/Custom Sounds/rv5_tone.wav|4656319
 plugins/sasl/data/modules/Custom Sounds/short_siren.wav|1853323304
 plugins/sasl/data/modules/Custom Sounds/short_speaker.wav|4138783557
-plugins/sasl/data/modules/Custom Sounds/square.wav|3456953319
 plugins/sasl/data/modules/Custom Sounds/taws/eng/alt_1000.wav|2758394514
 plugins/sasl/data/modules/Custom Sounds/taws/eng/alt_200.wav|2801778538
 plugins/sasl/data/modules/Custom Sounds/taws/eng/alt_50.wav|3314633193
@@ -2853,16 +2790,11 @@ plugins/sasl/data/modules/Custom Sounds/taws/eng/terrain_ahead.wav|4084251761
 plugins/sasl/data/modules/Custom Sounds/taws/eng/too_low_flaps.wav|1832669724
 plugins/sasl/data/modules/Custom Sounds/taws/eng/too_low_gear.wav|3194994847
 plugins/sasl/data/modules/Custom Sounds/taws/eng/too_low_terrain.wav|2404458753
-plugins/sasl/data/modules/Custom Sounds/taws/recorded/caution_terrain.wav|2928355234
 plugins/sasl/data/modules/Custom Sounds/taws/recorded/dont_sink.wav|4231618541
 plugins/sasl/data/modules/Custom Sounds/taws/recorded/glideslope.wav|3306118480
-plugins/sasl/data/modules/Custom Sounds/taws/recorded/lo_flaps.wav|3205364749
-plugins/sasl/data/modules/Custom Sounds/taws/recorded/lo_gear.wav|3552192919
-plugins/sasl/data/modules/Custom Sounds/taws/recorded/lo_terrain.wav|3392278387
 plugins/sasl/data/modules/Custom Sounds/taws/recorded/minimums.wav|2514389234
 plugins/sasl/data/modules/Custom Sounds/taws/recorded/pull_up.wav|1912642469
 plugins/sasl/data/modules/Custom Sounds/taws/recorded/sink_rate.wav|1051366057
-plugins/sasl/data/modules/Custom Sounds/taws/recorded/terrain_terrain.wav|2174973083
 plugins/sasl/data/modules/Custom Sounds/taws/rus/alt_10.wav|2601482197
 plugins/sasl/data/modules/Custom Sounds/taws/rus/alt_15.wav|1914017805
 plugins/sasl/data/modules/Custom Sounds/taws/rus/alt_150.wav|3839276177
@@ -2883,7 +2815,6 @@ plugins/sasl/data/modules/Custom Sounds/taws/rus/terrain_ahead.wav|313317238
 plugins/sasl/data/modules/Custom Sounds/taws/rus/too_low_flaps.wav|3212731479
 plugins/sasl/data/modules/Custom Sounds/taws/rus/too_low_gear.wav|3601818130
 plugins/sasl/data/modules/Custom Sounds/taws/rus/too_low_terrain.wav|2178784566
-plugins/sasl/data/modules/Custom Sounds/taws/wha_wha.wav|938112293
 plugins/sasl/data/modules/Custom Sounds/tcas/ajust_v_speed.wav|2789484610
 plugins/sasl/data/modules/Custom Sounds/tcas/clear_conflict.wav|1098192573
 plugins/sasl/data/modules/Custom Sounds/tcas/climb.wav|2950300799
@@ -2904,8 +2835,6 @@ plugins/sasl/data/modules/Custom Sounds/throttle_click_L.wav|2398178043
 plugins/sasl/data/modules/Custom Sounds/throttle_click_R.wav|2608745874
 plugins/sasl/data/modules/Custom Sounds/trimm_ctr.wav|1474061152
 plugins/sasl/data/modules/Custom Sounds/trimm_down.wav|3862260684
-plugins/sasl/data/modules/Custom Sounds/trimm_down_L.wav|1582793240
-plugins/sasl/data/modules/Custom Sounds/trimm_down_R.wav|3566369503
 plugins/sasl/data/modules/Custom Sounds/trimm_up.wav|1458218120
 plugins/sasl/data/modules/Custom Sounds/trimm_up_L.wav|1849011174
 plugins/sasl/data/modules/Custom Sounds/trimm_up_R.wav|451725892
@@ -2913,8 +2842,6 @@ plugins/sasl/data/modules/Custom Sounds/tss_rot_L.wav|3474211454
 plugins/sasl/data/modules/Custom Sounds/tss_rot_R.wav|4287390283
 plugins/sasl/data/modules/Custom Sounds/vbe_alarm.wav|2019884446
 plugins/sasl/data/modules/Custom Sounds/wind.wav|1395809330
-plugins/sasl/data/modules/Custom Sounds/window_close.wav|1358824775
-plugins/sasl/data/modules/Custom Sounds/window_open.wav|3822993567
 plugins/sasl/data/modules/configuration/configuration.ini|3622904056
 plugins/sasl/data/modules/configuration/configurationExample.ini|3620610359
 plugins/sasl/data/modules/configuration/readme.txt|598693735
