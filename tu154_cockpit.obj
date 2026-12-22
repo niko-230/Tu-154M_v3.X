@@ -19851,16 +19851,6 @@ ATTR_manip_wheel 5.000000
 TRIS 2778 6
 ANIM_end
 ANIM_begin
-ATTR_manip_drag_axis rotate_medium 2.000000 0.000000 0.000000 0.000000 1.000000 sim/custom/radios/vhf1_vol
-ATTR_manip_wheel 0.080000
-TRIS 2784 6
-ANIM_end
-ANIM_begin
-ATTR_manip_drag_axis rotate_medium 2.000000 0.000000 0.000000 0.000000 1.000000 sim/custom/radios/vhf2_vol
-ATTR_manip_wheel 0.080000
-TRIS 2790 6
-ANIM_end
-ANIM_begin
 ATTR_manip_command_knob rotate_medium t154/vhf/com1_coarse_up t154/vhf/com1_coarse_dn
 TRIS 2796 6
 ATTR_manip_command_knob rotate_medium t154/vhf/com1_fine_up t154/vhf/com1_fine_dn
@@ -20061,11 +20051,6 @@ ATTR_manip_command_knob rotate_medium t154/vhf/vhf2_mhz_up t154/vhf/vhf2_mhz_dn
 TRIS 2928 6
 ANIM_end
 ANIM_begin
-ATTR_manip_drag_axis rotate_medium 2.000000 0.000000 0.000000 0.000000 1.000000 sim/custom/radios/vhf2_vol
-ATTR_manip_wheel 0.080000
-TRIS 2934 6
-ANIM_end
-ANIM_begin
 ATTR_manip_drag_axis rotate_medium 2.000000 0.000000 0.000000 0.000000 1.000000 sim/custom/radios/vhf1_vol
 ATTR_manip_wheel 0.080000
 TRIS 2940 6
@@ -20077,10 +20062,6 @@ ANIM_end
 ANIM_begin
 ATTR_manip_command_knob rotate_medium t154/vhf/com1_fine_up t154/vhf/com1_fine_dn
 TRIS 2952 6
-ANIM_end
-ANIM_begin
-ATTR_manip_command_knob rotate_medium t154/vhf/stby_fine_up t154/vhf/stby_fine_dn
-TRIS 2958 6
 ANIM_end
 ANIM_begin
 ATTR_manip_toggle up_down 1.000000 0.000000 sim/custom/radios/vhf1_ap

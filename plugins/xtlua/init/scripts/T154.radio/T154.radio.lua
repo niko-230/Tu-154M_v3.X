@@ -24,6 +24,7 @@ simDR_com1_khz = find_dataref("sim/cockpit2/radios/actuators/com1_frequency_khz"
 simDR_com1_mhz = find_dataref("sim/cockpit2/radios/actuators/com1_frequency_Mhz")
 simDR_com2_khz = find_dataref("sim/cockpit2/radios/actuators/com2_frequency_khz")
 simDR_com2_mhz = find_dataref("sim/cockpit2/radios/actuators/com2_frequency_Mhz")
+simDR_com2_hz_833 = find_dataref("sim/cockpit2/radios/actuators/com2_frequency_hz_833")
 simDR_com1_stby_khz = find_dataref("sim/cockpit2/radios/actuators/com1_standby_frequency_khz")
 simDR_com1_stby_mhz = find_dataref("sim/cockpit2/radios/actuators/com1_standby_frequency_Mhz")
 simDR_com1_freq = find_dataref("sim/cockpit2/radios/actuators/com1_frequency_hz")
@@ -311,13 +312,19 @@ function vhf2_mhz_dn_CMDhandler(phase, duration)
     end
 end
 
+-- 2026-12-22: VHF2 of cockpit v1 tunes the 8.33 kHz channels like VHF1:
+-- 5 kHz numbers without the ones ending in 20, 45, 70 and 95 (no such channels)
+local function vhf2_next_channel(khz, step)
+    khz = math.floor(khz / 5 + 0.5) * 5 + step
+    if khz % 25 == 20 then
+        khz = khz + step
+    end
+    return khz % 1000
+end
+
 function vhf2_khz_up_CMDhandler(phase, duration)
     if phase == 0 then
-        if vhfnew_2_khz < 975 then
-            vhfnew_2_khz = vhfnew_2_khz + 25
-        else
-            vhfnew_2_khz = 0
-        end
+        vhfnew_2_khz = vhf2_next_channel(vhfnew_2_khz, 5)
         -- same fast tuning as VHF1: 100 kHz steps while turning quickly
         fast_click_vhf2()
         if vhf2_100_mode > 0 then
@@ -332,11 +339,7 @@ end
 
 function vhf2_khz_dn_CMDhandler(phase, duration)
     if phase == 0 then
-        if vhfnew_2_khz > 0 then
-            vhfnew_2_khz = vhfnew_2_khz - 25
-        else
-            vhfnew_2_khz = 975
-        end
+        vhfnew_2_khz = vhf2_next_channel(vhfnew_2_khz, -5)
         -- same fast tuning as VHF1: 100 kHz steps while turning quickly
         fast_click_vhf2()
         if vhf2_100_mode > 0 then
@@ -560,8 +563,7 @@ end
     -- end
 if T154_kontur_on == 1 then
     if vhf2_3_switch == 0 then
-        simDR_com2_mhz = vhfnew_2_mhz
-        simDR_com2_khz = vhfnew_2_khz
+        simDR_com2_hz_833 = vhfnew_2_mhz * 1000 + vhfnew_2_khz
         simDR_com2_vol = vhf2new_vol
     else
         if vhf3_pwr > 0 then
@@ -737,27 +739,15 @@ end
  
 
     
-if simDR_bus27left > 5 and simDR_vhf1 > 0 then   
-    if simDR_spu1 == 0 and simDR_com1_freq == 121500 then
-        vhf1_ap_lit = 1
-    elseif simDR_spu1 == 1 and simDR_com1_freq_stby == 121500 then
-        vhf1_ap_lit = 1
-    else
-        vhf1_ap_lit = 0
-    end
+-- 2026-12-22: 121.5 lamps: each lamp lights when its own VHF is powered and tuned to 121.500
+if simDR_bus27left > 5 and simDR_vhf1 > 0 and simDR_com1_mhz == 121 and simDR_com1_khz == 500 then
+    vhf1_ap_lit = 1
 else
-    vhf1_ap_lit = 0 
-end        
-        
-        
-if simDR_bus27right > 5 and simDR_vhf2 > 0 then   
-    if simDR_spu1 == 1 and simDR_com1_freq == 121500 then
-        vhf2_ap_lit = 1
-    elseif simDR_spu1 == 0 and simDR_com1_freq_stby == 121500 then
-        vhf2_ap_lit = 1
-    else
-        vhf2_ap_lit = 0
-    end
+    vhf1_ap_lit = 0
+end
+
+if simDR_bus27right > 5 and simDR_vhf2 > 0 and simDR_com2_mhz == 121 and simDR_com2_khz == 500 then
+    vhf2_ap_lit = 1
 else
     vhf2_ap_lit = 0
 end 

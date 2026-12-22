@@ -123,19 +123,9 @@
 [TU154M INFO]: [LUA]: loading	mrp
 [TU154M INFO]: [LUA]: loading	radio_fails
 [TU154M INFO]: [LUA]: loading	nvu
-[TU154M INFO]: [LUA]: loading	fpln_editor
-[TU154M INFO]: [LUA]: loading	editor_background
-[TU154M INFO]: [LUA]: loading	editor_button
-[TU154M INFO]: [LUA]: loading	editor_textfield
-[TU154M INFO]: [LUA]: loading	editor_label
-[TU154M INFO]: [LUA]: loading	editor_leg
 [TU154M INFO]: [LUA]: loading	nvu_panel
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	nvu_logic
-[TU154M INFO]: [LUA]: loading	moving_map
-[TU154M INFO]: [LUA]: including	navaid_cache
-[TU154M INFO]: [LUA]: including	nav_funcs
-[TU154M INFO]: [LUA]: including	rsbn_names_ru
 [TU154M INFO]: [LUA]: loading	absu
 [TU154M INFO]: [LUA]: loading	absu_commands
 [TU154M INFO]: [LUA]: loading	absu_panel
@@ -465,100 +455,24 @@
 [TU154M INFO]: [LUA]: requesting	uns_core
 [TU154M INFO]: [LUA]: loading	uns_popup
 [TU154M INFO]: [LUA]: requesting	uns_core
-[TU154M INFO]: Scripts loading time: 0.7670
+[TU154M INFO]: Scripts loading time: 1.3630
 [TU154M INFO]: Module loaded
 [TU154M INFO]: Initializing modules...
-[TU154M DEBUG]: [LUA]: Tiles created
-[TU154M DEBUG]: [LUA]: Tiles num: 15
-[TU154M INFO]: [LUA]: PA-3: Cache built for 3 legs, 0 total navaids
-[TU154M DEBUG]: [LUA]: PA-3 Config: VOR hidden
-[TU154M DEBUG]: [LUA]: PA-3 Config: RSBN shown
-[TU154M DEBUG]: [LUA]: PA-3 Config: NDB hidden
-[TU154M DEBUG]: [LUA]: PA-3 Config: APT hidden
-[TU154M DEBUG]: [LUA]: PA-3: Loading flight plan from file
-[TU154M DEBUG]: [LUA]: PA-3 Airport: Extracted from plan name: UWUU -> UUEE
-[TU154M INFO]: [LUA]: PA-3: Loaded 212 RSBN beacons from rsbn.dat
-[TU154M DEBUG]: [LUA]: PA-3 Airport: Found 7 navaids within 50NM
-[TU154M INFO]: [LUA]: PA-3 Airport: Cached departure UWUU (Ufa)
-[TU154M DEBUG]: [LUA]: PA-3 Airport: Found 15 navaids within 50NM
-[TU154M INFO]: [LUA]: PA-3 Airport: Cached arrival UUEE (Sheremetyevo Intl)
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'UWUU' as Airport to lat=54.558444976807, lon=55.863544464111
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'TILMU' as FIX to lat=54.822498321533, lon=54.18083190918
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'TILMU' as FIX to lat=54.822498321533, lon=54.18083190918
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'LEKBO' as FIX to lat=55.268890380859, lon=51.014999389648
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'LEKBO' as FIX to lat=55.268890380859, lon=51.014999389648
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'ORTIM' as FIX to lat=55.387500762939, lon=49.970275878906
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'ORTIM' as FIX to lat=55.387500762939, lon=49.970275878906
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'DIMGI' as FIX to lat=55.794445037842, lon=39.811111450195
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'DIMGI' as FIX to lat=55.794445037842, lon=39.811111450195
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'UUEE' as Airport to lat=55.984680175781, lon=37.353698730469
-[TU154M DEBUG]: [LUA]: PA-3: Leg 1 found 11 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 2 found 15 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 3 found 10 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 4 found 37 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 5 found 17 navaids
-[TU154M INFO]: [LUA]: PA-3: Cache built for 5 legs, 90 total navaids
-[TU154M DEBUG]: [LUA]: PA-3 Config: VOR hidden
-[TU154M DEBUG]: [LUA]: PA-3 Config: RSBN shown
-[TU154M DEBUG]: [LUA]: PA-3 Config: NDB hidden
-[TU154M DEBUG]: [LUA]: PA-3 Config: APT hidden
 [TU154M INFO]: Modules initialization done
-[TU154M DEBUG]: [LUA]: updating marks
-[TU154M DEBUG]: [LUA]: PA-3 Airport: Extracted from plan name: UWUU -> UUEE
-[TU154M DEBUG]: [LUA]: PA-3 Airport: Found 7 navaids within 50NM
-[TU154M INFO]: [LUA]: PA-3 Airport: Cached departure UWUU (Ufa)
-[TU154M DEBUG]: [LUA]: PA-3 Airport: Found 15 navaids within 50NM
-[TU154M INFO]: [LUA]: PA-3 Airport: Cached arrival UUEE (Sheremetyevo Intl)
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'UWUU' as Airport to lat=54.558444976807, lon=55.863544464111
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'TILMU' as FIX to lat=54.822498321533, lon=54.18083190918
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'TILMU' as FIX to lat=54.822498321533, lon=54.18083190918
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'LEKBO' as FIX to lat=55.268890380859, lon=51.014999389648
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'LEKBO' as FIX to lat=55.268890380859, lon=51.014999389648
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'ORTIM' as FIX to lat=55.387500762939, lon=49.970275878906
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'ORTIM' as FIX to lat=55.387500762939, lon=49.970275878906
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'DIMGI' as FIX to lat=55.794445037842, lon=39.811111450195
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'DIMGI' as FIX to lat=55.794445037842, lon=39.811111450195
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'UUEE' as Airport to lat=55.984680175781, lon=37.353698730469
-[TU154M DEBUG]: [LUA]: PA-3: Leg 1 found 11 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 2 found 15 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 3 found 10 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 4 found 37 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 5 found 17 navaids
-[TU154M INFO]: [LUA]: PA-3: Cache built for 5 legs, 90 total navaids
-[TU154M DEBUG]: [LUA]: PA-3 Config: VOR hidden
-[TU154M DEBUG]: [LUA]: PA-3 Config: RSBN shown
-[TU154M DEBUG]: [LUA]: PA-3 Config: NDB hidden
-[TU154M DEBUG]: [LUA]: PA-3 Config: APT hidden
-[TU154M DEBUG]: [LUA]: PA-3 Airport: Extracted from plan name: UWUU -> UUEE
-[TU154M DEBUG]: [LUA]: PA-3 Airport: Found 7 navaids within 50NM
-[TU154M INFO]: [LUA]: PA-3 Airport: Cached departure UWUU (Ufa)
-[TU154M DEBUG]: [LUA]: PA-3 Airport: Found 15 navaids within 50NM
-[TU154M INFO]: [LUA]: PA-3 Airport: Cached arrival UUEE (Sheremetyevo Intl)
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'UWUU' as Airport to lat=54.558444976807, lon=55.863544464111
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'TILMU' as FIX to lat=54.822498321533, lon=54.18083190918
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'TILMU' as FIX to lat=54.822498321533, lon=54.18083190918
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'LEKBO' as FIX to lat=55.268890380859, lon=51.014999389648
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'LEKBO' as FIX to lat=55.268890380859, lon=51.014999389648
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'ORTIM' as FIX to lat=55.387500762939, lon=49.970275878906
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'ORTIM' as FIX to lat=55.387500762939, lon=49.970275878906
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'DIMGI' as FIX to lat=55.794445037842, lon=39.811111450195
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'DIMGI' as FIX to lat=55.794445037842, lon=39.811111450195
-[TU154M DEBUG]: [LUA]: PA-3: Resolved 'UUEE' as Airport to lat=55.984680175781, lon=37.353698730469
-[TU154M DEBUG]: [LUA]: PA-3: Leg 1 found 11 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 2 found 15 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 3 found 10 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 4 found 37 navaids
-[TU154M DEBUG]: [LUA]: PA-3: Leg 5 found 17 navaids
-[TU154M INFO]: [LUA]: PA-3: Cache built for 5 legs, 90 total navaids
-[TU154M DEBUG]: [LUA]: PA-3 Config: VOR hidden
-[TU154M DEBUG]: [LUA]: PA-3 Config: RSBN shown
-[TU154M DEBUG]: [LUA]: PA-3 Config: NDB hidden
-[TU154M DEBUG]: [LUA]: PA-3 Config: APT hidden
 [TU154M INFO]: [LUA]: "crew_voices"	PREPARE
 [TU154M INFO]: [LUA]: "save_state"	reading last state: OK
-[TU154M INFO]: [LUA]: requesting	uns_core
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=413 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=1 op=true rt=413 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=46272 err=- sweep=-97.2 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
 [TU154M INFO]: Disabling...
 [TU154M INFO]: [LUA]: "flight_controls"	flight controls released
 [TU154M INFO]: [LUA]: "rud_logic"	throttles released

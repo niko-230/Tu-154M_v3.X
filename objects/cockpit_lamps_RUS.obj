@@ -135660,7 +135660,7 @@ ATTR_light_level_reset
 ANIM_begin
 ANIM_hide 1.000000 1.000000 tu154b2/custom/b2/kontur_on
 ATTR_no_cull
-ATTR_light_level 0.000000 1.000000 sim/custom/radios/vhf1_ap_lit
+ATTR_light_level 0.000000 1.000000 sim/custom/radios/vhf2_ap_lit
 TRIS 89157 72
 ATTR_cull
 ATTR_light_level_reset
@@ -137163,7 +137163,7 @@ ATTR_light_level_reset
 ANIM_begin
 ANIM_hide 0.000000 0.000000 tu154b2/custom/b2/kontur_on
 ATTR_no_cull
-ATTR_light_level 0.000000 1.000000 sim/custom/radios/vhf1_ap_lit
+ATTR_light_level 0.000000 1.000000 sim/custom/radios/vhf2_ap_lit
 TRIS 138207 72
 ATTR_cull
 ATTR_light_level_reset
