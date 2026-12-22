@@ -23534,6 +23534,7 @@ TRIS 24594 24
 ANIM_end
 ANIM_end
 ATTR_draw_enable
+ATTR_manip_none
 ATTR_cockpit_device tu154b2/ils_display_l 0 0 1
 TRIS 24618 6
 ATTR_no_cockpit_device
