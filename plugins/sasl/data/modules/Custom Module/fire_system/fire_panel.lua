@@ -430,20 +430,20 @@ local function lamps()
 	fire_eng_3_brt = math.max(fire_eng_3_brt * power_sw * lamps_brt * day_night, test_btn)
 	set(fire_eng_3, fire_eng_3_brt)
 	
-	-- local overheat_eng_1_brt = 0
-	-- if eng_fire_1 > 0 then overheat_eng_1_brt = 1 end
-	-- overheat_eng_1_brt = math.max(overheat_eng_1_brt * power_sw * lamps_brt * day_night, test_btn)
-	-- set(overheat_eng_1, overheat_eng_1_brt)
+	local overheat_eng_1_brt = 0
+	if eng_fire_1 > 0 then overheat_eng_1_brt = 1 end
+	overheat_eng_1_brt = math.max(overheat_eng_1_brt * power_sw * lamps_brt * day_night, test_btn)
+	set(overheat_eng_1, overheat_eng_1_brt)
 	
-	-- local overheat_eng_2_brt = 0
-	-- if eng_fire_2 > 0 then overheat_eng_2_brt = 1 end
-	-- overheat_eng_2_brt = math.max(overheat_eng_2_brt * power_sw * lamps_brt * day_night, test_btn)
-	-- set(overheat_eng_2, overheat_eng_2_brt)
+	local overheat_eng_2_brt = 0
+	if eng_fire_2 > 0 then overheat_eng_2_brt = 1 end
+	overheat_eng_2_brt = math.max(overheat_eng_2_brt * power_sw * lamps_brt * day_night, test_btn)
+	set(overheat_eng_2, overheat_eng_2_brt)
 	
-	-- local overheat_eng_3_brt = 0
-	-- if eng_fire_3 > 0 then overheat_eng_3_brt = 1 end
-	-- overheat_eng_3_brt = math.max(overheat_eng_3_brt * power_sw * lamps_brt * day_night, test_btn)
-	-- set(overheat_eng_3, overheat_eng_3_brt)
+	local overheat_eng_3_brt = 0
+	if eng_fire_3 > 0 then overheat_eng_3_brt = 1 end
+	overheat_eng_3_brt = math.max(overheat_eng_3_brt * power_sw * lamps_brt * day_night, test_btn)
+	set(overheat_eng_3, overheat_eng_3_brt)
 
 
 	local throttle_1_fire_brt = 0
@@ -463,20 +463,20 @@ local function lamps()
 
 	
 
-	-- local fuel_off_eng_1_brt = 0
-	-- if get(fire_vlv_open_1) < 0.5 then fuel_off_eng_1_brt = 1 end
-	-- fuel_off_eng_1_brt = math.max(fuel_off_eng_1_brt * power_sw * lamps_brt * day_night, test_btn)
-	-- set(fuel_off_eng_1, fuel_off_eng_1_brt)
+	local fuel_off_eng_1_brt = 0
+	if get(fire_vlv_open_1) < 0.5 then fuel_off_eng_1_brt = 1 end
+	fuel_off_eng_1_brt = math.max(fuel_off_eng_1_brt * power_sw * lamps_brt * day_night, test_btn)
+	set(fuel_off_eng_1, fuel_off_eng_1_brt)
 	
-	-- local fuel_off_eng_2_brt = 0
-	-- if get(fire_vlv_open_2) < 0.5 then fuel_off_eng_2_brt = 1 end
-	-- fuel_off_eng_2_brt = math.max(fuel_off_eng_2_brt * power_sw * lamps_brt * day_night, test_btn)
-	-- set(fuel_off_eng_2, fuel_off_eng_2_brt)
+	local fuel_off_eng_2_brt = 0
+	if get(fire_vlv_open_2) < 0.5 then fuel_off_eng_2_brt = 1 end
+	fuel_off_eng_2_brt = math.max(fuel_off_eng_2_brt * power_sw * lamps_brt * day_night, test_btn)
+	set(fuel_off_eng_2, fuel_off_eng_2_brt)
 	
-	-- local fuel_off_eng_3_brt = 0
-	-- if get(fire_vlv_open_3) < 0.5 then fuel_off_eng_3_brt = 1 end
-	-- fuel_off_eng_3_brt = math.max(fuel_off_eng_3_brt * power_sw * lamps_brt * day_night, test_btn)
-	-- set(fuel_off_eng_3, fuel_off_eng_3_brt)
+	local fuel_off_eng_3_brt = 0
+	if get(fire_vlv_open_3) < 0.5 then fuel_off_eng_3_brt = 1 end
+	fuel_off_eng_3_brt = math.max(fuel_off_eng_3_brt * power_sw * lamps_brt * day_night, test_btn)
+	set(fuel_off_eng_3, fuel_off_eng_3_brt)
 	
 	local fire_det = get(fire_detected)
 	if fire_det == 1 and get(fire_siren) == 0 then 
@@ -501,8 +501,8 @@ local function lamps()
 	fire_apu_brt = math.max(fire_apu_brt * power_sw * lamps_brt * day_night, test_btn)
 	set(fire_apu, fire_apu_brt)
 	
-	-- local turn_on_spz_brt = math.max((1 - power_sw) * lamps_brt * day_night, test_btn)
-	-- set(turn_on_spz, turn_on_spz_brt)
+	local turn_on_spz_brt = math.max((1 - power_sw) * lamps_brt * day_night, test_btn)
+	set(turn_on_spz, turn_on_spz_brt)
 	
 	
 	
