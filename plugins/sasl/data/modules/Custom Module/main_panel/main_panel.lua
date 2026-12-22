@@ -62,6 +62,12 @@ components = {
 	mgv {}, -- контрольный авиагоризонт без вывода индикации
 	bkk {}, -- блок контроля кренов БКК
 	
+	-- 2026-11-29: Universal MFD-640 screens of cockpit v1 (mfd640.lua); the Kontur nav_draw / radar_test are gone
+	-- 2026-12-22 (user): drawn before the altimeters, so the captain MFD never covers them on the panel texture
+	mfd640 {
+		position = {0, 0, 2048, 2048},
+	},
+	
 	-- electronic altimeter
 	vbe_altimeter { -- левый электронный высотомер
 		position = {733, 839, 424, 424},
@@ -216,10 +222,5 @@ components = {
 	-- --ins_test {},
 	
 	misc_fails {},
-	
-	-- 2026-11-29: Universal MFD-640 screens of cockpit v1 (mfd640.lua); the Kontur nav_draw / radar_test are gone
-	mfd640 {
-		position = {0, 0, 2048, 2048},
-	},
 	
 }

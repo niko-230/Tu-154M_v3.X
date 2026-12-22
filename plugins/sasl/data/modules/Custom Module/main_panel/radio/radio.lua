@@ -1,42 +1,7 @@
 -- thi is radio panel main script. VHF radios, CourseMP and ARK
 size = {2048, 2048}
 
--- DME distance readouts for NAV1/NAV2, using the same proven radio_display
--- (shared-canvas ATTR_cockpit) mechanism as course_mp's digital frequency display.
-nav1_dme_nm = globalPropertyf("sim/cockpit2/radios/indicators/nav1_dme_distance_nm")
-nav2_dme_nm = globalPropertyf("sim/cockpit2/radios/indicators/nav2_dme_distance_nm")
-
-local function fmt_dist(dr)
-	local d = get(dr)
-	local s
-	if d <= 0 then
-		s = "---.-"
-	else
-		s = string.format("%.1f", d)
-	end
-	while #s < 7 do
-		s = s .. " "
-	end
-	return s
-end
-
 components = {
-
-	radio_display {
-		-- NAV1 / captain distance readout
-		position = {1700, 1400, 380, 70},
-		color = {1, 0.3, 0.2, 1},
-		freq = function() return fmt_dist(nav1_dme_nm) end,
-		visible = function() return true end,
-	},
-
-	radio_display {
-		-- NAV2 / co-pilot distance readout
-		position = {1700, 1300, 380, 70},
-		color = {1, 0.3, 0.2, 1},
-		freq = function() return fmt_dist(nav2_dme_nm) end,
-		visible = function() return true end,
-	},
 
 	vhf {
 		position = {13, 658, 420, 93},
