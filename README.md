@@ -42,6 +42,8 @@ The EFB tablet takes care of payload, fuel, take-off and landing data and ground
 
 <img width="977" height="805" alt="4" src="https://github.com/user-attachments/assets/b02543f7-86eb-4aae-a237-74feb312ee07" />
 
+<img width="1278" height="979" alt="Screenshot 2026-12-14 at 10 30 58" src="https://github.com/user-attachments/assets/9560e23a-43fd-49ac-9616-16972fd1c390" />
+
 <img width="1014" height="785" alt="5" src="https://github.com/user-attachments/assets/0c758aaf-e60e-467b-ba12-865dcf1f898c" />
 
 
