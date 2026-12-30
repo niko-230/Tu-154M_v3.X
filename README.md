@@ -38,7 +38,7 @@ In v3.3
 - UNS-1 updated and it's Manual edited to follow the reshuffle
 - improvements to save recources on your system
 
-
-Future development:
-- refinements
-- English cockpit version
+In v3.3.5
+- MFD640 and Kontur are optional in UNS cockpit
+- English cockpit version is introduced
+- xtlua is discontinued
