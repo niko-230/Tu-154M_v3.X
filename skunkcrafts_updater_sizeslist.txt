@@ -1,6 +1,6 @@
 AviTab.json|124
 KLNconfig.txt|653
-README.md|1311
+README.md|6196
 airfoils/NACA 0009 (symmetrical).afl|25075
 airfoils/hstab.afl|25047
 airfoils/vstab.afl|24843
@@ -1861,7 +1861,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/sc_controls.lua|5402
 plugins/sasl/data/modules/Custom Module/main_panel/svs.lua|11183
 plugins/sasl/data/modules/Custom Module/main_panel/taws/envelope_draw.lua|511
 plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_map_side.lua|15379
-plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_test.lua|5965
+plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_test.lua|5972
 plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_welcome.lua|7870
 plugins/sasl/data/modules/Custom Module/main_panel/taws/side_draw.lua|3290
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws.lua|1551
@@ -1871,8 +1871,8 @@ plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_panel.lua|16317
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scale.png|13754
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scr.fnt|9668
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scr_0.png|4516
-plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_sound.lua|6661
-plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_warn_logic.lua|30995
+plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_sound.lua|6668
+plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_warn_logic.lua|31002
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_welcome.png|291852
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/segmental.fnt|8429
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/segmental_0.png|23341
@@ -1954,7 +1954,7 @@ plugins/sasl/data/modules/Custom Module/rectangle_ctr.lua|369
 plugins/sasl/data/modules/Custom Module/rectangle_ctr_fuel.lua|358
 plugins/sasl/data/modules/Custom Module/red_digit_strip.png|84245
 plugins/sasl/data/modules/Custom Module/rsbn_reds.png|6351
-plugins/sasl/data/modules/Custom Module/save_state.lua|128851
+plugins/sasl/data/modules/Custom Module/save_state.lua|129538
 plugins/sasl/data/modules/Custom Module/sounds/FE_top_sounds.lua|18581
 plugins/sasl/data/modules/Custom Module/sounds/cabin_sounds.lua|36376
 plugins/sasl/data/modules/Custom Module/sounds/cabin_sounds2.lua|19580
@@ -2855,7 +2855,7 @@ plugins/sasl/data/modules/configuration/wprefs.ini|274
 plugins/sasl/data/modules/main.lua|6083
 plugins/sasl/data/modules/state.txt|2716
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|64702
+plugins/sasl/data/output/SASLLog.txt|78421
 plugins/sasl/data/output/readme.txt|57
 plugins/sasl/data/scripts/init.lua|43226
 plugins/sasl/functions.txt|6374
