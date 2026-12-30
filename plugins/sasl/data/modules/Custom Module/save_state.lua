@@ -2245,6 +2245,27 @@ do
 		if get(on_ground) > 0 and get(cockpit_v1) > 0 then set(mfd_kontur, 1 - get(mfd_kontur)) end
 	end)
 
+	-- 2026-12-31: SAVE also keeps the tablet language, with or without the chocks: only the rusLang line of the livery's saved_state.ini
+	local function save_language()
+		local livery = get(livery_path)
+		if livery == "" then return end
+		local name, text = livery .. "saved_state.ini", ""
+		local file = io.open(name, "r")
+		if file then
+			text = file:read("*a") or ""
+			file:close()
+		end
+		local line = "rusLang=" .. (get(hide_rus_objects) > 0 and 0 or 1)
+		local found
+		text, found = text:gsub("rusLang=%-?%d+", line, 1)
+		if found < 1 then text = line .. "\n" .. text end
+		file = io.open(name, "w")
+		if file then
+			file:write(text)
+			file:close()
+		end
+	end
+
 	button("savecfg", "SAVE CFG", function()
 		settings.mfd_or_kontur = get(mfd_kontur) > 0 and "KONTUR" or "MFD"
 		local file = io.open(get(livery_path) .. "T154_config.dat", "w")
@@ -2252,6 +2273,7 @@ do
 			file:write(to_text(settings))
 			file:close()
 		end
+		save_language()
 	end)
 
 	-- altimeter pressure of the two pilots: value of the captain, value of the first officer

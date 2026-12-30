@@ -132,7 +132,6 @@
 [TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/left_taws": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/right_taws": Casting float to int
 [TU154M INFO]: [LUA]: loading	taws_warn_logic
-[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/egpws/dis_gear": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/egpws/dis_flaps": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/egpws/dis_rppz": Casting float to int
@@ -142,7 +141,6 @@
 [TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/left_taws": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/right_taws": Casting float to int
 [TU154M INFO]: [LUA]: loading	taws_sound
-[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/egpws/dis_sound": Casting float to int
 [TU154M INFO]: [LUA]: loading	scr_welcome
 [TU154M INFO]: [LUA]: loading	scr_map_side
@@ -155,7 +153,6 @@
 [TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/right_taws": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
 [TU154M INFO]: [LUA]: loading	scr_test
-[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
 [TU154M INFO]: [LUA]: loading	kontur
 [TU154M INFO]: [LUA]: loading	tks
 [TU154M INFO]: [LUA]: loading	km5
@@ -896,12 +893,102 @@
 [TU154M INFO]: [LUA]: requesting	uns_core
 [TU154M INFO]: [LUA]: loading	uns_popup
 [TU154M INFO]: [LUA]: requesting	uns_core
-[TU154M INFO]: Scripts loading time: 0.7984
+[TU154M INFO]: Scripts loading time: 0.8096
 [TU154M INFO]: Module loaded
 [TU154M INFO]: Initializing modules...
 [TU154M INFO]: Modules initialization done
 [TU154M INFO]: [LUA]: "crew_voices"	PREPARE
 [TU154M INFO]: [LUA]: "save_state"	reading last state: OK
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
 [TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
 [TU154M INFO]: Disabling...
 [TU154M INFO]: [LUA]: "flight_controls"	flight controls released
