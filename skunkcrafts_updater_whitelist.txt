@@ -1,6 +1,6 @@
 AviTab.json|1925732311
 KLNconfig.txt|1409106326
-README.md|2888421999
+README.md|351497620
 airfoils/NACA 0009 (symmetrical).afl|3143184736
 airfoils/hstab.afl|1427296503
 airfoils/vstab.afl|3305887970
@@ -1574,7 +1574,7 @@ plugins/KLN90B/data/modules/configuration/widgetResources/SourceCodePro.ttf|1932
 plugins/KLN90B/data/modules/configuration/wprefs.ini|2973708068
 plugins/KLN90B/data/modules/main.lua|3535876057
 plugins/KLN90B/data/modules/popupsPositions.txt|1935643396
-plugins/KLN90B/data/modules/state.txt|541646561
+plugins/KLN90B/data/modules/state.txt|1644533363
 plugins/KLN90B/data/output/SASLLog.txt|3340171792
 plugins/KLN90B/data/output/readme.txt|1889794412
 plugins/KLN90B/functions.txt|3249875689
@@ -1861,7 +1861,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/sc_controls.lua|1190921477
 plugins/sasl/data/modules/Custom Module/main_panel/svs.lua|3501248850
 plugins/sasl/data/modules/Custom Module/main_panel/taws/envelope_draw.lua|482114725
 plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_map_side.lua|3610554936
-plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_test.lua|1076032883
+plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_test.lua|1278880590
 plugins/sasl/data/modules/Custom Module/main_panel/taws/scr_welcome.lua|2222705326
 plugins/sasl/data/modules/Custom Module/main_panel/taws/side_draw.lua|3616757311
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws.lua|182926181
@@ -1871,8 +1871,8 @@ plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_panel.lua|739797315
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scale.png|1583575147
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scr.fnt|2742511865
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_scr_0.png|1388118370
-plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_sound.lua|2677479727
-plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_warn_logic.lua|1038301062
+plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_sound.lua|2373461995
+plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_warn_logic.lua|1489895170
 plugins/sasl/data/modules/Custom Module/main_panel/taws/taws_welcome.png|279030940
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/segmental.fnt|2853166380
 plugins/sasl/data/modules/Custom Module/main_panel/tcas/segmental_0.png|3229792377
@@ -1954,7 +1954,7 @@ plugins/sasl/data/modules/Custom Module/rectangle_ctr.lua|1928446887
 plugins/sasl/data/modules/Custom Module/rectangle_ctr_fuel.lua|887126476
 plugins/sasl/data/modules/Custom Module/red_digit_strip.png|1226108864
 plugins/sasl/data/modules/Custom Module/rsbn_reds.png|711549242
-plugins/sasl/data/modules/Custom Module/save_state.lua|2631877289
+plugins/sasl/data/modules/Custom Module/save_state.lua|2851283290
 plugins/sasl/data/modules/Custom Module/sounds/FE_top_sounds.lua|2582599660
 plugins/sasl/data/modules/Custom Module/sounds/cabin_sounds.lua|2449393311
 plugins/sasl/data/modules/Custom Module/sounds/cabin_sounds2.lua|1411482904
@@ -2853,9 +2853,9 @@ plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro-LICENSE.tx
 plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro.ttf|193207767
 plugins/sasl/data/modules/configuration/wprefs.ini|2180162431
 plugins/sasl/data/modules/main.lua|4073928515
-plugins/sasl/data/modules/state.txt|3057639521
+plugins/sasl/data/modules/state.txt|826545114
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|2305324488
+plugins/sasl/data/output/SASLLog.txt|4050559383
 plugins/sasl/data/output/readme.txt|1889794412
 plugins/sasl/data/scripts/init.lua|2732355382
 plugins/sasl/functions.txt|3249875689
