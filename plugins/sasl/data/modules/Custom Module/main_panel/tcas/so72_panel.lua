@@ -40,6 +40,7 @@ defineProperty("hascontrol_1", globalPropertyf("scp/api/hascontrol_1")) -- Have 
 bus115_1_volt = globalPropertyf("tu154b2/custom/elec/bus115_1_volt")
 so_fail = globalPropertyi("tu154b2/custom/failures/so72_fail")
 so_mode = globalPropertyi("tu154b2/custom/tcas/co72_mode")
+cockpit_v1 = globalPropertyi("tu154b2/custom/b2/kontur_on") -- 1 = cockpit v1, 0 = cockpit v2
 
 
 
@@ -125,7 +126,8 @@ function update()
     code_pwr = power and mode > 4
     
     --if code_pwr then
-		if  get(ismaster) ~= 1 then
+		-- 2026-12-23: the v2 TCAS head sends its own code while the overhead switch ОТВЕТЧИК is on
+		if  get(ismaster) ~= 1 and (get(tcas_pow) == 0 or get(cockpit_v1) == 1) then
 			set(xpdr_code,code)
 		end
     --else

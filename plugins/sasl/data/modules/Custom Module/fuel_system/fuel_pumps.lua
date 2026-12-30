@@ -140,6 +140,72 @@ local pump1_3_work_prev = 0
 local pump1_4_work_prev = 0
 
 
+-- automatic levelling, second part (moved from xtlua T154.systems, 2026-12-23):
+-- once started it goes on until left and right are almost equal, and it fails when the difference gets too big
+defineProperty("fuel_level_automat", globalPropertyf("tu154b2/custom/lights/small/fuel_level_automat"))
+defineProperty("fuel_tank2_left_fail", globalPropertyf("tu154b2/custom/lights/small/fuel_tank2_left_fail"))
+defineProperty("fuel_tank2_right_fail", globalPropertyf("tu154b2/custom/lights/small/fuel_tank2_right_fail"))
+defineProperty("fuel_tank3_left_fail", globalPropertyf("tu154b2/custom/lights/small/fuel_tank3_left_fail"))
+defineProperty("fuel_tank3_right_fail", globalPropertyf("tu154b2/custom/lights/small/fuel_tank3_right_fail"))
+defineProperty("bus36_volt_left", globalPropertyf("tu154b2/custom/elec/bus36_volt_left"))
+defineProperty("bus36_volt_right", globalPropertyf("tu154b2/custom/elec/bus36_volt_right"))
+
+local level_side_2 = 0 -- side being levelled now: -1 = L, 0 = none, +1 = R
+local level_side_3 = 0
+local level_failed = false
+
+local function set_all(value, ...)
+	for _, property in ipairs({...}) do set(property, value) end
+end
+
+local function fuel_levelling()
+	if get(fuel_level) <= 0 then
+		if level_failed then
+			set(fuel_level_fail, 0)
+			level_failed = false
+		end
+		level_side_2 = 0
+		level_side_3 = 0
+		return
+	end
+
+	local diff_2 = math.abs(get(tank2R_w) - get(tank2L_w))
+	local diff_3 = math.abs(get(tank3R_w) - get(tank3L_w))
+
+	if get(fuel_level_automat) > 0 then
+		if level_side_3 == 0 then level_side_3 = get(auto_tank_level_3) end
+		if level_side_3 ~= 0 then
+			if diff_3 > math.random(0, 100) then set(auto_tank_level_3, level_side_3) else level_side_3 = 0 end
+		end
+		if level_side_3 < 0 then set_all(0, pump_tank3_left1_work, pump_tank3_left2_work, pump_tank3_left3_work)
+		elseif level_side_3 > 0 then set_all(0, pump_tank3_right1_work, pump_tank3_right2_work, pump_tank3_right3_work) end
+		if level_side_2 == 0 then level_side_2 = get(auto_tank_level_2) end
+		if level_side_2 ~= 0 then
+			if diff_2 > math.random(0, 100) then set(auto_tank_level_2, level_side_2) else level_side_2 = 0 end
+		end
+		if level_side_2 < 0 then set_all(0, pump_tank2_left1_work, pump_tank2_left2_work)
+		elseif level_side_2 > 0 then set_all(0, pump_tank2_right1_work, pump_tank2_right2_work) end
+	else
+		level_side_2 = 0
+		level_side_3 = 0
+	end
+
+	if diff_3 > math.random(800, 1000) or diff_2 > math.random(800, 1000) then level_failed = true end
+	if level_failed then
+		if diff_3 > 790 then
+			if get(bus36_volt_left) > 5 or get(bus36_volt_right) > 5 then
+				set_all(1, fuel_tank2_left_fail, fuel_tank2_right_fail, fuel_tank3_left_fail, fuel_tank3_right_fail)
+			end
+			set(fuel_level_fail, 1)
+		elseif diff_2 > 790 then
+			set(fuel_level_fail, 1)
+		else
+			level_failed = false
+			set(fuel_level_fail, 0)
+		end
+	end
+end
+
 function update()
 	local passed = get(frame_time)
 	
@@ -710,6 +776,8 @@ function update()
 	set(fuel_pumps_115_3_cc, bus_3_load)
 	set(avtoL_load,avtL_load)
 	set(avtoR_load,avtR_load)
+
+	fuel_levelling()
 	
 	
 end

@@ -237,6 +237,198 @@ local function inn_balance (src_x, src_z, x, z , cam_hdg)
 end
 
 
+-- 2026-12-23: cockpit windows and automatic blinds, moved here from xtlua (T154.zmisc)
+-- the window first opens to 0.25 and stays there; the click on it slides it fully open
+local window_slide_L = globalPropertyf("tu154m/custom/anim/cockpit_window_left_slide")
+local window_slide_R = globalPropertyf("tu154m/custom/anim/cockpit_window_right_slide")
+
+local function slide_window(window, slide, passed)
+	local position = get(window)
+	if position > 0.25 and position < 0.27 and get(slide) < 1 then position = 0.25 end
+	if position > 0.24 and position < 1 and get(slide) > 0 then position = position + 0.2125 * passed end
+	set(window, position)
+	if position == 1 then set(slide, 0) end
+end
+
+-- automatic blinds (command t154/siv1): closed above the decision height of the left РВ-5, open below
+local blinds_auto = globalPropertyf("tu154m/custom/misc/siv1")
+local blinds = {
+	{ globalPropertyi("tu154b2/custom/switchers/spu_4_source"), 2 },
+	{ globalPropertyi("tu154b2/custom/switchers/eng/hydro_trimm_rud_2_cap"), 1 },
+	{ globalPropertyi("tu154b2/custom/switchers/spu_4_mode"), 2 },
+}
+local rv_needle_left = globalPropertyf("tu154b2/custom/gauges/alt/radioalt_needle_left")
+local rv_dh_left = globalPropertyf("tu154b2/custom/gauges/alt/radioalt_dh_left")
+local blinds_bus_left = globalPropertyf("tu154b2/custom/elec/bus27_volt_left")
+local blinds_bus_right = globalPropertyf("tu154b2/custom/elec/bus27_volt_right")
+
+sasl.registerCommandHandler(sasl.createCommand("t154/siv1", "T154 SIV1 ONOFF"), 0, function(phase)
+	if phase == SASL_COMMAND_BEGIN then
+		set(blinds_auto, get(blinds_auto) < 1 and 1 or 0)
+	elseif phase == SASL_COMMAND_END then
+		for _, blind in ipairs(blinds) do
+			if get(blind[1]) > 0 then set(blind[1], 0) end
+		end
+	end
+	return 0
+end)
+
+-- frozen doors (option in the settings): open only a little until the door heating has melted the ice. Moved from xtlua (T154.zmisc2)
+local door_icing = globalPropertyf("tu154m/custom/t154cfg/door_icing") -- made by xtlua T154.config_i
+local door_heating_temp = globalPropertyf("tu154b2/custom/bleed/door_heat_tube_t")
+local ice = globalPropertyf("sim/flightmodel/failures/window_ice_unheated")
+local frame_period = globalPropertyf("sim/operation/misc/frame_rate_period")
+
+local function frozen_doors()
+	if get(door_icing) <= 0 then return end
+	if get(door_heating_temp) > 50 then set(ice, get(ice) - 0.004 * get(frame_period)) end
+	if get(ice) > 0.3 then
+		for _, door in ipairs({ pax_door_1, pax_door_2, pax_door_3 }) do
+			if get(door) > 0.2 then set(door, 0.2) end
+		end
+	end
+end
+
+-- 2026-12-24: crew seats and the engineer's armrest, moved here from xtlua (T154.zmisc3)
+local OTHER = "tu154m/custom/other/"
+local seat_left = { start = globalPropertyf(OTHER .. "left_seat_move_start"), move = globalPropertyf(OTHER .. "left_seat_move"), pos = globalPropertyf(OTHER .. "left_seat_pos"), table = cockpit_table_1 }
+local seat_right = { start = globalPropertyf(OTHER .. "right_seat_move_start"), move = globalPropertyf(OTHER .. "right_seat_move"), pos = globalPropertyf(OTHER .. "right_seat_pos"), table = cockpit_table_2 }
+local seat_engineer = globalPropertyf(OTHER .. "eng_seat_move")
+local seat_navigator = globalPropertyf(OTHER .. "navi_seat_move")
+local engineer_table = globalPropertyf("tu154m/custom/eng_table_move")
+local curtain = globalPropertyi("tu154b2/custom/switchers/spu_2_power")
+local armrest_start = globalPropertyf("tu154m/custom/anim/rise_chair_arm_eng_start")
+local armrest = globalPropertyf("tu154m/custom/anim/rise_chair_arm_eng")
+
+local function move_softly(property, target, speed)
+	local now = get(property)
+	if target >= 0.999 and now >= 0.99 then set(property, 1)
+	elseif target <= 0.001 and now <= 0.01 then set(property, 0)
+	else set(property, now + (target - now) * math.min(1, speed)) end
+end
+
+local function crew_seats(passed)
+	for _, seat in ipairs({ seat_left, seat_right }) do
+		if get(seat.move) > 0.2 then set(seat.pos, 0) end
+		if get(seat.move) > 0.7 then
+			set(seat.table, 0)
+			if seat == seat_right then set(curtain, 1) end
+		end
+	end
+	if get(seat_engineer) < 0.3 and get(engineer_table) < 0.7 then -- the armrest stays up or down, wherever it was moved to
+		if get(armrest) < 0.3 then set(armrest_start, 0)
+		elseif get(armrest) > 0.7 then set(armrest_start, 1) end
+	end
+	if get(seat_navigator) < 0.2 then set(seat_navigator, 0.2) end
+	move_softly(armrest, get(armrest_start), 4.5 * passed)
+	move_softly(seat_left.move, get(seat_left.start), 3.5 * passed)
+	move_softly(seat_right.move, get(seat_right.start), 3.5 * passed)
+end
+
+local function automatic_blinds()
+	if get(blinds_auto) > 0 and (get(blinds_bus_left) > 5 or get(blinds_bus_right) > 5) then
+		local closed = get(rv_needle_left) > get(rv_dh_left)
+		for _, blind in ipairs(blinds) do set(blind[1], closed and blind[2] or 0) end
+	end
+end
+
+-- ===== soft movement of switch caps and of the AHZ flags =====
+-- 2026-12-24: moved here from xtlua (T154.zsmooth_lights), same names and same speeds
+-- { where it should be, what the cockpit shows, speed }
+local soft_parts = {
+	{ "tu154b2/custom/gauges/ahz/ahz_flag_L", "tu154m/custom/gauges/ahz/ahz_flag_L_new", 17.5 },
+	{ "tu154b2/custom/gauges/ahz/ahz_flag_R", "tu154m/custom/gauges/ahz/ahz_flag_R_new", 17.5 },
+	{ "tu154m/custom/t154/ppn13_cap", "tu154m/custom/t154/ppn13_cap_anim", 5 },
+	{ "tu154m/custom/gauges/eng/oil_qty_cap", "tu154m/custom/gauges/eng/oil_qty_cap_anim", 8.5 },
+	{ "tu154m/custom/t154gnd/refuel_panel_cap", "tu154m/custom/t154gnd/refuel_panel_cap_anim", 8.5 },
+	{ "tu154m/custom/switchers/sard/sard_pribor_cap1", "tu154m/custom/switchers/sard/sard_pribor_cap1_new", 8.5 },
+	{ "tu154m/custom/switchers/sard/sard_pribor_cap2", "tu154m/custom/switchers/sard/sard_pribor_cap2_new", 8.5 },
+	{ "tu154b2/custom/switchers/airbleed/dubler_on_cap", "tu154m/custom/switchers/airbleed/dubler_on_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/airbleed/heat_close_cap", "tu154m/custom/switchers/airbleed/heat_close_cap_new", 8.5 },
+	{ "tu154m/custom/b2/airflow_eject_cap", "tu154m/custom/b2/airflow_eject_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/ovhd/sp50_dme_rsbn", "tu154m/custom/switchers/ovhd/sp50_dme_rsbn_new", 8.5 },
+	{ "tu154b2/custom/switchers/eng/hydro_trimm_rud_1_cap", "tu154m/custom/switchers/eng/hydro_trimm_rud_1_cap_new", 8.5 },
+	{ "tu154b2/custom/controll/parking_brake", "tu154m/custom/controll/parking_brake_new", 8.5 },
+	{ "tu154b2/custom/switchers/slat_man_cap", "tu154m/custom/switchers/slat_man_cap_new", 8.5 },
+	{ "tu154m/custom/b2/stp_test_cap", "tu154m/custom/b2/stp_test_cap_new", 5 },
+	{ "tu154m/custom/b2/flaps_power_cap", "tu154m/custom/b2/flaps_power_cap_new", 8.5 },
+	{ "tu154m/custom/switchers/console/busters_cap_new", "tu154m/custom/switchers/console/busters_cap_neww", 8.5 },
+	{ "tu154m/custom/eng_light_angle2", "tu154m/custom/eng_light_angle2_new", 8.5 },
+	{ "tu154b2/custom/switchers/flaps_sel_cap", "tu154m/custom/switchers/flaps_sel_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/gears_retr_lock_cap", "tu154m/custom/switchers/gears_retr_lock_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/gears_ext_3GS_cap", "tu154m/custom/switchers/gears_ext_3GS_cap_new", 8.5 },
+	{ "tu154b2/custom/controll/stab_man_cap", "tu154m/custom/controll/stab_man_cap_new", 8.5 },
+	{ "tu154b2/custom/controll/contr_force_cap", "tu154m/custom/controll/contr_force_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/ovhd/bkk_contr_cap", "tu154m/custom/switchers/ovhd/bkk_contr_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/ovhd/bkk_on_cap", "tu154m/custom/switchers/ovhd/bkk_on_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/ovhd/sau_stu_cap", "tu154m/custom/switchers/ovhd/sau_stu_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/ovhd/pkp_left_cap", "tu154m/custom/switchers/ovhd/pkp_left_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/ovhd/pkp_right_cap", "tu154m/custom/switchers/ovhd/pkp_right_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/ovhd/mgv_contr_cap", "tu154m/custom/switchers/ovhd/mgv_contr_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/console/absu_speed_off_cap", "tu154m/custom/switchers/console/absu_speed_off_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/console/absu_smooth_on_cap", "tu154m/custom/switchers/console/absu_smooth_on_cap_new", 8.5 },
+	{ "tu154b2/custom/buttons/console/absu_arrest_cap", "tu154m/custom/buttons/console/absu_arrest_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/console/emerg_elev_trimm_cap", "tu154m/custom/switchers/console/emerg_elev_trimm_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/console/absu_speed_prepare_cap", "tu154m/custom/switchers/console/absu_speed_prepare_cap_new", 8.5 },
+	{ "tu154b2/custom/lights/landing_light_off_cap", "tu154m/custom/lights/landing_light_off_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/eng/srd_buzzer_cap", "tu154m/custom/switchers/eng/srd_buzzer_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/eng/fuel_buzzer_cap", "tu154m/custom/switchers/eng/fuel_buzzer_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/eng/emerg_inv115_cap", "tu154m/custom/switchers/eng/emerg_inv115_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/eng/pts250_mode_cap", "tu154m/custom/switchers/eng/pts250_mode_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/eng/pts250_on_cap", "tu154m/custom/switchers/eng/pts250_on_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/fuel/fuel_porc_cap", "tu154m/custom/switchers/fuel/fuel_porc_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/fuel/fuel_trans_cap", "tu154m/custom/switchers/fuel/fuel_trans_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/fuel/fuel_flow_on_cap", "tu154m/custom/switchers/fuel/fuel_flow_on_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/fuel/fire_valve_1_cap", "tu154m/custom/switchers/fuel/fire_valve_1_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/fuel/fire_valve_2_cap", "tu154m/custom/switchers/fuel/fire_valve_2_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/fuel/fire_valve_3_cap", "tu154m/custom/switchers/fuel/fire_valve_3_cap_new", 8.5 },
+	{ "tu154m/custom/b2/apu_fire_crane_cap", "tu154m/custom/b2/apu_fire_crane_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/hydro/connect2to1_cap", "tu154m/custom/switchers/hydro/connect2to1_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/airbleed/psvp_left_on_cap", "tu154m/custom/switchers/airbleed/psvp_left_on_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/airbleed/psvp_right_on_cap", "tu154m/custom/switchers/airbleed/psvp_right_on_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/airbleed/emerg_decompress_cap", "tu154m/custom/switchers/airbleed/emerg_decompress_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/eng/starter_cap", "tu154m/custom/switchers/eng/starter_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/eng/sard_disable_cap", "tu154m/custom/switchers/eng/sard_disable_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/eng/hydro_circuit_auto_man_cap", "tu154m/custom/switchers/eng/hydro_circuit_auto_man_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/eng/hydro_long_control_cap", "tu154m/custom/switchers/eng/hydro_long_control_cap_new", 8.5 },
+	{ "tu154m/custom/elec/gen_3_bus_auto_cap", "tu154m/custom/elec/gen_3_bus_auto_cap_new", 8.5 },
+	{ "tu154m/custom/elec/gen_2_bus_auto_cap", "tu154m/custom/elec/gen_2_bus_auto_cap_new", 8.5 },
+	{ "tu154m/custom/elec/gen_1_bus_auto_cap", "tu154m/custom/elec/gen_1_bus_auto_cap_new", 8.5 },
+	{ "tu154b2/custom/buttons/ovhd/transponder_emerg_cap", "tu154m/custom/buttons/ovhd/transponder_emerg_cap_new", 8.5 },
+	{ "tu154m/custom/b2/elev_trimm_2_pk_cap", "tu154m/custom/b2/elev_trimm_2_pk_cap_new", 8.5 },
+	{ "tu154m/custom/b2/elev_trimm_1_pk_cap", "tu154m/custom/b2/elev_trimm_1_pk_cap_new", 8.5 },
+	{ "tu154m/custom/b2/rt12_1_dis_cap", "tu154m/custom/b2/rt12_1_dis_cap_new", 8.5 },
+	{ "tu154m/custom/b2/rt12_2_dis_cap", "tu154m/custom/b2/rt12_2_dis_cap_new", 8.5 },
+	{ "tu154m/custom/b2/rt12_3_dis_cap", "tu154m/custom/b2/rt12_3_dis_cap_new", 8.5 },
+	{ "tu154m/custom/gauges/elec/vu_res_test_cap", "tu154m/custom/gauges/elec/vu_res_test_cap_new", 8.5 },
+	{ "tu154b2/custom/switchers/nosewheel_turn_cap", "tu154m/custom/switchers/nosewheel_turn_cap_new", 8.5 },
+}
+for _, c in ipairs(soft_parts) do
+	c[1], c[2] = globalProperty(c[1]), globalPropertyf(c[2])
+end
+
+local function soft_parts_update()
+	local passed = get(frame_time)
+	for _, c in ipairs(soft_parts) do
+		local step = math.min(1, c[3] * passed)
+		local target, now = get(c[1]), get(c[2])
+		local new
+		if target >= 0.999 and now >= 0.99 then new = 1
+		elseif target <= 0.001 and now <= 0.01 then new = 0
+		else new = now + (target - now) * step end
+		if new ~= now then set(c[2], new) end
+	end
+end
+
+if sasl.registerFlightLoop and sasl.scheduleFlightLoop then
+	-- runs after the flight model, when every other file has already set its values for this frame
+	local AFTER_FLIGHT_MODEL = 1
+	sasl.scheduleFlightLoop(sasl.registerFlightLoop(AFTER_FLIGHT_MODEL, function()
+		soft_parts_update()
+		return -1 -- every frame
+	end), -1)
+end
+
 function update()
 	local passed = get(frame_time)
 	
@@ -713,4 +905,9 @@ end
 	
 	
 
+	slide_window(cockpit_window_left, window_slide_L, get(frame_time))
+	slide_window(cockpit_window_right, window_slide_R, get(frame_time))
+	automatic_blinds()
+	frozen_doors()
+	crew_seats(get(frame_time))
 end

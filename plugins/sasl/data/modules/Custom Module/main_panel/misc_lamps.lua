@@ -200,10 +200,54 @@ local function unsWptAlert(passed)
 end
 
 
+-- СП-50 lamps (moved from xtlua T154.systems, 2026-12-23)
+defineProperty("bus36_volt_left", globalPropertyf("tu154b2/custom/elec/bus36_volt_left"))
+defineProperty("bus36_volt_right", globalPropertyf("tu154b2/custom/elec/bus36_volt_right"))
+local sp50_sets = {
+	{ on = globalPropertyi("tu154b2/custom/switchers/ovhd/curs_np_on_1"), mhz = globalPropertyi("sim/cockpit2/radios/actuators/nav1_frequency_Mhz"),
+		cs_flag = nav_cs_flag, gs_flag = nav_gs_flag,
+		cs_lamp = globalPropertyf("tu154b2/custom/lights/small/sp50_c1"), gs_lamp = globalPropertyf("tu154b2/custom/lights/small/sp50_g1") },
+	{ on = globalPropertyi("tu154b2/custom/switchers/ovhd/curs_np_on_2"), mhz = globalPropertyi("sim/cockpit2/radios/actuators/nav2_frequency_Mhz"),
+		cs_flag = nav2_cs_flag, gs_flag = nav2_gs_flag,
+		cs_lamp = globalPropertyf("tu154b2/custom/lights/small/sp50_c2"), gs_lamp = globalPropertyf("tu154b2/custom/lights/small/sp50_g2") },
+}
+
+local function sp50_lamps()
+	local power = get(bus36_volt_left) > 5 or get(bus36_volt_right) > 5
+	for _, nav in ipairs(sp50_sets) do
+		local ils = power and get(nav.on) > 0 and get(nav.mhz) < 112
+		set(nav.cs_lamp, (ils and get(nav.cs_flag) < 1) and 1 or 0)
+		set(nav.gs_lamp, (ils and get(nav.gs_flag) < 1) and 1 or 0)
+	end
+end
+
+-- 2026-12-23: flight attendant call (ВЫЗОВ БП), moved here from xtlua (T154.zmisc2): the lamp stays on for a minute, near the end the cockpit door opens
+local call_button_1 = globalPropertyf("tu154m/custom/vyzov_bp_button1")
+local call_button_2 = globalPropertyf("tu154m/custom/vyzov_bp_button2")
+local call_ready = globalPropertyf("tu154b2/custom/vyzov_bp_ready")
+local cockpit_door_slider = globalProperty("sim/cockpit2/switches/custom_slider_on[7]")
+local call_timer = 0
+
+local function flight_attendant_call(passed)
+	local power = get(bus27_volt_left) > 5 or get(bus27_volt_right) > 5
+	if power and get(call_button_1) + get(call_button_2) > 0 then call_timer = 60 end
+	local ready = 0
+	if call_timer > 0 then
+		call_timer = call_timer - passed
+		if call_timer < 5 and call_timer > 3 then
+			ready = 1
+			set(cockpit_door_slider, 1)
+		end
+	end
+	set(call_ready, ready)
+	if call_timer > 0 and power then set(stuard_call, 1) end
+end
+
 function update()
 	
 	
 	local passed = get(frame_time)
+	sp50_lamps()
 	
 	-- power and controlls
 	local test_btn = get(lamp_test)-- 
@@ -374,4 +418,5 @@ function update()
 	
 	
 
+	flight_attendant_call(passed)
 end

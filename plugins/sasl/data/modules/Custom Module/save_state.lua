@@ -27,6 +27,8 @@ defineProperty("enable_crew_vo", globalPropertyi("tu154b2/custom/sounds/enable_c
 defineProperty("failures_enabled", globalPropertyi("tu154b2/custom/failures/failures_enabled")) -- отказы включены
 defineProperty("have_pedals", globalPropertyi("tu154b2/custom/have_pedals"))
 defineProperty("show_gns", globalPropertyi("tu154b2/custom/anim/show_gns"))
+defineProperty("settings_changing", globalPropertyf("tu154m/custom/t154cfg/newsimconfig")) -- 1 while the settings of a livery are being applied
+defineProperty("mfd_kontur", globalPropertyi("tu154m/custom/mfd/kontur")) -- 2026-12-27: tablet, Navigation row: 0 = MFD 640 + KLN, 1 = Kontur + KLN
 defineProperty("show_RXP",globalPropertyi("tu154b2/custom/anim/RXP"))
 
 defineProperty("pnp_1_crs", globalPropertyi("tu154b2/custom/gauges/compas/pkp_obs_set_L"))
@@ -1028,6 +1030,12 @@ local var_table = {}
 	var_table["sdvol1"] = get(sd67_vol_1)*10
 	var_table["sdvol2"] = get(sd67_vol_2)*10
 
+-- 2026-12-28: MFD 640 / Kontur for saved_state.ini. When another livery is chosen later, its choice must not get into the file of the first one
+function mfd_kontur_of_state()
+	if kept_mfd_kontur and (get(livpath) ~= state_livery or get(settings_changing) > 0) then return kept_mfd_kontur end
+	return get(mfd_kontur)
+end
+
 local function write_file()
 
 	local savefile = io.open(stateFileName, "w") -- open file for rewriting
@@ -1048,6 +1056,7 @@ local function write_file()
 		savefile:write("enableFailures="..get(failures_enabled).."\n")
 		savefile:write("useNWaxis="..get(have_pedals).."\n")
 		savefile:write("gnsInstaled="..get(show_gns).."\n")
+		savefile:write("mfdkontur="..mfd_kontur_of_state().."\n") -- 2026-12-28: the choice of the livery this file belongs to
 		savefile:write("RXPInstaled="..get(show_RXP).."\n")
 		
 		savefile:write("pnpCrs1="..get(pnp_1_crs) .."\n")
@@ -1551,6 +1560,7 @@ local function read_file()
 		if var_table["useNWaxis"] then set(have_pedals, var_table["useNWaxis"]) end
 		-- gnsInstaled restore disabled: KLN is now permanently forced, GPS/GNS never selectable
 		-- if var_table["gnsInstaled"] then set(show_gns, var_table["gnsInstaled"]) end
+		if var_table["mfdkontur"] then set(mfd_kontur, var_table["mfdkontur"] == 1 and 1 or 0) end
 		if var_table["RXPInstaled"] then set(show_RXP, var_table["RXPInstaled"]) end
 		
 		if var_table["pnpCrs1"] then set(pnp_1_crs, var_table["pnpCrs1"]) end
@@ -2039,6 +2049,283 @@ end
 
 
 
+-- ===== settings pages of the tablet: one T154_config.dat for each livery =====
+-- 2026-12-24: moved here from xtlua (T154.config_i, T154.config), same names, commands, file and behaviour
+do
+	local CFG = "tu154m/custom/t154cfg/"
+	local function cfg(name) return globalPropertyf(CFG .. name) end
+
+	-- order in the file, and the settings used when a livery has no file
+	local KEYS = { "ground", "has_autoladder", "has_antenna", "sync_baro", "sync_lights", "ear_effect", "slow_vario", "brake_heat",
+		"ppd_icing", "door_icing", "apu_heat_start", "walk_icons", "kontur_on_off", "mfd_or_kontur" }
+	local function defaults()
+		return { ground = 0, has_autoladder = "NO", has_antenna = "NO", sync_baro = "NO", sync_lights = "NO", ear_effect = "NO",
+			slow_vario = "NO", brake_heat = "NO", ppd_icing = "NO", door_icing = "NO", apu_heat_start = "NO", walk_icons = "YES",
+			kontur_on_off = "V2_KLN" }
+	end
+	local settings = defaults()
+
+	-- file text: {"SIM":{"ground":0,"has_autoladder":"NO", ...}}
+	local function to_text(s)
+		local parts, known = {}, {}
+		local function add(key)
+			local value = s[key]
+			if value ~= nil then
+				parts[#parts + 1] = type(value) == "number" and string.format('"%s":%.14g', key, value) or string.format('"%s":"%s"', key, value)
+			end
+		end
+		for _, key in ipairs(KEYS) do add(key) known[key] = true end
+		for key in pairs(s) do if not known[key] then add(key) end end -- older files hold other settings too: keep them
+		return '{"SIM":{' .. table.concat(parts, ",") .. "}}"
+	end
+	local function from_text(text)
+		local inner = text and text:match('"SIM"%s*:%s*{(.-)}')
+		if not inner then return defaults() end
+		local s = defaults() -- 2026-12-28: settings missing in an older file = defaults, not those of the livery before
+		for key, value in inner:gmatch('"([^"]+)"%s*:%s*"([^"]*)"') do s[key] = value end
+		for key, value in inner:gmatch('"([^"]+)"%s*:%s*(-?[%d.]+)') do s[key] = tonumber(value) end
+		return s
+	end
+
+	-- YES/NO settings: name in the file, value of the plane, what YES and NO mean
+	local SWITCHES = {
+		{ "has_autoladder", cfg("hide_autoladder"), 0, 1 },
+		{ "has_antenna", cfg("hide_antenna"), 0, 1 },
+		{ "slow_vario", cfg("slow_vario"), 1, 0 },
+		{ "brake_heat", cfg("brake_heat"), 1, 0 },
+		{ "ear_effect", cfg("ear_effect"), 1, 0 },
+		{ "ppd_icing", cfg("ppd_icing"), 1, 0 },
+		{ "door_icing", cfg("door_icing"), 1, 0 },
+		{ "apu_heat_start", cfg("apu_heat_start"), 1, 0 },
+		{ "walk_icons", cfg("walk_icons"), 1, 0 },
+	}
+	-- synchronisation of the two pilots: 0 = off, 1 = as the captain, 2 = as the first officer
+	local SYNC = { CPT = 1, FO = 2 }
+	local sync_baro, sync_lights = cfg("sync_baro"), cfg("sync_lights")
+	-- ground equipment: 0 = default, 1 = civil, 2 = military
+	local hide_def, hide_civ, hide_mil = cfg("hide_def"), cfg("hide_civ"), cfg("hide_mil")
+	local kitchens = globalPropertyi("tu154b2/custom/payload/kitchens")
+	-- cockpit: 1 = v1, 0 = v2
+	local cockpit_v1 = globalPropertyi("tu154b2/custom/b2/kontur_on")
+	local cockpit_v2 = globalPropertyf("tu154m/custom/b2/kontur_off")
+	-- old cockpits, always switched off
+	local old_cockpits = { globalPropertyf("tu154m/custom/b2/kontur_90th"), globalPropertyf("tu154m/custom/b2/kontur_70th"),
+		globalPropertyf("tu154m/custom/b2/kontur_pa_off") }
+
+	local function set_ground(ground)
+		set(hide_def, ground == 0 and 0 or 1)
+		set(hide_civ, ground == 1 and 0 or 1)
+		set(hide_mil, ground == 2 and 0 or 1)
+	end
+	local function set_cockpit(v1)
+		set(cockpit_v1, v1 and 1 or 0)
+		set(cockpit_v2, v1 and 0 or 1)
+		for _, property in ipairs(old_cockpits) do set(property, 1) end
+	end
+
+	local function apply_settings()
+		local ground = settings.ground
+		if ground == 0 or ground == 1 or ground == 2 then set_ground(ground) end
+		if ground == 2 then set(kitchens, 0) end
+		for _, s in ipairs(SWITCHES) do
+			if settings[s[1]] == "YES" then set(s[2], s[3])
+			elseif settings[s[1]] == "NO" then set(s[2], s[4]) end
+		end
+		set(sync_baro, SYNC[settings.sync_baro] or 0)
+		set(sync_lights, 0) -- 2026-12-28 (user): no synchronisation of lights, every light knob is on its own; the word in older files is ignored
+		set_cockpit(settings.kontur_on_off == "V1_KLN" or settings.kontur_on_off == "V1_GPS")
+		-- 2026-12-28: MFD 640 / Kontur is kept with the cockpit version (nil only while the plane is loading)
+		if settings.mfd_or_kontur then set(mfd_kontur, settings.mfd_or_kontur == "KONTUR" and 1 or 0) end
+	end
+	apply_settings()
+
+	-- the settings as text, for other programs; newsimconfig = 1 while they are being changed
+	local text_value, changing = globalPropertys(CFG .. "simconfig"), cfg("newsimconfig")
+	local sim_time = globalPropertyf("sim/time/total_running_time_sec")
+	local livery_path = globalPropertys("sim/aircraft/view/acf_livery_path")
+	local livery_was
+	local read_at, apply_at, changed_until -- sim time of the next step, nil = nothing to do
+
+	local function publish()
+		set(text_value, to_text(settings))
+		set(changing, 1)
+	end
+
+	local function read_settings()
+		local text
+		local file = io.open(get(livery_path) .. "T154_config.dat", "r")
+		if file then
+			text = file:read()
+			file:close()
+		end
+		settings = from_text(text)
+		-- saved before 2026-12-28: MFD 640 / Kontur is only in saved_state.ini of the livery; no such file = MFD 640
+		if not settings.mfd_or_kontur then
+			local kontur
+			local state = get(livery_path) ~= "" and io.open(get(livery_path) .. "saved_state.ini", "r")
+			if state then
+				kontur = state:read("*a"):match("mfdkontur=([%d.]+)")
+				state:close()
+			end
+			settings.mfd_or_kontur = tonumber(kontur) == 1 and "KONTUR" or "MFD"
+		end
+		publish()
+	end
+
+	-- new flight: the settings of the livery are read again
+	function onAirportLoaded()
+		publish()
+		read_at = get(sim_time) + 1
+	end
+
+	-- buttons of the tablet
+	local function button(command, description, press)
+		sasl.registerCommandHandler(sasl.createCommand("t154cfg/" .. command, description), 0, function(phase)
+			if phase == SASL_COMMAND_BEGIN then press() end
+			return 0
+		end)
+	end
+	local function changed()
+		publish()
+		changed_until = get(sim_time) + 1
+	end
+
+	local function switch_button(command, description, key)
+		for _, s in ipairs(SWITCHES) do
+			if s[1] == key then
+				button(command, description, function()
+					local yes = settings[key] == "NO"
+					settings[key] = yes and "YES" or "NO"
+					set(s[2], yes and s[3] or s[4])
+					changed()
+				end)
+			end
+		end
+	end
+	switch_button("changeautoladder", "Autoladder ON/OFF CFG", "has_autoladder")
+	switch_button("changeantenna", "Antenna ON/OFF CFG", "has_antenna")
+	switch_button("slow_vario", "Slow vario ON/OFF CFG", "slow_vario")
+	switch_button("ear_effect", "Ear effect ON/OFF CFG", "ear_effect")
+	switch_button("brake_heat", "Brake heat ON/OFF CFG", "brake_heat")
+	switch_button("ppd_icing", "PPD icing ON/OFF CFG", "ppd_icing")
+	switch_button("door_icing", "Door icing ON/OFF CFG", "door_icing")
+	switch_button("apu_start_heat", "APU heat start ON/OFF CFG", "apu_heat_start")
+	switch_button("walk_icons", "Walk_icons ON/OFF CFG", "walk_icons")
+
+	local function sync_button(command, description, key, property)
+		button(command, description, function() -- captain -> first officer -> off
+			local now = settings[key]
+			settings[key] = now == "CPT" and "FO" or now == "FO" and "NO" or "CPT"
+			set(property, SYNC[settings[key]] or 0)
+			changed()
+		end)
+	end
+	sync_button("changesyncbaro", "Change sync baro CFG", "sync_baro", sync_baro)
+	button("changesynclights", "Change sync lights CFG", function() end) -- 2026-12-28 (user): removed, does nothing; name kept for users' key assignments
+
+	button("changetech", "Change tech CFG", function() -- default -> civil -> military
+		local now = settings.ground
+		settings.ground = now == 0 and 1 or now == 1 and 2 or 0
+		set_ground(settings.ground)
+		changed()
+	end)
+
+	local on_ground = globalPropertyi("sim/flightmodel/failures/onground_all")
+	button("kontur_onoff", "Cockpit v1/v2 CFG", function() -- only on the ground
+		if get(on_ground) > 0 then
+			local v1 = settings.kontur_on_off == "V2_KLN"
+			settings.kontur_on_off = v1 and "V1_KLN" or "V2_KLN"
+			set_cockpit(v1)
+			changed()
+		end
+	end)
+
+	-- Navigation row of the MAIN page: MFD 640 + KLN / Kontur + KLN; cockpit v1 only, on the ground only. Kept by SAVE CFG, with the cockpit version
+	button("mfd_kontur", "MFD 640 / Kontur CFG", function()
+		if get(on_ground) > 0 and get(cockpit_v1) > 0 then set(mfd_kontur, 1 - get(mfd_kontur)) end
+	end)
+
+	button("savecfg", "SAVE CFG", function()
+		settings.mfd_or_kontur = get(mfd_kontur) > 0 and "KONTUR" or "MFD"
+		local file = io.open(get(livery_path) .. "T154_config.dat", "w")
+		if file then
+			file:write(to_text(settings))
+			file:close()
+		end
+	end)
+
+	-- altimeter pressure of the two pilots: value of the captain, value of the first officer
+	local ALT = "tu154b2/custom/gauges/alt/"
+	local vd15_l, vd15_r, vd15_eng = globalPropertyf(ALT .. "vd15_pressure_left"), globalPropertyf(ALT .. "vd15_pressure_right"), globalPropertyf(ALT .. "vd15_pressure_eng")
+	local vbe_l, vbe_r = globalPropertyi(ALT .. "vbe_press_left"), globalPropertyi(ALT .. "vbe_press_right")
+	local uvid = globalPropertyf(ALT .. "uvid_pressure_knob")
+	local cargo_1, various = globalPropertyi("tu154b2/custom/payload/cargo_1"), globalPropertyi("tu154b2/custom/payload/various")
+	local hide_autoladder, hide_antenna = cfg("hide_autoladder"), cfg("hide_antenna")
+
+	local function copy(from, ...)
+		local value = get(from)
+		for _, to in ipairs({ ... }) do set(to, value) end
+	end
+	-- 2026-12-28: the other knobs follow when this pilot turns his own (and once when the setting is switched on);
+	-- in between each of them can be turned by hand
+	local followed = {}
+	local function follow(name, mode, from, ...)
+		local value, was = get(from), followed[name]
+		if was and was.mode == mode and was.value == value then return end
+		followed[name] = { mode = mode, value = value }
+		copy(from, ...)
+	end
+
+	local function settings_update()
+		local now = get(sim_time)
+		if livery_was ~= get(livery_path) then
+			if livery_was and livery_was == state_livery then kept_mfd_kontur = get(mfd_kontur) end
+			livery_was = get(livery_path)
+			set(changing, 1)
+			read_at = now + 2
+		end
+		if read_at and now >= read_at then
+			read_at = nil
+			read_settings()
+			apply_at = now + 3 -- wait until the rest of the plane is loaded
+		end
+		if apply_at and now >= apply_at then
+			apply_at = nil
+			apply_settings()
+			if livery_was == state_livery then kept_mfd_kontur = nil end
+			set(changing, 0)
+		end
+		if changed_until and now >= changed_until then
+			changed_until = nil
+			set(changing, 0)
+		end
+
+		local mode = get(sync_baro)
+		if mode == 1 then
+			follow("vd15", mode, vd15_l, vd15_r, vd15_eng)
+			follow("vbe", mode, vbe_l, vbe_r)
+		elseif mode == 2 then
+			follow("vd15", mode, vd15_r, vd15_l, vd15_eng)
+			follow("vbe", mode, vbe_r, vbe_l, uvid)
+		else
+			followed.vd15, followed.vbe = nil, nil
+		end
+
+		-- the antenna and the automatic ladder have their own weight
+		if get(hide_antenna) < 1 and get(cargo_1) < 5500 then set(cargo_1, 5500) end
+		if get(hide_autoladder) < 1 and get(various) < 400 then set(various, 400) end
+	end
+
+	-- runs after the flight model, when every other file has already set its values for this frame
+	if sasl.registerFlightLoop and sasl.scheduleFlightLoop then
+		local AFTER_FLIGHT_MODEL = 1
+		sasl.scheduleFlightLoop(sasl.registerFlightLoop(AFTER_FLIGHT_MODEL, function()
+			settings_update()
+			return -1 -- every frame
+		end), -1)
+	end
+end
+
 local start_counter = 0
 local save_counter = 0
 local fileReaded = false
@@ -2094,6 +2381,7 @@ function update()
 	if start_counter >2 and not fileReaded then
 		liv=get(livpath)
 		if string.len(liv)>0 then
+			state_livery = liv
 			ind=string.find(liv,"liveries")
 			liv=string.sub(liv,ind+8)
 			stateFileName = path..'/liveries'..liv.."saved_state.ini"

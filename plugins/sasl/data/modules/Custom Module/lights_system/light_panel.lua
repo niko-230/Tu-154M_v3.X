@@ -231,9 +231,156 @@ local function reset_switchers()
 	notLoaded = false
 end
 
+-- ===== cabin lights, flight attendants' panel lamps, lavatory smoke alarm =====
+-- 2026-12-24: moved here from xtlua (T154.zmisc3), same behaviour
+local CABIN = "tu154m/custom/cabin/"
+local function cabin(name) return globalPropertyf(CABIN .. name) end
+local sw, push, lamp = {}, {}, {}
+for i = 1, 44 do sw[i] = cabin("sw_" .. i) end
+for i = 1, 7 do push[i] = cabin("push_" .. i) end
+for i = 1, 13 do lamp[i] = cabin("lamp" .. i) end
+local light = {}
+for _, name in ipairs({ "cent_light1", "cent_light2", "side_light1", "side_light2", "cargo_light1", "cargo_light2", "gears_light",
+	"dezhur_vest_light1", "dezhur_vest_light2", "dezhur_vest_light3", "dezhur_cabin_light1", "dezhur_cabin_light2",
+	"kitchen_light1", "vest_light1", "vest_light2", "vest_light3" }) do
+	light[name] = cabin(name)
+end
+local bus36_l = globalPropertyf("tu154b2/custom/elec/bus36_volt_left")
+local bus36_r = globalPropertyf("tu154b2/custom/elec/bus36_volt_right")
+local bus27_l = globalPropertyf("tu154b2/custom/elec/bus27_volt_left")
+local bus27_r = globalPropertyf("tu154b2/custom/elec/bus27_volt_right")
+local galley_block = globalPropertyi("tu154b2/custom/elec/kitchen_block")
+local entrance_door = globalPropertyf("tu154b2/custom/anim/pax_door_1")
+local call_lamp = globalPropertyf("tu154b2/custom/lights/stuard_call")
+local toilet_busy = globalPropertyf("tu154b2/custom/lights/toilet_busy_lamp")
+local lavatory = { horn_off = cabin("lavatory_horn_off"), reset = cabin("lavatory_reset"), test = cabin("lavatory_test"),
+	lamps = cabin("lavatory_lamps"), horn = cabin("lavatory_horn"), time = 0 }
+local boiler_time = 0
+
+local function on(property) return get(property) > 0 end
+local function set_light(name, lit) set(light[name], lit and 1 or 0) end
+local function fade(l, lit, step)
+	local now = get(l)
+	if lit then
+		if now < 1 then set(l, now + step) end
+	elseif now > 0 then
+		set(l, now - step)
+	end
+end
+
+-- buttons of the tablet: one button switches a whole group
+local function light_group(command, description, state, switches)
+	local efb = cabin(state)
+	sasl.registerCommandHandler(sasl.createCommand(command, description), 0, function(phase)
+		if phase == SASL_COMMAND_BEGIN then
+			local new = get(efb) < 1 and 1 or 0
+			for _, i in ipairs(switches) do set(sw[i], new) end
+			set(efb, new)
+		end
+		return 0
+	end)
+end
+light_group("t154/cabin_light_main", "T154 cabin_light main ON/OFF", "cent_light_efb", { 20, 21 })
+light_group("t154/cabin_light_side", "T154 cabin_light side ON/OFF", "side_light_efb", { 22, 23 })
+light_group("t154/cabin_light_stndby", "T154 cabin_light stand-by ON/OFF", "stby_light_efb", { 25, 31, 32, 33 })
+
+local function cabin_lights(passed)
+	local volt36 = get(bus36_l) + get(bus36_r)
+	local power36 = volt36 > 5
+	local power27 = get(bus27_l) + get(bus27_r) > 5
+	local step = 6 * passed
+
+	set_light("cent_light1", on(sw[20]) and power36)
+	set_light("cent_light2", on(sw[21]) and power36)
+	set_light("side_light1", on(sw[22]) and power36)
+	set_light("side_light2", on(sw[23]) and power36)
+	set_light("cargo_light1", on(sw[24]) and power36 and on(cargo_light_1_set))
+	set_light("cargo_light2", power36 and on(cargo_light_2_set))
+	set_light("gears_light", power36 and on(gear_nacelle_light_set))
+
+	-- night lights of the entrances: only with the front door open
+	local night = 0
+	if get(entrance_door) >= 0.05 then
+		if on(sw[30]) and power36 then night = 1
+		elseif on(sw[25]) and power27 then night = 0.5 end
+	end
+	for i = 1, 3 do set(light["dezhur_vest_light" .. i], night) end
+
+	-- night lights of the cabins
+	for i, switch in ipairs({ { 33, 20 }, { 32, 21 } }) do
+		night = 0
+		if get(sw[switch[1]]) >= 1 then
+			if on(sw[switch[2]]) and power36 then night = 1
+			elseif power27 then night = 0.5 end
+		end
+		set(light["dezhur_cabin_light" .. i], night)
+	end
+
+	set_light("kitchen_light1", on(sw[26]) and power36 and on(sw[43]))
+	set_light("vest_light1", on(sw[30]) and power36)
+	set_light("vest_light2", on(sw[26]) and power36)
+	set_light("vest_light3", on(sw[30]) and power36)
+
+	-- flight attendants' panels
+	local galley = power36 and get(galley_block) == 0
+	for i = 8, 13 do fade(lamp[i], on(sw[42]) and galley and on(sw[i + 28]), step) end
+
+	local lamps_on = on(sw[12]) and power27
+	fade(lamp[5], lamps_on, step)
+	if lamps_on or get(call_lamp) < 0.5 then fade(lamp[6], lamps_on, step) end
+	if on(call_lamp) then fade(lamp[6], true, step) end
+
+	if on(sw[3]) and galley then -- goes off by itself after 40 seconds
+		if boiler_time < 21 then boiler_time = boiler_time + 0.5 * passed end
+		fade(lamp[7], boiler_time < 20, step)
+	else
+		boiler_time = 0
+		fade(lamp[7], false, step)
+	end
+
+	for i = 1, 4 do
+		if volt36 > 10 then fade(lamp[i], on(push[i + 1]) and on(sw[12 - i]), step)
+		else set(lamp[i], 0) end
+	end
+end
+
+local function lavatory_alarm(passed)
+	if get(bus36_l) + get(bus36_r) > 5 then
+		if on(lavatory.test) then lavatory.time = lavatory.time + 2 * passed end
+		if lavatory.time > 1 then
+			set(lavatory.lamps, 1)
+			set(lavatory.horn, 1)
+			lavatory.time = 0
+		end
+		if on(lavatory.horn_off) then set(lavatory.horn, 0) end
+		if on(lavatory.reset) then
+			set(lavatory.horn, 0)
+			set(lavatory.lamps, 0)
+		end
+	else
+		set(lavatory.horn, 0)
+		set(lavatory.lamps, 0)
+	end
+end
+
+function cabin_update(passed) -- not local: update() below is at Lua's limit of 60 local values
+	cabin_lights(passed)
+	lavatory_alarm(passed)
+end
+
+-- the sign "toilet busy" is switched by cockpit_lights.lua, so its switch has the last word after it
+if sasl.registerFlightLoop and sasl.scheduleFlightLoop then
+	local AFTER_FLIGHT_MODEL = 1
+	sasl.scheduleFlightLoop(sasl.registerFlightLoop(AFTER_FLIGHT_MODEL, function()
+		if get(sw[27]) < 1 then set(toilet_busy, 0) end
+		return -1 -- again in the next frame
+	end), -1)
+end
+
 local sim_start_timer = 0
 
 function update()
+	cabin_update(get(frame_time))
 	passed = get(frame_time)
 	
 	sim_start_timer = sim_start_timer + passed

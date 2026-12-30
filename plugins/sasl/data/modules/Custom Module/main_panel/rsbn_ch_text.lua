@@ -7,6 +7,9 @@
 
 defineProperty("channel", function() return 0 end)
 defineProperty("powered", function() return false end)
+defineProperty("green", false) -- 2026-12-28 (user): true = a window of M's green azimuth / distance indicator
+defineProperty("no_signal", function() return false end)
+defineProperty("bright", 1) -- green digits: brightness knob, 0..1
 
 local SCREEN_W, SCREEN_H = 352, 130
 
@@ -48,7 +51,58 @@ local function drawDigit(i, d, color)
 	drawTexture(digitImg[d], CENTRES[i] - INK_CX * SCALE, CENTRE_Y - INK_CY * SCALE, DRAW_W, DRAW_H, color)
 end
 
+-- ===== M's green azimuth / distance indicator (2026-12-28, user) =====
+-- M's own pictures and sizes: cockpit_3d/generic/RSBN/greens-4.png (digits), zero-1.png (four marks = no signal).
+-- 3 digits, point, 1 digit; no leading zeros, as in M. The lean of the digits (M: 3 pixels, about 5 degrees) is in the 3D window.
+local GREEN = "cockpit_3d/generic/RSBN/"
+local G_K = 4                      -- screen pixels per M pixel (screen 84 x 30 M pixels)
+local G_W = 66.33 / 79             -- M's digits are drawn 12.67 pixels narrower (acf CORNERS: left edge 0 / +3, right edge -12.67 / -9.67)
+local G_LEFT = 11.9                -- left edge of the number on the screen, M pixels: full number centred in the window opening, 2026-12-28 (user); M: 4
+local G_CELL, G_POINT = 18.75, 4
+-- place of each digit in the picture: first column, width
+local G_CUT = { [0] = {0, 17}, {30, 5}, {36, 18}, {57, 16}, {74, 18}, {93, 18}, {112, 18}, {133, 16}, {150, 18}, {169, 18} }
+local greenDigit, greenPoint, greenZero
+local function greenPictures() -- loaded when first shown
+	local folder = sasl.getAircraftPath() .. "/" .. GREEN
+	greenDigit = {}
+	for d = 0, 9 do greenDigit[d] = loadImage(folder .. "greens-4.png", G_CUT[d][1], 170, G_CUT[d][2], 33) end
+	greenPoint = loadImage(folder .. "greens-4.png", 187, 170, 4, 33)
+	greenZero = {}
+	for i = 0, 4 do greenZero[i] = loadImage(folder .. "zero-1.png", 0, 8 - i * 2, 75, 2) end -- 5 strips, top to bottom (SASL counts picture rows from the bottom)
+end
+local G_WHITE = {1, 1, 1, 1}
+
+local function greenPart(img, u, w)
+	drawTexture(img, (G_LEFT + u * G_W) * G_K, (15 - 14.5) * G_K, w * G_W * G_K, 33 * G_K, G_WHITE)
+end
+
+local function drawGreen()
+	if not getv(powered) then return end
+	local b = getv(bright) or 1
+	if b <= 0 then return end
+	G_WHITE[1], G_WHITE[2], G_WHITE[3] = b, b, b
+	if not greenDigit then greenPictures() end
+	if getv(no_signal) then
+		-- M: 73 pixels wide, lean 2 pixels in 10 (more than the digits): the rest of the lean is made with 5 strips
+		for i = 0, 4 do
+			local up = 4 - 2 * i -- middle of the strip above the middle of the marks
+			drawTexture(greenZero[i], (7.5 + up * 0.111) * G_K, (15 + up - 1) * G_K, 73 * G_K, 2 * G_K, G_WHITE)
+		end
+		return
+	end
+	local value = getv(channel) or 0
+	if value ~= value or value < 0 then value = 0 elseif value > 999.9 then value = 999.9 end
+	local s = string.format("%5.1f", value)
+	for i = 1, 5 do
+		local u = i <= 4 and (i - 1) * G_CELL or 3 * G_CELL + G_POINT
+		local d = tonumber(s:sub(i, i))
+		if i == 4 then greenPart(greenPoint, u, 4)
+		elseif d then greenPart(greenDigit[d], u + G_CUT[d][1] - d * G_CELL, G_CUT[d][2]) end
+	end
+end
+
 function draw()
+	if get(green) then drawGreen() return end
 	local isPowered = getv(powered)
 	local t = (get(sun_pitch) - FADE_DARK_SUN) / (FADE_DAY_SUN - FADE_DARK_SUN)
 	if t <= 0 then t = 0 elseif t >= 1 then t = 1 end

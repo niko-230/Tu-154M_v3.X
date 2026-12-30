@@ -59,15 +59,21 @@ ils_comma_night = createGlobalPropertyf("tu154b2/custom/lights/ils_comma_night",
 kursmp_face_1 = createGlobalPropertyf("tu154b2/custom/lights/kursmp_face_1", 0)
 kursmp_face_2 = createGlobalPropertyf("tu154b2/custom/lights/kursmp_face_2", 0)
 
+-- 2026-12-30 (user): the faces glow only when powered and the sun is low, same rule as the KLN (main_panel.lua):
+-- starts at 6 deg of sun height, full at 3 deg and below. The digits are not affected.
+local function dusk()
+	return math.max(0, math.min(1, (6 - get(sun_pitch)) / 3))
+end
+
 local function powered_1()
 	local p = get(sd67_on_1) == 1 and get(bus36_volt) > 30 and get(bus115_volt) > 100
-	set(kursmp_face_1, p and 1 or 0)
+	set(kursmp_face_1, p and dusk() or 0)
 	return p
 end
 
 local function powered_2()
 	local p = get(sd67_on_2) == 1 and get(bus36_volt) > 30 and get(bus115_volt) > 100
-	set(kursmp_face_2, p and 1 or 0)
+	set(kursmp_face_2, p and dusk() or 0)
 	return p
 end
 

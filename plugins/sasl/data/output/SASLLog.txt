@@ -9,9 +9,9 @@
 [TU154M INFO]: [LUA]: loading	dataref_creator_1
 [TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <sim/cockpit2/switches/instrument_brightness_ratio[16]> not found
 [TU154M WARN]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProperties.lua:297 in function <globalPropertyf>
-[TU154M WARN]: [STACK]:| ...ns/sasl/data/modules/Custom Module/dataref_creator_1.lua:1512 in function <f>
+[TU154M WARN]: [STACK]:| ...ns/sasl/data/modules/Custom Module/dataref_creator_1.lua:2651 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <dataref_creator_1>
-[TU154M WARN]: [STACK]:| ...2/Aircraft/Tu-154M_v3/plugins/sasl/data/modules/main.lua:131 in function <f>
+[TU154M WARN]: [STACK]:| ...2/Aircraft/Tu-154M_v3/plugins/sasl/data/modules/main.lua:149 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <c>
 [TU154M WARN]: [STACK]:| ...
 [TU154M INFO]: [LUA]: loading	dataref_creator_2
@@ -21,8 +21,40 @@
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/gauges/compas/pkp_obs_set_R": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/gauges/compas/pkp_helper_course_L": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/gauges/compas/pkp_helper_course_R": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/ushdb_crs": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/radios/vhfnew_2_mhz": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/radios/vhfnew_3_mhz": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/radios/vhfnew_2_khz": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/radios/vhfnew_3_khz": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_sqwk_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_sqwk_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_sqwk_3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_sqwk_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_sqwk_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_sqwk_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_sqwk_3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_sqwk_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/uvo15_press_knob": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/vem72_press_knob": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fork_dep1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fork_dep2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fork_dep3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fork_dep4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fork_arr1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fork_arr2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fork_arr3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fork_arr4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/wx_icao1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/wx_icao2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/wx_icao3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/wx_icao4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/enabled": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/eng_light_angle_result": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/tcas2000/code": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/switchers/sard/sard_cabin_press_set_osn": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/switchers/sard/sard_cabin_press_set_dbl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/misc/aoa_ind_new": Casting float to int
+[TU154M INFO]: [LUA]: loading	tablet
 [TU154M INFO]: [LUA]: loading	time_logic
 [TU154M INFO]: [LUA]: loading	flap_aero
 [TU154M INFO]: [LUA]: loading	transsonic
@@ -35,9 +67,14 @@
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	clock24
 [TU154M INFO]: [LUA]: loading	mech_aneroid
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/slow_vario": Casting float to int
 [TU154M INFO]: [LUA]: loading	svs
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/ppd_icing": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_90th": Casting float to int
 [TU154M INFO]: [LUA]: loading	termo
 [TU154M INFO]: [LUA]: loading	uvid_15fk
+[TU154M DEBUG]: [LUA]: "tu154m/custom/vem72_btn": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/vem72_lit": Casting float to int
 [TU154M INFO]: [LUA]: loading	mach_meters
 [TU154M INFO]: [LUA]: loading	uap14
 [TU154M INFO]: [LUA]: loading	eup53
@@ -49,37 +86,77 @@
 [TU154M INFO]: [LUA]: loading	bkk
 [TU154M INFO]: [LUA]: loading	mfd640
 [TU154M INFO]: [LUA]: loading	vbe_altimeter
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_90th": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/ppd_icing": Casting float to int
 [TU154M INFO]: [LUA]: loading	textureLit
 [TU154M INFO]: [LUA]: loading	needle
 [TU154M INFO]: [LUA]: loading	texture
 [TU154M INFO]: [LUA]: loading	digitstape
 [TU154M INFO]: [LUA]: loading	rectangle_ctr
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_90th": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/ppd_icing": Casting float to int
 [TU154M INFO]: [LUA]: loading	rv5
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_90th": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_90th": Casting float to int
 [TU154M INFO]: [LUA]: loading	msrp_clock
 [TU154M INFO]: [LUA]: loading	door_panel
 [TU154M INFO]: [LUA]: loading	tcas
 [TU154M INFO]: [LUA]: loading	tcas_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/tcas2000/l1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/tcas2000/l2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/tcas2000/r1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/tcas2000/r2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/switchers/tcas_select": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	so72_panel
 [TU154M INFO]: [LUA]: loading	text_draw
 [TU154M INFO]: [LUA]: loading	tcas_logic
+[TU154M DEBUG]: [LUA]: "tu154m/custom/tcas2000/ta_sel": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_70th": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/tcas2000/tcas_pwr": Casting float to int
 [TU154M INFO]: [LUA]: loading	tcas_draw
 [TU154M INFO]: [LUA]: loading	tcas_gau
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/vvi_left_new": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/tcas2000/ta_sel": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/slow_vario": Casting float to int
 [TU154M INFO]: [LUA]: loading	needleLit
 [TU154M INFO]: [LUA]: loading	tcas_text
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/vvi_left_new": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/tcas2000/ta_sel": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/slow_vario": Casting float to int
 [TU154M INFO]: [LUA]: loading	taws
 [TU154M INFO]: [LUA]: loading	taws_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/ssos_alarm": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	taws_logic
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/left_taws": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/right_taws": Casting float to int
 [TU154M INFO]: [LUA]: loading	taws_warn_logic
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/egpws/dis_gear": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/egpws/dis_flaps": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/egpws/dis_rppz": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/egpws/dis_gs": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_r": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/left_taws": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/right_taws": Casting float to int
 [TU154M INFO]: [LUA]: loading	taws_sound
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/egpws/dis_sound": Casting float to int
 [TU154M INFO]: [LUA]: loading	scr_welcome
+[TU154M INFO]: [LUA]: loading	scr_map_side
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/left_taws": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/right_taws": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
+[TU154M INFO]: [LUA]: loading	side_draw
+[TU154M INFO]: [LUA]: loading	envelope_draw
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/left_taws": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/right_taws": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
 [TU154M INFO]: [LUA]: loading	scr_test
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
+[TU154M INFO]: [LUA]: loading	kontur
 [TU154M INFO]: [LUA]: loading	tks
 [TU154M INFO]: [LUA]: loading	km5
 [TU154M INFO]: [LUA]: loading	gyro
@@ -120,6 +197,12 @@
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	spu
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/sd67_1_dme_reserv": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/sd67_1_dme_reserv": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_70th": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/radios/vhf1_ps": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/radios/vhf2_ps": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/radios/vhf3new_ps": Casting float to int
 [TU154M INFO]: [LUA]: loading	mrp
 [TU154M INFO]: [LUA]: loading	radio_fails
 [TU154M INFO]: [LUA]: loading	nvu
@@ -129,6 +212,16 @@
 [TU154M INFO]: [LUA]: loading	absu
 [TU154M INFO]: [LUA]: loading	absu_commands
 [TU154M INFO]: [LUA]: loading	absu_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/elec/gen_1_bus_auto": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/elec/gen_2_bus_auto": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/elec/gen_3_bus_auto": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/elec/gen_1_bus_auto_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/elec/gen_2_bus_auto_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/elec/gen_3_bus_auto_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/elev_trimm_1_pk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/elev_trimm_2_pk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/elev_trimm_1_pk_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/elev_trimm_2_pk_cap": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/lights/nvu_no_reserve": Casting float to int
 [TU154M INFO]: [LUA]: loading	absu_mode
@@ -137,6 +230,7 @@
 [TU154M INFO]: [LUA]: loading	absu_controls
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/switchers/console/absu_pitch_wheel": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/absu_power_cc": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_70th": Casting float to int
 [TU154M INFO]: [LUA]: loading	absu_at
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/lights/button/absu_thro1": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/lights/button/absu_thro2": Casting float to int
@@ -144,14 +238,67 @@
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/lights/button/absu_stab_spd": Casting float to int
 [TU154M INFO]: [LUA]: loading	absu_indicator
 [TU154M INFO]: [LUA]: loading	absu_fails
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/elev_trimm_1_pk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/elev_trimm_2_pk": Casting float to int
 [TU154M INFO]: [LUA]: loading	ra56_pitch_logic
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_pol": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/absu_power_cc": Casting float to int
 [TU154M INFO]: [LUA]: loading	ra56_roll_logic
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_pol": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/absu_power_cc": Casting float to int
 [TU154M INFO]: [LUA]: loading	ra56_yaw_logic
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_pol": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/absu_power_cc": Casting float to int
 [TU154M INFO]: [LUA]: loading	absu_integrator
 [TU154M INFO]: [LUA]: loading	absu_svk
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/elev_trimm_1_pk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/elev_trimm_2_pk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp5": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp6": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp7": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp8": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp9": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp10": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp11": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp12": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp13": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp14": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp15": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp16": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp17": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp18": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp19": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp20": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp21": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp22": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp23": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp24": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp25": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp26": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp27": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_lamp28": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_sbk_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_to_pwr": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_search": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_pusk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_pol": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_snp": Casting float to int
 [TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <tu154b2/custom/absu/ppn_search_started> not found
 [TU154M WARN]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProperties.lua:390 in function <globalPropertyi>
 [TU154M WARN]: [STACK]:| .../data/modules/Custom Module/main_panel/absu/absu_svk.lua:171 in function <f>
@@ -160,29 +307,70 @@
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <absu>
 [TU154M WARN]: [STACK]:| ...
 [TU154M INFO]: [LUA]: loading	absu_ppn
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_pol": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_sbk_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_absu_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_pusk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_search": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_t3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_pol": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_to_pwr": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_snp": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_search": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_pusk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_sbk_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_absu_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154/ppn13_cap": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	misc_lamps
 [TU154M INFO]: [LUA]: loading	radar
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/groza_ext": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
-[TU154M INFO]: [LUA]: loading	radar_kontur
+[TU154M DEBUG]: [LUA]: "tu154m/custom/switchers/ovhd/groza_2": Casting float to int
+[TU154M INFO]: [LUA]: loading	radar_v1
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/wx_side": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/dist_mode_l": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/left_taws": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/right_taws": Casting float to int
 [TU154M INFO]: [LUA]: loading	vent
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	water_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_5": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_6": Casting float to int
 [TU154M INFO]: [LUA]: loading	gns430
 [TU154M INFO]: [LUA]: loading	misc_fails
 [TU154M INFO]: [LUA]: loading	overhead
+[TU154M DEBUG]: [LUA]: "tu154m/custom/switchers/ovhd/groza_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/switchers/ovhd/groza_2": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/kontur/srpbz": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/ubs/left_power": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/ubs/right_power": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/left_power": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/right_power": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/weather_sys": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/switchers/ovhd/vhf_3_on": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_70th": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	animation
 [TU154M INFO]: [LUA]: loading	ext_anim
-[TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <sim/custom/anim/wing_flx_right> not found
+[TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <tu154m/custom/anim/wing_flx_right> not found
 [TU154M WARN]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProperties.lua:297 in function <globalPropertyf>
 [TU154M WARN]: [STACK]:| ...s/sasl/data/modules/Custom Module/animation/ext_anim.lua:35 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <ext_anim>
 [TU154M WARN]: [STACK]:| .../sasl/data/modules/Custom Module/animation/animation.lua:4 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <animation>
 [TU154M WARN]: [STACK]:| ...
-[TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <sim/custom/anim/wing_flx_left> not found
+[TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <tu154m/custom/anim/wing_flx_left> not found
 [TU154M WARN]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProperties.lua:297 in function <globalPropertyf>
 [TU154M WARN]: [STACK]:| ...s/sasl/data/modules/Custom Module/animation/ext_anim.lua:36 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <ext_anim>
@@ -191,6 +379,7 @@
 [TU154M WARN]: [STACK]:| ...
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	rain_mask
+[TU154M INFO]: [LUA]: loading	slow_load
 [TU154M INFO]: [LUA]: loading	electric_system
 [TU154M INFO]: [LUA]: loading	battery_logic
 [TU154M INFO]: [LUA]: loading	generators_logic
@@ -198,21 +387,107 @@
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/elec/gen2_run": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/elec/gen3_run": Casting float to int
 [TU154M INFO]: [LUA]: loading	current_counter
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/left_power": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/right_power": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/ubs/left_power": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/ubs/right_power": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/mfd/weather_sys": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/side_light1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/side_light2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/cent_light1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/cent_light2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/vest_light1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/vest_light2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/vest_light3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/kitchen_light1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/lamp7": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/lamp8": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/lamp9": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/lamp10": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/lamp11": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/lamp12": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/lamp13": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng1_temp_ctrl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng2_temp_ctrl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng3_temp_ctrl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_pwr": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_mode": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_pwr": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_mode": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_70th": Casting float to int
 [TU154M INFO]: [LUA]: loading	bus36_logic
 [TU154M INFO]: [LUA]: loading	bus27_logic
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/elec/vu_res_test": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	bus115_logic
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/hide_def": Casting float to int
 [TU154M INFO]: [LUA]: loading	gpu_logic
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/hide_def": Casting float to int
 [TU154M INFO]: [LUA]: loading	electric_fails
 [TU154M INFO]: [LUA]: loading	electric_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/hide_def": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/elec/gen1_run": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/elec/gen2_run": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/elec/gen3_run": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/elec/apu_rap_sel": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/elec/vu_res_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/elec/vu_res_test_cap": Casting float to int
 [TU154M INFO]: [LUA]: loading	lights_system
 [TU154M INFO]: [LUA]: loading	light_commands
 [TU154M INFO]: [LUA]: loading	light_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_5": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_6": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_7": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_8": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_9": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_10": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_11": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_12": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_13": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_14": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_15": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_16": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_17": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_18": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_19": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_20": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_21": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_22": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_23": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_24": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_25": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_26": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_27": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_28": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_29": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_30": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_31": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_32": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_33": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_34": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_35": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_36": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_37": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_38": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_39": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_40": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_41": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_42": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_43": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/sw_44": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/push_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/push_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/push_3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/push_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/push_5": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/push_6": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/push_7": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	cockpit_lights
 [TU154M INFO]: [LUA]: loading	ext_lights
@@ -222,11 +497,32 @@
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/elec/apu_burning_fuel": Casting float to int
 [TU154M INFO]: [LUA]: loading	apu_panel
 [TU154M DEBUG]: [LUA]: "sim/cockpit2/electrical/APU_N1_percent": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/apu_fire_crane": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/apu_fire_crane_cap": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	engines_system
 [TU154M INFO]: [LUA]: loading	engines_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/egt_1_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/egt_2_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/egt_3_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng_sel_vibro": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/vibro_pwr1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/vibro_pwr2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/vibro_pwr3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/opora_sel_vibro": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/back_opora_push_vibro": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/front_opora_push_vibro": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng1_temp_ctrl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng2_temp_ctrl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng3_temp_ctrl": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_5": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_6": Casting float to int
 [TU154M INFO]: [LUA]: loading	engine_gauges
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/egt_1_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/egt_2_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/egt_3_test": Casting float to int
 [TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <tu154b2/custom/eng/oil_temp_1> not found
 [TU154M WARN]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProperties.lua:297 in function <globalPropertyf>
 [TU154M WARN]: [STACK]:| ...a/modules/Custom Module/engines_system/engine_gauges.lua:44 in function <f>
@@ -248,6 +544,16 @@
 [TU154M WARN]: [STACK]:| .../modules/Custom Module/engines_system/engines_system.lua:6 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <engines_system>
 [TU154M WARN]: [STACK]:| ...
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng_sel_vibro": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/opora_sel_vibro": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/front_opora_push_vibro": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/back_opora_push_vibro": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/vibro_pwr1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/vibro_pwr2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/vibro_pwr3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng1_temp_ctrl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng2_temp_ctrl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng3_temp_ctrl": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/gauges/eng/oil_qty_1_p": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/gauges/eng/oil_qty_1_h": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/gauges/eng/oil_qty_2_p": Casting float to int
@@ -279,8 +585,20 @@
 [TU154M INFO]: [LUA]: loading	vibration_logic
 [TU154M INFO]: [LUA]: loading	eng_fails
 [TU154M INFO]: [LUA]: loading	rt12
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/rt12_1_dis": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/rt12_2_dis": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/rt12_3_dis": Casting float to int
 [TU154M INFO]: [LUA]: loading	fuel_consumption
 [TU154M INFO]: [LUA]: loading	eng_panel_m
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/egt_1_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/egt_2_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/egt_3_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng1_temp_ctrl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng2_temp_ctrl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/eng3_temp_ctrl": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/vibro_pwr1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/vibro_pwr2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/vibro_pwr3": Casting float to int
 [TU154M INFO]: [LUA]: loading	fuel_system
 [TU154M INFO]: [LUA]: loading	fuel_panel
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
@@ -297,19 +615,32 @@
 [TU154M INFO]: [LUA]: loading	hydro_fails
 [TU154M INFO]: [LUA]: loading	kskv
 [TU154M INFO]: [LUA]: loading	kskv_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/vvr_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/vvr_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/airflow_eject": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/airflow_eject_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/art": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	kskv_bleed
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/apu_heat_start": Casting float to int
 [TU154M INFO]: [LUA]: loading	kskv_cond
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/vvr_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/vvr_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/art": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/anim/cockpit_door": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/anim/pax_door_1": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/anim/pax_door_2": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/anim/pax_door_3": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/anim/cockpit_window_left": Casting float to int
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/anim/cockpit_window_right": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/airflow_eject": Casting float to int
 [TU154M INFO]: [LUA]: loading	kskv_sard
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/airflow_eject": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/airflow_eject_cap": Casting float to int
 [TU154M INFO]: [LUA]: loading	kskv_fails
 [TU154M INFO]: [LUA]: loading	start_system
 [TU154M INFO]: [LUA]: loading	start_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/heating_starter": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	start_logic
 [TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <sim/cockpit2/bleedair/actuators/engine_bleed_sov[0]> not found
@@ -334,34 +665,35 @@
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <start_system>
 [TU154M WARN]: [STACK]:| ...
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/anim/cargo_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/heating_starter": Casting float to int
 [TU154M INFO]: [LUA]: loading	controls
 [TU154M INFO]: [LUA]: loading	controls_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/switchers/emerg_trimm_azs": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_pa_off": Casting float to int
 [TU154M INFO]: [LUA]: loading	flight_controls
-[TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <sim/custom/anim/spd_brk_inn_left> not found
+[TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <tu154m/custom/anim/spd_brk_inn_left> not found
 [TU154M WARN]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProperties.lua:297 in function <globalPropertyf>
 [TU154M WARN]: [STACK]:| .../data/modules/Custom Module/controls/flight_controls.lua:66 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <flight_controls>
 [TU154M WARN]: [STACK]:| ...ns/sasl/data/modules/Custom Module/controls/controls.lua:5 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <controls>
 [TU154M WARN]: [STACK]:| ...
-[TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <sim/custom/anim/spd_brk_inn_right> not found
+[TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <tu154m/custom/anim/spd_brk_inn_right> not found
 [TU154M WARN]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProperties.lua:297 in function <globalPropertyf>
 [TU154M WARN]: [STACK]:| .../data/modules/Custom Module/controls/flight_controls.lua:67 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <flight_controls>
 [TU154M WARN]: [STACK]:| ...ns/sasl/data/modules/Custom Module/controls/controls.lua:5 in function <f>
 [TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <controls>
 [TU154M WARN]: [STACK]:| ...
-[TU154M WARN]: [STACK]:| findDataRef : DataRefsHandler::luaFindDataRef: <sim/flightmodel/parts/CL_grndeffect[0]> not found
-[TU154M WARN]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProperties.lua:297 in function <globalPropertyf>
-[TU154M WARN]: [STACK]:| .../data/modules/Custom Module/controls/flight_controls.lua:273 in function <?>
-[TU154M WARN]: [STACK]:| [C]:-1 in function <pcall>
-[TU154M WARN]: [STACK]:| .../data/modules/Custom Module/controls/flight_controls.lua:260 in function <f>
-[TU154M WARN]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:260 in function <flight_controls>
-[TU154M WARN]: [STACK]:| ...
 [TU154M INFO]: [LUA]: loading	trimmers
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/elev_trimm_1_pk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/elev_trimm_2_pk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/other/pedal_left_sw": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/other/pedal_right_sw": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	flaps
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/flaps_power": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	nosewheel
 [TU154M DEBUG]: [LUA]: "sim/weather/runway_friction": Casting float to int
@@ -369,13 +701,42 @@
 [TU154M INFO]: [LUA]: loading	control_fails
 [TU154M INFO]: [LUA]: loading	fire_system
 [TU154M INFO]: [LUA]: loading	fire_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_5": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_6": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_7": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/smoke_1_button": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/smoke_2_button": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/fire_eng1_button": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/fire_eng2_button": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/fire_eng3_button": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/fire_apu_button": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/azs_fireext1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/azs_fireext2": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	fire_logic
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/fire_eng1_button": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/fire_eng2_button": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/fire_eng3_button": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/fire_apu_button": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/azs_fireext1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/azs_fireext2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_5": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_6": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/buttons/eng/smoke_test_7": Casting float to int
 [TU154M INFO]: [LUA]: loading	antiice
 [TU154M INFO]: [LUA]: loading	antiice_panel
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	antiice_logic
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/gauges/airbleed/cockpit_temp": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/ai_fluid_timeout_set": Casting float to int
 [TU154M INFO]: [LUA]: loading	antiice_fails
 [TU154M INFO]: [LUA]: loading	msrp
 [TU154M INFO]: [LUA]: loading	msrp_panel
@@ -387,15 +748,37 @@
 [TU154M INFO]: [LUA]: loading	sounds
 [TU154M INFO]: [LUA]: loading	cabin_sounds
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/vyzov_bp_ready": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_test_push": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/refuel_panel_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_lit_sw": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_main_sw": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_azs_tank4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_azs_tank1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_azs_tank2L": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_azs_tank3L": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_azs_tank2R": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_azs_tank3R": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_main_mode": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_4t_mode": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/ssos_alarm": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/lavatory_horn": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/cockpit/radios/nav1_obs_degm": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/cockpit/radios/nav2_obs_degm": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/rt_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cabin/rt_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/gauges/eng/apu_oil_test": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_camera/walk_spd": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_camera/walk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_camera/enable_walk": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	cabin_sounds2
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	cockpit_sounds
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/brake_heat": Casting float to int
 [TU154M INFO]: [LUA]: loading	engines_sound
 [TU154M DEBUG]: [LUA]: "tu154b2/custom/anim/deice2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/hide_mil": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	starter_cutout
 [TU154M INFO]: [LUA]: loading	crew_voices
@@ -406,6 +789,7 @@
 [TU154M INFO]: [LUA]: including	chk_before_taxi.lua
 [TU154M INFO]: [LUA]: including	chk_on_taxi.lua
 [TU154M INFO]: [LUA]: including	chk_before_lineup.lua
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_90th": Casting float to int
 [TU154M INFO]: [LUA]: including	chk_before_takeoff.lua
 [TU154M INFO]: [LUA]: including	chk_before_descend.lua
 [TU154M INFO]: [LUA]: including	chk_after_press_set.lua
@@ -413,14 +797,56 @@
 [TU154M INFO]: [LUA]: including	chk_before_land.lua
 [TU154M INFO]: [LUA]: loading	touchdown
 [TU154M INFO]: [LUA]: loading	FE_top_sounds
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/rt12_1_dis": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/rt12_2_dis": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/rt12_3_dis": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/rt12_1_dis_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/rt12_2_dis_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/rt12_3_dis_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/ssos_test_btn1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/ssos_test_btn2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/ssos_test_btn3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_5": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_6": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/stp_test_cap": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/sbros_push": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/sbros_stop": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/eng_light_angle_btn": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/eng_light_angle2": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	right_panel_sounds
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	left_panel_sounds
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_mode": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_pwr": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_sign": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_control": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_mch": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_sqwk_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_sqwk_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_sqwk_3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_sqwk_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co70_sel": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_mode2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_mch": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_sqwk_1": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_sqwk_2": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_sqwk_3": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_sqwk_4": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_mode": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_pwr": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_sign": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_control": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/co63_emerg": Casting float to int
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	door_sounds
 [TU154M DEBUG]: [LUA]: "sim/graphics/view/pilots_head_psi": Casting float to int
 [TU154M INFO]: [LUA]: loading	panels_2d
+[TU154M DEBUG]: [LUA]: "tu154m/custom/b2/kontur_70th": Casting float to int
 [TU154M INFO]: [LUA]: loading	palette_2d
 [TU154M INFO]: [LUA]: loading	clickable
 [TU154M INFO]: [LUA]: loading	rectangle
@@ -428,6 +854,16 @@
 [TU154M INFO]: [LUA]: loading	mouseFocusedZone
 [TU154M INFO]: [LUA]: loading	interactive
 [TU154M INFO]: [LUA]: loading	load_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/payload/load_slow_btn_new": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/cargo_req": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/fuel_req": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/pax_req": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/rp_main_sw": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fc_alt": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fc_main": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/fc_full": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/landing_weight": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_efb/takeoff_weight": Casting float to int
 [TU154M INFO]: [LUA]: including	fuel_tables.lua
 [TU154M INFO]: [LUA]: loading	rectangle_ctr_fuel
 [TU154M INFO]: [LUA]: loading	absu_panel_2d
@@ -435,11 +871,16 @@
 [TU154M INFO]: [LUA]: loading	free_texture_lit
 [TU154M INFO]: [LUA]: loading	checklist_panel_2d
 [TU154M INFO]: [LUA]: loading	ground_panel
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/ai_started": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154cfg/hide_mil": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154_camera/enable_walk": Casting float to int
+[TU154M DEBUG]: [LUA]: "tu154m/custom/t154gnd/ai_fluid_type": Casting float to int
 [TU154M INFO]: [LUA]: loading	lever_hor
 [TU154M INFO]: [LUA]: loading	free_texture
 [TU154M INFO]: [LUA]: loading	failures_2d
 [TU154M INFO]: [LUA]: loading	fail_runtime
 [TU154M INFO]: [LUA]: loading	failures_draw
+[TU154M INFO]: [LUA]: loading	walk
 [TU154M INFO]: [LUA]: including	dme_display.lua
 [TU154M INFO]: [LUA]: loading	dme_dist_text
 [TU154M INFO]: [LUA]: including	ils_display.lua
@@ -455,24 +896,13 @@
 [TU154M INFO]: [LUA]: requesting	uns_core
 [TU154M INFO]: [LUA]: loading	uns_popup
 [TU154M INFO]: [LUA]: requesting	uns_core
-[TU154M INFO]: Scripts loading time: 1.3630
+[TU154M INFO]: Scripts loading time: 0.7984
 [TU154M INFO]: Module loaded
 [TU154M INFO]: Initializing modules...
 [TU154M INFO]: Modules initialization done
 [TU154M INFO]: [LUA]: "crew_voices"	PREPARE
 [TU154M INFO]: [LUA]: "save_state"	reading last state: OK
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
-[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=378 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
+[TU154M INFO]: [LUA]: "radar"	GROZA v2 diag: mode=0 op=false rt=438 api=true precip_here=0.000 wx_cells=0/816 max=0 probe_hits=-1 err=- sweep=-100.0 km=10
 [TU154M INFO]: Disabling...
 [TU154M INFO]: [LUA]: "flight_controls"	flight controls released
 [TU154M INFO]: [LUA]: "rud_logic"	throttles released

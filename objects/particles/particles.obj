@@ -13,4 +13,15 @@ EMITTER		de_ice2		10.1831 -3.1795 5.21665		0 0 0
 EMITTER d30_exhaust_1 -2.95 -1.71 13.3 180 0 0
 EMITTER d30_exhaust_2 0 -1.28 16.4 180 0 0
 EMITTER d30_exhaust_3 2.95 -1.71 13.3 180 0 0
-
+EMITTER brake_smoke_left -5.752 -5.2 0.98 0 0 0
+EMITTER brake_hot_air_left -5.752 -4.82 0.98 0 0 0
+EMITTER brake_smoke_left -5.752 -5.2 2.02 0 0 0
+EMITTER brake_hot_air_left -5.752 -4.82 2.02 0 0 0
+EMITTER brake_smoke_left -5.752 -5.2 3.06 0 0 0
+EMITTER brake_hot_air_left -5.752 -4.82 3.06 0 0 0
+EMITTER brake_smoke_right 5.752 -5.2 0.98 0 0 0
+EMITTER brake_hot_air_right 5.752 -4.82 0.98 0 0 0
+EMITTER brake_smoke_right 5.752 -5.2 2.02 0 0 0
+EMITTER brake_hot_air_right 5.752 -4.82 2.02 0 0 0
+EMITTER brake_smoke_right 5.752 -5.2 3.06 0 0 0
+EMITTER brake_hot_air_right 5.752 -4.82 3.06 0 0 0

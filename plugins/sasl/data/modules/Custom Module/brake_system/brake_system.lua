@@ -65,6 +65,10 @@ defineProperty("hascontrol_1", globalPropertyf("scp/api/hascontrol_1")) -- Have 
 -- failures
 defineProperty("brake_heat_left", globalPropertyf("tu154b2/custom/failures/brake_heat_left")) -- Температура тормозов
 defineProperty("brake_heat_right", globalPropertyf("tu154b2/custom/failures/brake_heat_right")) -- Температура тормозов
+defineProperty("brake_glow_left", globalPropertyf("tu154b2/custom/failures/brake_glow_left"))
+defineProperty("brake_glow_right", globalPropertyf("tu154b2/custom/failures/brake_glow_right"))
+defineProperty("brake_hot_air_left", globalPropertyf("tu154b2/custom/failures/brake_hot_air_left"))
+defineProperty("brake_hot_air_right", globalPropertyf("tu154b2/custom/failures/brake_hot_air_right"))
 defineProperty("brake_runtime_left", globalPropertyf("tu154b2/custom/failures/brake_runtime_left")) -- Наработка тормозных колодок
 defineProperty("brake_runtime_right", globalPropertyf("tu154b2/custom/failures/brake_runtime_right")) -- Наработка тормозных колодок
 
@@ -74,6 +78,7 @@ defineProperty("rel_rbrakes", globalPropertyi("sim/operation/failures/rel_rbrake
 defineProperty("failures_enabled", globalPropertyi("tu154b2/custom/failures/failures_enabled"))
 
 -- enviroment
+defineProperty("sun_pitch", globalPropertyf("sim/graphics/scenery/sun_pitch_degrees"))
 defineProperty("speed", globalPropertyf("sim/flightmodel/position/groundspeed"))
 defineProperty("thermo", globalPropertyf("sim/cockpit2/temperature/outside_air_temp_degc")) -- outside temperature
 defineProperty("gear_vent_set", globalPropertyi("tu154b2/custom/switchers/eng/gear_fan")) -- вентиляция шасси
@@ -86,7 +91,7 @@ defineProperty("anti_skid", globalProperty("sim/aircraft/gear/acf_has_abs"))
 defineProperty("brk_fan", globalProperty("sim/cockpit2/controls/brake_fan_on"))
 defineProperty("bus115", globalPropertyf("tu154b2/custom/elec/bus115_1_volt"))
 defineProperty("brk_en_left", globalProperty("sim/flightmodel2/gear/brake_absorbed_J[1]"))
-defineProperty("brk_en_right", globalProperty("sim/flightmodel2/gear/brake_absorbed_J[1]"))
+defineProperty("brk_en_right", globalProperty("sim/flightmodel2/gear/brake_absorbed_J[2]"))
 defineProperty("therm_L_1", globalPropertyi("tu154b2/custom/failures/sard/brake_L_overheat_1"))
 defineProperty("therm_L_2", globalPropertyi("tu154b2/custom/failures/sard/brake_L_overheat_2"))
 defineProperty("therm_L_3", globalPropertyi("tu154b2/custom/failures/sard/brake_L_overheat_3"))
@@ -248,6 +253,67 @@ regular_brk_comm = findCommand("sim/flight_controls/brakes_regular")
 local termo_left = get(thermo)
 local termo_right = get(thermo)
 
+-- brake heating and cooling
+local HEAT_PER_J = 0.0000030375*2 -- degrees heat per joule of brake energy from literature
+local COOL_TIME_FAN = 540 -- sec, gear fans on: close to outside temperature in 30 min (RLE 4, 8.9)
+local COOL_TIME_NO_FAN = 1620 -- sec, gear fans off: 3 times slower
+local heat_ready = false
+local energy_left_last = 0
+local energy_right_last = 0
+local overheat_left = 0
+local overheat_right = 0
+
+-- only the energy added since last frame heats the brake; cooling goes with the difference to outside air
+local function brake_temp(temp, energy, energy_last, outside, cool_time, dt)
+	temp = temp + math.max(0, energy - energy_last) * HEAT_PER_J
+	return outside + (temp - outside) * math.exp(-dt / cool_time)
+end
+
+-- glow of the brakes: starts at 520 deg, full at 750 deg
+local function glow_level(temp)
+	local heat = math.min(1, math.max(0, (temp - 520) / 230))
+	return math.min(1, 1.35 * heat ^ 1.4)
+end
+
+-- full glow is 12000 nits in gears.obj, for bright daylight. It is dimmed as the sun goes down
+local sun_dim_tbl = {{-1000, 0.05}, {-8, 0.05}, {0, 0.15}, {10, 0.5}, {30, 1}, {1000, 1}}
+
+-- while braking, the rubbing surface of the discs is hotter than the discs themselves: up to 30% of their heating at full brakes.
+-- It fades within seconds after the brakes are released or the wheels stop
+local surface_left = 0
+local surface_right = 0
+local function surface_heat(last, heating, pressed, dt)
+	local target = 0.3 * math.max(0, heating) * math.min(1, pressed)
+	local time = 15
+	if target > last then time = 1.5 end
+	return target + (last - target) * math.exp(-dt / time)
+end
+
+-- hot air: starts at 50 deg above outside air, full at 300 deg above
+local function hot_air_level(diff)
+	if diff < 50 then return 0 end
+	return 0.06 + 0.94 * math.min(1, (diff - 50) / 250)
+end
+
+-- overheat sensor steps: 190, 250, 300 deg. A step resets 10 deg below the point where it tripped
+local function overheat_level(temp, last)
+	local level = 0
+	if temp > 300 or (last == 3 and temp > 290) then level = 3
+	elseif temp > 250 or (last >= 2 and temp > 240) then level = 2
+	elseif temp > 190 or (last >= 1 and temp > 180) then level = 1
+	end
+	return level
+end
+
+-- when brakes are cool, sensors are written only once, so they still can be tripped from the failures panel
+local function set_overheat(level, last, sens_1, sens_2, sens_3)
+	if level > 0 or last > 0 then
+		set(sens_1, bool2int(level == 1))
+		set(sens_2, bool2int(level == 2))
+		set(sens_3, bool2int(level == 3))
+	end
+end
+
 
 function regular_brk_hnd(phase)
 	if 1 == phase then -- hold
@@ -407,6 +473,8 @@ local act_R_prev=0
 local axisCheckTimer = 0
 
 local fail_counter = 0
+local rel_left_last = 0
+local rel_right_last = 0
 local check_time = math.random(15, 30)
 
 local notLoaded=true
@@ -536,7 +604,7 @@ function update()
 		end
 	end
 	
-	if tgt_L<act_R then
+	if tgt_R<act_R then
 		act_R=tgt_R
 	elseif main_press>=act_R then
 		if main_press>=tgt_R then
@@ -546,7 +614,7 @@ function update()
 		end
 	else
 		if act_R>0 then
-			act_R=act_L-passed*0.0055
+			act_R=act_R-passed*0.0055
 		else
 			act_R=0
 		end
@@ -555,7 +623,7 @@ function update()
 	local right_blake_emer = e_brake * emer_press * bool2int(get(gear3_deflect) > 0.06)
 
 	local left_blake = act_L/120* bool2int(get(rel_lbrakes) ~= 6)--math.max(brake_1 * main_press, sim_brake * main_press, left_brk * main_press, park_lvr * main_press) * bool2int(get(gear2_deflect) > 0.06)
-	local right_blake =act_R/120* bool2int(get(rel_lbrakes) ~= 6)-- math.max(brake_2 * main_press, sim_brake * main_press, right_brk * main_press, park_lvr * main_press) * bool2int(get(gear3_deflect) > 0.06)
+	local right_blake =act_R/120* bool2int(get(rel_rbrakes) ~= 6)-- math.max(brake_2 * main_press, sim_brake * main_press, right_brk * main_press, park_lvr * main_press) * bool2int(get(gear3_deflect) > 0.06)
 	-- set(db1,act_L)
 	-- set(db2,act_R)
 	
@@ -584,21 +652,25 @@ if get(ismaster) ~= 1 then
 	if FAIL > 0 then
 		fail_counter = fail_counter + passed
 		
+		-- a repaired brake gets new pads, otherwise worn out pads would fail it again
+		if rel_left_last == 6 and get(rel_lbrakes) ~= 6 and get(brake_runtime_left) == 0 then set(brake_runtime_left, 1) end
+		if rel_right_last == 6 and get(rel_rbrakes) ~= 6 and get(brake_runtime_right) == 0 then set(brake_runtime_right, 1) end
+		
 		if fail_counter > check_time then
 			fail_counter = 0
 			check_time = math.random(15, 30)
 			
 			-- random failures
-			if get(rel_lbrakes) ~= 1 then set(rel_lbrakes, bool2int(math.random() < 0.00001 * FAIL * 0.3) * 6) end
-			if get(rel_rbrakes) ~= 1 then set(rel_rbrakes, bool2int(math.random() < 0.00001 * FAIL * 0.3) * 6) end
+			if get(rel_lbrakes) ~= 6 and math.random() < 0.00001 * FAIL * 0.3 then set(rel_lbrakes, 6) end
+			if get(rel_rbrakes) ~= 6 and math.random() < 0.00001 * FAIL * 0.3 then set(rel_rbrakes, 6) end
 			
 			-- runtime failure
 			if get(brake_runtime_left) == 0 and left_blake > 0.1 then
-				if get(rel_lbrakes) ~= 1 then set(rel_lbrakes, bool2int(math.random() < 0.1) * 6) end
+				if get(rel_lbrakes) ~= 6 and math.random() < 0.1 then set(rel_lbrakes, 6) end
 			end
 			
 			if get(brake_runtime_right) == 0 and right_blake > 0.1 then
-				if get(rel_rbrakes) ~= 1 then set(rel_rbrakes, bool2int(math.random() < 0.1) * 6) end
+				if get(rel_rbrakes) ~= 6 and math.random() < 0.1 then set(rel_rbrakes, 6) end
 			end
 			
 		
@@ -620,41 +692,58 @@ if get(ismaster) ~= 1 then
 		set(rel_lbrakes, 0)
 		set(rel_rbrakes, 0)
 	end
+	rel_left_last = get(rel_lbrakes)
+	rel_right_last = get(rel_rbrakes)
 	
 
 end	
 	
-	termo_left = get(brk_en_left)*0.0000030375*2+get(thermo) -- degrees heat per joule of brake energy from literature
-	termo_right = get(brk_en_right)*0.0000030375*2+get(thermo)
-	-- overheat sensors
-	if termo_left>300 then
-		set(therm_L_3,1)
-		set(therm_L_2,0)
-		set(therm_L_1,0)
-	elseif termo_left>250 then
-		set(therm_L_2,1)
-		set(therm_L_1,0)
-	elseif termo_left>190 then
-		set(therm_L_1,1)
-	end
-	
-	if termo_right>300 then
-		set(therm_R_3,1)
-		set(therm_R_2,0)
-		set(therm_R_1,0)
-	elseif termo_left>250 then
-		set(therm_R_2,1)
-		set(therm_R_1,0)
-	elseif termo_left>190 then
-		set(therm_R_1,1)
-	end
-	
-	
+	-- gear fans
+	local cool_time = COOL_TIME_NO_FAN
 	if get(gear_vent_set)>0 and get(bus115)>50 then
 		set(brk_fan,1)
+		cool_time = COOL_TIME_FAN
 	else
 		set(brk_fan,0)
 	end
+	
+	-- brakes temperature
+	local outside = get(thermo)
+	local energy_left = get(brk_en_left)
+	local energy_right = get(brk_en_right)
+	if heat_ready then
+		termo_left = brake_temp(termo_left, energy_left, energy_left_last, outside, cool_time, passed)
+		termo_right = brake_temp(termo_right, energy_right, energy_right_last, outside, cool_time, passed)
+	else -- new flight starts with cold brakes
+		termo_left = outside
+		termo_right = outside
+		surface_left = 0
+		surface_right = 0
+		heat_ready = start_timer > 0.3
+	end
+	energy_left_last = energy_left
+	energy_right_last = energy_right
+	
+	-- overheat sensors
+	local level_left = overheat_level(termo_left, overheat_left)
+	local level_right = overheat_level(termo_right, overheat_right)
+	set_overheat(level_left, overheat_left, therm_L_1, therm_L_2, therm_L_3)
+	set_overheat(level_right, overheat_right, therm_R_1, therm_R_2, therm_R_3)
+	overheat_left = level_left
+	overheat_right = level_right
+	
+	-- glow and hot air. Smoke reads the temperature itself in aircraft_particles.pss
+	local sun = get(sun_pitch)
+	local sun_dim = interpolate(sun_dim_tbl, sun)
+	local rolling = bool2int(math.abs(spd) > 0.5)
+	surface_left = surface_heat(surface_left, termo_left - outside, math.max(left_blake, left_blake_emer) * rolling, passed)
+	surface_right = surface_heat(surface_right, termo_right - outside, math.max(right_blake, right_blake_emer) * rolling, passed)
+	local glow_left = glow_level(termo_left + surface_left) * sun_dim
+	local glow_right = glow_level(termo_right + surface_right) * sun_dim
+	set(brake_glow_left, glow_left)
+	set(brake_glow_right, glow_right)
+	set(brake_hot_air_left, hot_air_level(termo_left - outside))
+	set(brake_hot_air_right, hot_air_level(termo_right - outside))
 	
 	
 
@@ -675,6 +764,10 @@ if have_control then
 	end
 	local spd_coef=math.min(1,(1.333e-05*math.pow(spd*3.6,2) -0.007*spd*3.6+1.317)*(1+0.75*bool2int(get(pave)==3))) --brakes better on asphalt due to lower vibrations
 	local max_brake=brake_c*spd_coef
+	if friction==0 and (get(pave)==2 or get(pave)==3) then -- dry concrete or asphalt: full pedals give the book's friction 0.25 at any speed
+		brake_c=0.29
+		max_brake=brake_c
+	end
 
 	set(l_brake_add, math.min(math.max(left_blake*(1-park_lvr),left_blake_emer)*brake_c,max_brake))
 	set(r_brake_add, math.min(math.max(right_blake*(1-park_lvr),right_blake_emer)*brake_c,max_brake))
@@ -724,6 +817,11 @@ end
 	end
 --]]	
 	
+end
+
+-- new airport or new flight: brakes are cold again
+function onAirportLoaded(flightNumber)
+	heat_ready = false
 end
 
 function onModuleDone()

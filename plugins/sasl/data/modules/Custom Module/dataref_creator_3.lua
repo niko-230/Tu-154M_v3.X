@@ -46,6 +46,10 @@ createGlobalPropertyi("tu154b2/custom/failures/apu_press_fail", 0) -- отказ
 createGlobalPropertyf("tu154b2/custom/failures/apu_oil_qty", 10) -- остаток масла ВСУ
 createGlobalPropertyf("tu154b2/custom/failures/brake_heat_left", 0) -- Температура тормозов
 createGlobalPropertyf("tu154b2/custom/failures/brake_heat_right", 0) -- Температура тормозов
+createGlobalPropertyf("tu154b2/custom/failures/brake_glow_left", 0) -- brake glow 0-1
+createGlobalPropertyf("tu154b2/custom/failures/brake_glow_right", 0) -- brake glow 0-1
+createGlobalPropertyf("tu154b2/custom/failures/brake_hot_air_left", 0) -- hot air above the brakes 0-1
+createGlobalPropertyf("tu154b2/custom/failures/brake_hot_air_right", 0) -- hot air above the brakes 0-1
 createGlobalPropertyf("tu154b2/custom/failures/brake_runtime_left", 0) -- Наработка тормозных колодок
 createGlobalPropertyf("tu154b2/custom/failures/brake_runtime_right", 0) -- Наработка тормозных колодок
 createGlobalPropertyi("tu154b2/custom/failures/rio_fail", 0) -- отказ датчика обледенения

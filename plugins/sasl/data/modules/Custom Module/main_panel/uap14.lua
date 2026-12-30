@@ -96,6 +96,50 @@ local gf_min = 0
 local p_stat=get(p_s)
 local p_d=get(p_q)
 
+-- 2026-12-23: smooth angle of attack needle, moved here from xtlua (T154.btwo); same speed at any FPS (as before at 25 FPS)
+local aoa_needle = globalPropertyf("tu154m/custom/gauges/misc/aoa_ind_new")
+local nose_wheel_on_ground = globalProperty("sim/flightmodel2/gear/on_ground[0]")
+local aoa_needle_to = 0
+
+local function move_aoa_needle(passed)
+	local delta = aoa_needle_to - get(aoa_needle)
+	if get(auasp_contr) ~= 0 or get(nose_wheel_on_ground) < 1 then aoa_needle_to = get(aoa_ind) end
+	if delta > 0.3 or delta < 0 then
+		set(aoa_needle, get(aoa_needle) + delta * (1 - math.pow(0.85, passed * 25)))
+	end
+end
+
+-- 2026-12-23: max and min g-load needles and their reset knob, moved here from xtlua (T154.zmisc)
+local g_max = { needle = globalPropertyf("tu154m/custom/gauges/misc/gforce_maxn"), shown = math.random() / 5 } -- shown: distance from 1 g
+local g_min = { needle = globalPropertyf("tu154m/custom/gauges/misc/gforce_minn"), shown = math.random() / 7 }
+g_max.reached, g_min.reached = g_max.shown, g_min.shown
+local g_reset_knob = globalPropertyf("tu154m/custom/buttons/misc/gforce_reset_but") -- right (> 0.5): max needle back, left (< 0): min needle back
+
+local function move_g_needles()
+	local g = get(gforce_ind)
+	local maximum, minimum = 1 + g_max.shown, 1 - g_min.shown
+	set(g_max.needle, maximum)
+	set(g_min.needle, minimum)
+	local knob = get(g_reset_knob)
+	local turned = knob > 0.5 and knob - 0.5 or knob < 0 and knob or 0
+
+	if g > maximum then
+		g_max.shown = g - 1
+		g_max.reached = g_max.shown
+		if knob > 0.5 then set(g_reset_knob, 0.5) end
+	end
+	if g_max.shown > 0.001 and g_max.shown > g_max.reached - turned and maximum > g then g_max.shown = g_max.reached - turned end
+	if g_max.shown < 0 then g_max.shown = 0 end
+
+	if g < minimum then
+		g_min.shown = 1 - g
+		g_min.reached = g_min.shown
+		if get(g_reset_knob) < 0 then set(g_reset_knob, 0) end
+	end
+	if g_min.shown > 0.001 and g_min.shown > g_min.reached + turned and g > minimum then g_min.shown = g_min.reached + turned end
+	if g_min.shown < 0 then g_min.shown = 0 end
+end
+
 function update()
 	
 	local MASTER = get(ismaster) ~= 1	
@@ -175,6 +219,7 @@ function update()
 		set(aoa_sector, sector_ang)
 		set(aoa_ind, aoa_ang_act)
 	end
+	move_aoa_needle(passed)
 
 	-- G force indicator
 	local gf_need = 0
@@ -246,6 +291,7 @@ end
 
 
 
+	move_g_needles()
 end
 
 

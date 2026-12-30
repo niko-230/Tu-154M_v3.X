@@ -90,6 +90,22 @@ defineProperty("pilot_X", globalPropertyf("sim/aircraft/view/acf_peX"))
 defineProperty("pilot_head", globalPropertyi("sim/graphics/view/pilots_head_psi"))
 
 
+-- ARM-406 (moved from xtlua T154.arm406)
+defineProperty("arm406_test", globalPropertyi("tu154m/custom/arm406_test")) -- test tone
+defineProperty("arm406_dejur_contr", globalPropertyf("tu154m/custom/arm406_dejur_contr")) -- button
+defineProperty("arm406_otkaz_lit", globalPropertyf("tu154m/custom/arm406_otkaz_lit"))
+defineProperty("arm406_avariya_lit", globalPropertyf("tu154m/custom/arm406_avariya_lit"))
+defineProperty("arm406_arm_lit", globalPropertyf("tu154m/custom/arm406_arm_lit"))
+defineProperty("arm406_dejur_contr_lit", globalPropertyf("tu154b2/custom/lights/button/dejur_contr"))
+defineProperty("arm406_sound_off_lit", globalPropertyf("tu154b2/custom/lights/button/sound_off"))
+defineProperty("arm406_but_sound", globalPropertyi("tu154b2/custom/buttons/srpbz/but_down"))
+defineProperty("arm406_bus27_left", globalPropertyf("tu154b2/custom/elec/bus27_volt_left"))
+defineProperty("arm406_bus27_right", globalPropertyf("tu154b2/custom/elec/bus27_volt_right"))
+
+-- weather radar knob lighting (moved from xtlua T154.ubs)
+defineProperty("weather_lit", globalPropertyf("tu154m/custom/kontur/weather_lit"))
+defineProperty("weather_bus36_left", globalPropertyf("tu154b2/custom/elec/bus36_volt_left"))
+
 -- other datarefs
 defineProperty("frame_time", globalPropertyf("tu154b2/custom/time/frame_time")) -- flight time
 
@@ -519,6 +535,72 @@ end
 
 
 
+-- ARM-406 beacon: self test, lamps, button (moved from xtlua T154.arm406, 2026-12-23)
+local arm406_timer = 0 -- self test runs from 5 down to 0
+local arm406_pressed = false
+
+local function arm406_logic(passed)
+
+	local contr = get(arm406_dejur_contr) > 0
+
+	if contr then
+		set(arm406_but_sound, 1)
+		arm406_pressed = true
+	elseif arm406_pressed then
+		set(arm406_but_sound, 0)
+		arm406_pressed = false
+	end
+
+	local power = get(arm406_bus27_left) + get(arm406_bus27_right) > 13
+	local tone, ready, otkaz, avariya = 0, 0, 0, 0
+
+	if get(arm406) <= 0 then
+		arm406_timer = 5 -- switched off: self test runs at the next switch on
+	elseif power then -- without 27 V: all lamps and the tone off, timer waits
+		if arm406_timer > 2 and arm406_timer < 3.4 then tone = 1 end
+
+		if contr and arm406_timer < 0.5 then arm406_timer = 5 end
+
+		if arm406_timer > 0 then
+			arm406_timer = arm406_timer - 0.5 * passed
+		else
+			ready = 1
+		end
+
+		local t = arm406_timer
+		if t > 3 and t < 4 then otkaz = 1 end
+		if (t > 4 and t < 4.8) or (t > 2.7 and t < 3.5) or (t > 1.7 and t < 2.2) or (t > 0 and t <= 1.4) then
+			avariya = 1
+		end
+	end
+
+	set(arm406_test, tone)
+	set(arm406_arm_lit, ready)
+	set(arm406_dejur_contr_lit, ready)
+	set(arm406_sound_off_lit, ready)
+	set(arm406_otkaz_lit, otkaz)
+	set(arm406_avariya_lit, avariya)
+
+end
+
+-- switches UBS N1 / UBS N2 (moved from xtlua T154.ubs, 2026-12-23). The click sound is made in switchers()
+local function ubs_toggle(switch)
+	return function(phase)
+		if phase == SASL_COMMAND_BEGIN then
+			if get(switch) > 0 then set(switch, 0) else set(switch, 1) end
+		end
+		return 0
+	end
+end
+sasl.registerCommandHandler(sasl.createCommand("ubs/ovhd_onoff_l", "UBS L OVHD ONOFF"), 0, ubs_toggle(ubs_1))
+sasl.registerCommandHandler(sasl.createCommand("ubs/ovhd_onoff_r", "UBS R OVHD ONOFF"), 0, ubs_toggle(ubs_2))
+
+-- weather radar knob lighting in cockpit v2 (in v1 the Kontur logic sets it)
+local function weather_knob_light()
+	if get(kontur_on) == 0 then
+		if get(rls) == 1 and get(weather_bus36_left) > 0 then set(weather_lit, 1) else set(weather_lit, 0) end
+	end
+end
 
 function update()
 	
@@ -534,6 +616,8 @@ function update()
 	switchers()
 	caps ()
 	buttons()
+	arm406_logic(passed)
+	weather_knob_light()
 
 
 

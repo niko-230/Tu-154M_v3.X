@@ -12989,7 +12989,7 @@ ATTR_hard
 ATTR_manip_command_axis arrow 0.000000 1.000000 1.000000 sim/lights/landing_lights_on sim/lights/landing_lights_off 
 TRIS 0 216
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 TRIS 216 6
 ANIM_end
 ANIM_begin

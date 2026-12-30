@@ -22,6 +22,14 @@ xpdr_mode = globalPropertyf("sim/cockpit/radios/transponder_mode")
 
 local font = loadFont(moduleDirectory.."/Custom Module/Verdana.ttf")
 
+-- 2026-12-28 (user): light blue aircraft of the M donor, only in cockpit v1 while the tablet has Navigation = Kontur + KLN.
+-- Its marks are in tcas_scale.png, right of ours.
+local kontur_chosen = globalPropertyi("tu154m/custom/mfd/kontur")
+local cockpit_v1 = globalPropertyi("tu154b2/custom/b2/kontur_on")
+local function m_mark(x, w) return loadImage("tcas_scale.png", 3584 + x, 493, w, 18) end
+local m_non_intr, m_proxim, m_blu_dn, m_blu_up = m_mark(333, 18), m_mark(358, 18), m_mark(433, 9), m_mark(470, 9)
+local WHITE, LIGHT_BLUE = {1, 1, 1, 1}, {0, 1, 1, 1}
+
 function draw()
 	
 	local targets = tcas_data_tbl.targets
@@ -38,6 +46,11 @@ function draw()
 	local blu_up = get(blu_up_img)
 	local yel_up = get(yel_up_img)
 	local red_up = get(red_up_img)
+	
+	local text_color = WHITE
+	if get(kontur_chosen) > 0 and get(cockpit_v1) > 0 then
+		non_intr, proxim, blu_dn, blu_up, text_color = m_non_intr, m_proxim, m_blu_dn, m_blu_up, LIGHT_BLUE
+	end
 	
 	if get(xpdr_mode)>5 or get(xpdr_mode)==4 then
 		for i = 2, 20, 1 do
@@ -74,7 +87,7 @@ function draw()
 					local above = sign(targets[i][3])
 					
 					if  mark < 2 then
-						drawText(font, x-10, y + above * 27 + 2, text, 20, false, false, TEXT_ALIGN_LEFT, {1, 1, 1, 1})
+						drawText(font, x-10, y + above * 27 + 2, text, 20, false, false, TEXT_ALIGN_LEFT, text_color)
 						if rate == -1 then drawTexture(blu_dn, x + 24, y, 18, 26, 1,1,1)
 						elseif rate == 1 then drawTexture(blu_up, x + 24, y, 18, 26, 1,1,1)
 						end

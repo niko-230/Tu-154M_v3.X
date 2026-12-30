@@ -61,51 +61,51 @@ IDX10 30 31 32 33 34 35 34 30 32 35
 IDX10 34 32 36 37 38 39 40 41 41 37
 IDX10 36 39 41 36 42 43 44 43 45 44
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/t154_camera/walk
-ANIM_hide 0.000000 0.000000 sim/custom/t154cfg/walk_icons
-ANIM_hide 0.000000 0.000000 sim/custom/t154_camera/enable_walk
+ANIM_hide 0.000000 0.000000 tu154m/custom/t154_camera/walk
+ANIM_hide 0.000000 0.000000 tu154m/custom/t154cfg/walk_icons
+ANIM_hide 0.000000 0.000000 tu154m/custom/t154_camera/enable_walk
 ANIM_begin
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/stremya1
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/stremya2
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/ladder1
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/ladder2
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/ladd1
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/ladd2
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/autoladd
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/stremya1
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/stremya2
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/ladder1
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/ladder2
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/ladd1
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/ladd2
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/autoladd
 ANIM_hide 0.000000 0.900000 tu154b2/custom/anim/pax_door_1
 TRIS 0 12
 ANIM_end
 ANIM_begin
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/stremya1
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/stremya2
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/ladder1
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/ladder2
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/ladd1
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/ladd2
-ANIM_hide 1.000000 20.000000 sim/custom/t154gnd/autoladd
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/stremya1
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/stremya2
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/ladder1
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/ladder2
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/ladd1
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/ladd2
+ANIM_hide 1.000000 20.000000 tu154m/custom/t154gnd/autoladd
 ANIM_hide 0.000000 0.900000 tu154b2/custom/anim/pax_door_2
 TRIS 12 12
 ANIM_end
 ANIM_begin
-ANIM_trans 0.000000 0.000000 0.000000 -0.665526 0.009131 -0.022640 0.000000 1.000000 sim/custom/other/eng_seat_move
+ANIM_trans 0.000000 0.000000 0.000000 -0.665526 0.009131 -0.022640 0.000000 1.000000 tu154m/custom/other/eng_seat_move
 ANIM_begin
 TRIS 24 12
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_trans 0.000000 0.000000 0.000000 -0.011430 0.004609 0.335976 0.000000 1.000000 sim/custom/other/navi_seat_move
+ANIM_trans 0.000000 0.000000 0.000000 -0.011430 0.004609 0.335976 0.000000 1.000000 tu154m/custom/other/navi_seat_move
 ANIM_begin
 TRIS 36 12
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_trans 0.000000 0.000000 0.000000 -0.293854 0.004031 -0.010000 0.000000 1.000000 sim/custom/other/radio_seat_move
+ANIM_trans 0.000000 0.000000 0.000000 -0.293854 0.004031 -0.010000 0.000000 1.000000 tu154m/custom/other/radio_seat_move
 ANIM_begin
 TRIS 48 12
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_trans_begin sim/custom/other/left_seat_move
+ANIM_trans_begin tu154m/custom/other/left_seat_move
 ANIM_trans_key 0.000000 0.000000 0.000000 0.000000
 ANIM_trans_key 0.200000 0.000290 0.000198 0.208098
 ANIM_trans_key 0.400000 -0.006607 0.000198 0.266493
@@ -113,24 +113,24 @@ ANIM_trans_key 0.550000 -0.021012 0.000198 0.316298
 ANIM_trans_key 0.700000 -0.047699 0.000198 0.376295
 ANIM_trans_key 1.000000 -0.082001 0.000198 0.434096
 ANIM_trans_end
-ANIM_trans 0.000000 0.000000 0.000000 -0.011430 0.004609 0.335976 0.000000 1.000000 sim/custom/other/left_seat_pos
+ANIM_trans 0.000000 0.000000 0.000000 -0.011430 0.004609 0.335976 0.000000 1.000000 tu154m/custom/other/left_seat_pos
 ANIM_begin
 TRIS 60 12
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_trans_begin sim/custom/other/right_seat_move
+ANIM_trans_begin tu154m/custom/other/right_seat_move
 ANIM_trans_key 0.000000 0.000000 0.000000 0.000000
 ANIM_trans_key 0.500000 -0.000290 0.000198 0.208098
 ANIM_trans_key 1.000000 0.006607 0.000198 0.266493
 ANIM_trans_end
-ANIM_trans 0.000000 0.000000 0.000000 -0.011430 0.004609 0.335976 0.000000 1.000000 sim/custom/other/right_seat_pos
+ANIM_trans 0.000000 0.000000 0.000000 -0.011430 0.004609 0.335976 0.000000 1.000000 tu154m/custom/other/right_seat_pos
 ANIM_begin
 TRIS 72 12
 ANIM_end
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_trans 0.000000 0.000000 0.000000 0.250000 0.000000 0.000000 0.000000 1.000000 sim/custom/eng_table_move
+ANIM_trans 0.000000 0.000000 0.000000 0.250000 0.000000 0.000000 0.000000 1.000000 tu154m/custom/eng_table_move
 TRIS 84 6
 ANIM_end

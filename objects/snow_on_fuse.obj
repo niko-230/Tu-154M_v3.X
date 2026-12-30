@@ -1081,9 +1081,9 @@ IDX 814
 IDX 806
 IDX 808
 ANIM_begin
-ANIM_hide -1.000000 10.000000 sim/custom/t154gnd/snow_fuse
+ANIM_hide -1.000000 10.000000 tu154m/custom/t154gnd/snow_fuse
 ANIM_begin
-ANIM_show 0.780000 10.000000 sim/custom/t154gnd/snow_fuse
+ANIM_show 0.780000 10.000000 tu154m/custom/t154gnd/snow_fuse
 ATTR_shiny_rat 0.700000
 TRIS 0 174
 ATTR_no_cull
@@ -1140,7 +1140,7 @@ ANIM_end
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_show 0.340000 10.000000 sim/custom/t154gnd/snow_fuse
+ANIM_show 0.340000 10.000000 tu154m/custom/t154gnd/snow_fuse
 ATTR_cull
 TRIS 879 366
 ATTR_no_cull
@@ -1197,7 +1197,7 @@ ANIM_end
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_show 0.050000 10.000000 sim/custom/t154gnd/snow_fuse
+ANIM_show 0.050000 10.000000 tu154m/custom/t154gnd/snow_fuse
 ATTR_cull
 TRIS 1707 174
 ATTR_no_cull

@@ -133,31 +133,41 @@ sim/lights/landing_lights_off                      Landing lights off.
 
 --]]
 
+-- landing lights up / down with extending, moved from xtlua T154.systems (2026-12-23), same names.
+-- The lamps extend (or retract, when switched to off) one second after the key is released
+defineProperty("frame_time", globalPropertyf("tu154b2/custom/time/frame_time"))
+local lights_extend = 0
+local lights_wait = 0
+local lights_pending = false
 
+local function landing_lights_command(name, description, step)
+	registerCommandHandler(createCommand(name, description), 0, function(phase)
+		local left, right = get(landing_mode_set_L), get(landing_mode_set_R)
+		if phase == 0 then
+			if left * step < 1 and right * step < 1 then
+				set(landing_mode_set_L, left + step)
+				set(landing_mode_set_R, right + step)
+			end
+		elseif phase == 2 then
+			if left * step > 0 and right * step > 0 then
+				lights_extend, lights_wait, lights_pending = 1, 1, true
+			elseif left == 0 and right == 0 then
+				lights_extend, lights_wait, lights_pending = 0, 1, true
+			end
+		end
+		return 0
+	end)
+end
+landing_lights_command("t154/lights_up", "T154 Lights up", 1)
+landing_lights_command("t154/lights_down", "T154 Lights down", -1)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+function update()
+	if lights_pending then
+		lights_wait = lights_wait - get(frame_time)
+		if lights_wait < 0.1 then
+			set(landing_ext_set_L, lights_extend)
+			set(landing_ext_set_R, lights_extend)
+			lights_pending = false
+		end
+	end
+end

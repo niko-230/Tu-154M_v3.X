@@ -4907,7 +4907,7 @@ ANIM_begin
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_hide 1.000000 1.000000 sim/custom/t154_efb/enabled
+ANIM_hide 1.000000 1.000000 tu154m/custom/t154_efb/enabled
 TRIS 0 981
 ANIM_end
 ANIM_begin
@@ -4942,12 +4942,12 @@ ANIM_rotate_key 1.000000 -0.000000
 ANIM_rotate_end
 ANIM_trans 0.802567 1.492600 21.641899 0.802567 1.492600 21.641899 0.000000 0.000000 none
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/t154_efb/enabled
+ANIM_hide 0.000000 0.000000 tu154m/custom/t154_efb/enabled
 TRIS 981 8634
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/t154_efb/cable_connect
+ANIM_hide 0.000000 0.000000 tu154m/custom/t154_efb/cable_connect
 ANIM_trans_begin tu154b2/custom/anim/cockpit_window_left
 ANIM_trans_key 0.000000 0.000000 0.000000 0.000000
 ANIM_trans_key 0.200000 0.000000 0.000000 0.000000
@@ -4979,7 +4979,7 @@ ANIM_rotate_key 1.000000 -0.000000
 ANIM_rotate_end
 ANIM_trans 0.802567 1.492600 21.641899 0.802567 1.492600 21.641899 0.000000 0.000000 none
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/t154_efb/enabled
+ANIM_hide 0.000000 0.000000 tu154m/custom/t154_efb/enabled
 TRIS 9615 1848
 ANIM_end
 ANIM_end

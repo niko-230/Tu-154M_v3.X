@@ -26465,7 +26465,7 @@ ATTR_shiny_rat 0.500000
 TRIS 0 3744
 # hard intake caps - hidden when CIVIL ground equipment is selected
 ANIM_begin
-ANIM_hide -0.500000 0.500000 sim/custom/t154cfg/hide_civ
+ANIM_hide -0.500000 0.500000 tu154m/custom/t154cfg/hide_civ
 TRIS 3744 1344
 ATTR_reset
 TRIS 5088 7584
@@ -26473,7 +26473,7 @@ ANIM_end
 ATTR_reset
 # soft intake caps (engines 1, 3, 2) + numbers "1", "2", "3" (red) - only with CIVIL ground equipment
 ANIM_begin
-ANIM_hide 0.500000 1.500000 sim/custom/t154cfg/hide_civ
+ANIM_hide 0.500000 1.500000 tu154m/custom/t154cfg/hide_civ
 TRIS 28476 45000
 ATTR_poly_os 2.000000
 TRIS 73476 8712

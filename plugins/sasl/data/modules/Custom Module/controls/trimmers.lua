@@ -123,6 +123,24 @@ local function inn_balance (src_x, src_z, x, z , cam_hdg)
 	return ch_L, ch_R
 end
 
+-- 2026-12-23: АЗС of the emergency elevator trim, moved here from xtlua (T154.zmisc), same behaviour:
+-- off = the emergency switch does not move the trim; on = after the emergency switch was used, the trim stays where it was left.
+local emerg_trim_azs = globalPropertyf("tu154m/custom/switchers/emerg_trimm_azs")
+local trim_hold = 0
+local emerg_trim_used = false
+
+local function emergency_trim_breaker()
+	local switch = get(emerg_elev_trimm)
+	if get(emerg_trim_azs) < 1 then
+		if switch == 0 then trim_hold = get(int_pitch_trim) else set(int_pitch_trim, trim_hold) end
+		emerg_trim_used = false
+	else
+		if not emerg_trim_used or switch ~= 0 then trim_hold = get(int_pitch_trim) end
+		if switch ~= 0 then emerg_trim_used = true
+		elseif emerg_trim_used then set(int_pitch_trim, trim_hold) end
+	end
+end
+
 function update()
 	local MASTER = get(ismaster) ~= 1
 	
@@ -290,7 +308,7 @@ end
 	
 	trimm_yaw_last = yaw_trim_pos
 
-
+	emergency_trim_breaker()
 end
 
 

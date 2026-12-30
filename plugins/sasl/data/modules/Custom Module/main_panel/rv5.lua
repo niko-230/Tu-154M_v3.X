@@ -35,6 +35,10 @@ defineProperty("rv_сс", globalPropertyf("tu154b2/custom/elec/rv5_left_cc"))  -
 defineProperty("kontur_90th", globalPropertyi("sim/custom/b2/kontur_90th"))
 defineProperty("ismaster", globalPropertyf("scp/api/ismaster")) -- Master. 0 = plugin not found, 1 = slave 2 = master
 
+-- 2026-12-23: the lamp knob of cockpit v2 dims the ОПАСНАЯ ВЫСОТА lamp (as in B). Cockpit v1 has another indicator, without dimming.
+defineProperty("light_lim", globalPropertyf("sim/custom/b2/rv5_1_lit_lim"))
+local cockpit_v1 = globalPropertyi("tu154b2/custom/b2/kontur_on") -- 1 = cockpit v1, 0 = cockpit v2
+
 -- defineProperty("db1", globalPropertyf("tu154b2/custom/controlls/debug1"))
 -- defineProperty("db2", globalPropertyf("tu154b2/custom/controlls/debug2"))
 -- defineProperty("db3", globalPropertyf("tu154b2/custom/controlls/debug3"))
@@ -151,7 +155,9 @@ function update()
 	local lamp_coef = math.max((get(bus27_volt) - 10) / 18.5, 0)
 	-- set results
 	if get(ismaster)~=1 then
-		set(rv_lamp, lamp_lit * lamp_coef)
+		-- never quite 0 while lit: the crew voice calls the decision height by this lamp
+		local lamp_max = get(cockpit_v1) == 1 and 1 or math.max(get(light_lim), 0.01)
+		set(rv_lamp, math.min(lamp_lit, lamp_max) * lamp_coef)
 		set(rv5_dh_signal, lamp_lit)
 		set(rv_angle, alt_angle_act)
 		set(rv5_alt, alt)

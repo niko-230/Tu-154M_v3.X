@@ -17218,14 +17218,14 @@ ANIM_end
 ANIM_begin
 # 2026-12-01 (user): СТАБ (0 = ОТКЛ down, 1 = СТАБ up) toggle animated (up = toward upper label, down = toward lower label)
 ANIM_trans -0.202705 -1.591066 -21.614471 -0.202705 -1.591066 -21.614471 0 0 none
-ANIM_rotate 1.000000 0.000448 -0.001073 22.000000 -22.000000 0.000000 1.000000 sim/custom/switchers/ovhd/groza_2
+ANIM_rotate 1.000000 0.000448 -0.001073 22.000000 -22.000000 0.000000 1.000000 tu154m/custom/switchers/ovhd/groza_2
 ANIM_trans 0.202705 1.591066 21.614471 0.202705 1.591066 21.614471 0 0 none
 TRIS	660 168
 ANIM_end
 ANIM_begin
 # 2026-12-01 (user): ПРД (0 = I up, 1 = II down) toggle animated (up = toward upper label, down = toward lower label)
 ANIM_trans -0.202705 -1.591066 -21.614471 -0.202705 -1.591066 -21.614471 0 0 none
-ANIM_rotate 1.000000 0.000448 -0.001073 -22.000000 22.000000 0.000000 1.000000 sim/custom/switchers/ovhd/groza_1
+ANIM_rotate 1.000000 0.000448 -0.001073 -22.000000 22.000000 0.000000 1.000000 tu154m/custom/switchers/ovhd/groza_1
 ANIM_trans 0.202705 1.591066 21.614471 0.202705 1.591066 21.614471 0 0 none
 TRIS	828 168
 ANIM_end
@@ -17435,7 +17435,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/t154/ppn13_lamp28
+ATTR_light_level 0.000000 1.000000 tu154m/custom/t154/ppn13_lamp28
 ATTR_shiny_rat 0.100000
 ATTR_solid_camera
 TRIS	4161	39
@@ -17452,7 +17452,7 @@ ATTR_shiny_rat 0.100000
 ATTR_solid_camera
 ANIM_begin
 ANIM_trans 0.846415 -1.147040 -19.833696 0.846415 -1.147040 -19.833696 0.000000 0.000000 none
-ANIM_rotate_begin 0.000000 0.000000 1.000000 sim/custom/t154/ppn13_cap_anim
+ANIM_rotate_begin 0.000000 0.000000 1.000000 tu154m/custom/t154/ppn13_cap_anim
 ANIM_rotate_key 0.000000 0.000000
 ANIM_rotate_key 0.750000 0.000000
 ANIM_rotate_key 1.000000 140.000000
@@ -17482,9 +17482,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/apu/pta6_fail_new
 ATTR_hard
-TRIS	11193	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17494,9 +17492,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/apu/start_apu_new
 ATTR_hard
-TRIS	11211	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17506,9 +17502,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/apu/high_rpm_new
 ATTR_hard
-TRIS	11229	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17518,9 +17512,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/apu/high_temp_new
 ATTR_hard
-TRIS	11247	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17530,9 +17522,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng1_vna33_new
 ATTR_hard
-TRIS	11265	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17542,9 +17532,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng1_fuel_p_new
 ATTR_hard
-TRIS	11283	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17554,9 +17542,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng1_chips_new
 ATTR_hard
-TRIS	11301	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17566,9 +17552,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng1_dangerous_vibro_new
 ATTR_hard
-TRIS	11319	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17578,9 +17562,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng1_high_vibro_new
 ATTR_hard
-TRIS	11337	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17590,9 +17572,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng2_dangerous_vibro_new
 ATTR_hard
-TRIS	11355	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17602,9 +17582,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng2_high_vibro_new
 ATTR_hard
-TRIS	11373	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17614,9 +17592,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng2_chips_new
 ATTR_hard
-TRIS	11391	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17626,9 +17602,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng2_vna33_new
 ATTR_hard
-TRIS	11409	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17638,9 +17612,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng3_dangerous_vibro_new
 ATTR_hard
-TRIS	11427	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17650,9 +17622,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng3_high_vibro_new
 ATTR_hard
-TRIS	11445	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17662,9 +17632,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng3_chips_new
 ATTR_hard
-TRIS	11463	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17674,9 +17642,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng3_fuel_p_new
 ATTR_hard
-TRIS	11481	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17686,9 +17652,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng3_vna33_new
 ATTR_hard
-TRIS	11499	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17698,9 +17662,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/fire/smoke_1_new
 ATTR_hard
-TRIS	11517	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17710,9 +17672,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/fire/smoke_2_new
 ATTR_hard
-TRIS	11535	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17722,9 +17682,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/engines/eng2_fuel_p_new
 ATTR_hard
-TRIS	11553	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17866,9 +17824,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_front_pax_door_new
 ATTR_hard
-TRIS	15213	36
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17878,9 +17834,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/cargo_front_door_new
 ATTR_hard
-TRIS	15249	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17890,9 +17844,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/cargo_back_door_new
 ATTR_hard
-TRIS	15267	18
 ATTR_light_level_reset
 ATTR_reset
 ATTR_cull
@@ -17902,9 +17854,7 @@ ATTR_manip_none
 ATTR_no_solid_camera
 ATTR_poly_os 0
 ATTR_draw_enable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/water_level_12_new
 ATTR_hard
-TRIS	15285	18
 # --- Kurs pieces moved out of the engineer face spots 2026-12-21
 ATTR_light_level_reset
 ATTR_reset

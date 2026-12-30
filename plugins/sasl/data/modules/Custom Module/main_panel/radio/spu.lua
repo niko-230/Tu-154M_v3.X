@@ -96,6 +96,26 @@ local noise=loadSample(moduleDirectory .. '/Custom Sounds/noise.wav')
 playSample(noise,true)
 setSampleGain(noise,0)
 
+-- 2026-12-23: listening to the other radio, moved here from xtlua (T154.zmisc)
+local listen_on = globalPropertyf("tu154m/custom/radio/spu2_on")
+local listen_source = globalPropertyf("tu154m/custom/radio/hear_spu2")
+local captain_source = globalPropertyi("tu154b2/custom/switchers/spu_1_source")
+
+local function listen_other_radio()
+	local source = get(captain_source)
+	if get(listen_on) > 0 then
+		if source == 1 then
+			set(audio_selection_com1, 1)
+			set(listen_source, 0)
+		else
+			set(audio_selection_com2, 1)
+			set(listen_source, 1)
+		end
+	else
+		set(listen_source, source)
+	end
+end
+
 local mode_last = get(spu_source)
 function update()
 
@@ -293,6 +313,8 @@ function update()
 	if morse_dt and not isSamplePlaying(morse_dot) then
 		playSample(morse_dot,false)
 	end
+
+	listen_other_radio()
 end
 
 

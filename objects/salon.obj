@@ -257024,7 +257024,7 @@ ANIM_hide 1.000000 1.000000 sim/graphics/misc/white_flashlight_on
 TRIS 348 180
 ANIM_end
 ANIM_begin
-ANIM_hide 1.000000 1.100000 sim/custom/optimize
+ANIM_hide 1.000000 1.100000 tu154m/custom/optimize
 ATTR_reset
 TRIS 528 60
 ATTR_shiny_rat 0.200000
@@ -257075,7 +257075,7 @@ ATTR_cull
 TRIS 514161 42
 ANIM_end
 ANIM_begin
-ANIM_hide 0.000000 0.100000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.100000 tu154m/custom/b2/kontur_90th
 TRIS 514203 10296
 ANIM_end
 ANIM_begin

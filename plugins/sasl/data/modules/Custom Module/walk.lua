@@ -1,272 +1,264 @@
---[[require("bit")
+-- Walking through the plane and around it, and moving the view to a crew seat.
+-- 2026-12-24: moved here from xtlua (T154.zwalk, both parts), same values and behaviour
+-- (the old content of this file, a separate WalkAround add-on, was not used by the plane).
+-- Switched on with "Walking" in the ground service panel or on the tablet.
 
-local band = bit.band
+defineProperty("frame_time", globalPropertyf("tu154b2/custom/time/frame_time")) -- 0 in pause
 
-local view_id = 0
+local CAMERA = "tu154m/custom/t154_camera/"
+local enable_walk = globalPropertyf(CAMERA .. "enable_walk") -- 1 = walking is allowed
+local walk = globalPropertyf(CAMERA .. "walk")               -- 1 = walking now
+local walk_spd = globalPropertyf(CAMERA .. "walk_spd")       -- 1 = a walking key is held
+local in_plane = globalPropertyf(CAMERA .. "in_plane")       -- 1 = in the plane or on its stairs, 0 = on the ground
 
-local CAMERA_STATUS_TRANSISION_IN_PROGRESS = 16 -- bit 5 indicates that a transition is in progress
-local CAMERA_STATUS_CONTROL_PANEL_OPEN = 8 -- Bit 4 indicates that the control panel is open
-local AIRPORT_CAMERA = 4		-- Bit 3 of the camera status indicates it is an airport camera
-local CAMERA_SELECTED = 2		-- Bit 2 indicates the camera is selected
-local CAMERA_PRESENT = 1		-- Bit 1 indicates camera is present
-local CAMERA_PRESENT_AND_SELECTED = CAMERA_SELECTED + CAMERA_PRESENT
+local head_x = globalPropertyf("sim/graphics/view/pilots_head_x")
+local head_y = globalPropertyf("sim/graphics/view/pilots_head_y")
+local head_z = globalPropertyf("sim/graphics/view/pilots_head_z")
+local head_psi = globalPropertyf("sim/graphics/view/pilots_head_psi")
+local head_the = globalPropertyf("sim/graphics/view/pilots_head_the")
+local external_view = globalPropertyi("sim/graphics/view/view_is_external")
+local startup_running = globalPropertyi("sim/operation/prefs/startup_running")
+local flight_time = globalPropertyf("sim/time/total_flight_time_sec")
+local oil_qty_cap = globalPropertyf("tu154m/custom/gauges/eng/oil_qty_cap")
 
-local CAMERA_X = globalPropertyf("SRS/X-Camera/integration/effect_script_x_offset")
-local CAMERA_Y = globalPropertyf("SRS/X-Camera/integration/effect_script_y_offset")
-local CAMERA_Z = globalPropertyf("SRS/X-Camera/integration/effect_script_z_offset")
-local CAMERA_ROLL = globalPropertyf("SRS/X-Camera/integration/effect_script_roll_offset")
-local CAMERA_HEADING = globalPropertyf("SRS/X-Camera/integration/effect_script_heading_offset")
-local CAMERA_PITCH = globalPropertyf("SRS/X-Camera/integration/effect_script_pitch_offset")
-local CAMERA_STATUS = globalPropertyf("SRS/X-Camera/integration/effect_script_id")
+local OFFSET_Z = 1.62 -- the numbers for z below were measured before the plane's centre was moved by this much
 
-local GLOBAL_STATUS = globalPropertyf("SRS/X-Camera/integration/overall_status")]]
+---------------------------------------------------------------------------------------------------
+-- crew seats: a click on a seat moves the view there
+---------------------------------------------------------------------------------------------------
+local OTHER = "tu154m/custom/other/"
+local left_seat_pos, right_seat_pos = globalPropertyf(OTHER .. "left_seat_pos"), globalPropertyf(OTHER .. "right_seat_pos")
+local left_seat_move, right_seat_move = globalPropertyf(OTHER .. "left_seat_move"), globalPropertyf(OTHER .. "right_seat_move")
+local eng_seat_move, navi_seat_move, radio_seat_move = globalPropertyf(OTHER .. "eng_seat_move"), globalPropertyf(OTHER .. "navi_seat_move"), globalPropertyf(OTHER .. "radio_seat_move")
 
---[[
-	WalkAround plugin for Xplane-12
-	Version 2.3 29/01/2023
-	CopyRight by Raoul Origa
-]]
-
-cameraHeading = 0.0
-cameraPitch = 0.0
-cameraDistance = 200.0
-cameraAdvance = 0.2
-
-local walkSpeed = 5
---local walkDirection = heading
-local forward = 0.1
-local forwardX = 0.1
-local forwardZ = 0.1
-local back = 0.1
-local left = 0.1
-local right = 0.1
-
-local tmp = 0
-
-local black	    = {0, 0, 0, 1}
-local cyan	    = {0, 1, 1, 1}
-local magenta	= {1, 0, 1, 1}
-local yellow	= {1, 1, 0, 1}
-local red       = {1, 0, 0, 1}
-local white     = {1, 1, 1, 1}
-
-local fnt = loadFont('basic_font.fnt')
-local enabled = "Start Walking"
-
-local cameraShake = "Disable"
-
-function draw()
-	drawRectangle ( -35, 19, 250, 35, white)
-	drawRectangle ( -95, -30, 370, 40, white)
-	drawRectangle ( -100, 90, 390, 200, white)
-	drawText(fnt, 90, 25, enabled, 30, false, false, 0, black)
-	drawText(fnt, 90, -10, "Follow me on my youtube chanel", 15, false, false, 0, black)
-	drawText(fnt, 90, -25, "https://www.youtube.com/@plane.spotting", 15, false, false, 0, black)
-	drawText(fnt, 100, 320, "WalkAround", 50, false, false, 0, white)
-	drawText(fnt, 85, 260, "Description", 20, false, false, 0, red)
-	drawText(fnt, 95, 230, "W, S, A, D is for movement", 20, false, false, 0, black)
-	drawText(fnt, 27, 200, "F is for crouch", 20, false, false, 0, black)
-	drawText(fnt, 80, 170, "Esc for disable the walk", 20, false, false, 0, black)
-	drawText(fnt, 93, 140, "For start click start walk", 20, false, false, 0, black)
-	drawText(fnt, 300, -75, "Version: 2.3.2", 10, false, false, 0, white)
-	drawText(fnt, 300, -90, "29/01/2023", 10, false, false, 0, white)
-	drawText(fnt, -100, -90, "by Raoul Origa", 10, false, false, 0, white)
-end
-local test = get("sim/flightmodel/parts/tire_y_no_deflection")
-
---local p_mtrs = 
-
-local elevation
-
---local elevation = get(globalPropertyf("sim/graphics/view/view_elevation_agl_mtrs"))
-local cabinHeight = get(globalPropertyf("sim/aircraft/view/acf_door_y"))
-local currentHeight = 0
-local initialPilotHeight = get(globalPropertyf("sim/graphics/view/pilots_head_y"))
-local statusHeight = 1
-
-local maxHeight = 1.75
-local minHeight = 0.7
-local middleHeight = (maxHeight + minHeight) / 2
-
-local walk = 0
-
-local iswalking = false
-
-local path = ""
-local xCamera = findPluginByPath (path)
-
-walkSound = loadSample("Sounds/WalkSound.wav")
-
-if isProperty(globalPropertyf("sim/graphics/view/view_elevation_agl_mtrs")) then
-	logDebug("metri")
-	elevation = get(globalPropertyf("sim/graphics/view/view_elevation_agl_mtrs"))
-else
-	logDebug("piedi")
-	elevation = get(globalPropertyf("sim/flightmodel/position/y_agl")) * 0.3048 + maxHeight
-end
-
-local switch = {
-	[1] = function()    -- for case 1
-		currentHeight = (initialPilotHeight - elevation) + maxHeight
-		statusHeight = statusHeight + 1
-	end,
-	[2] = function()    -- for case 2
-		currentHeight = (initialPilotHeight - elevation) + middleHeight
-		statusHeight = statusHeight + 1
-	end,
-	[3] = function()    -- for case 3
-		currentHeight = (initialPilotHeight - elevation) +  minHeight
-		statusHeight = 1
-	end
+-- in this order: the last one clicked wins
+local seats = {
+	{ button = globalPropertyf(CAMERA .. "kvs_pos"), y = 0.426766, psi = 1, the = 0.000004, place = function()
+		if get(left_seat_move) > 0 then return -0.564752, -20.544615 end
+		return -0.486062, -20.838146 + 0.242563 * get(left_seat_pos)
+	end },
+	{ button = globalPropertyf(CAMERA .. "2p_pos"), y = 0.426766, psi = 1, the = 0.000004, place = function()
+		if get(right_seat_move) > 0 then return 0.519656, -20.624556 end
+		return 0.506074, -20.838146 + 0.242563 * get(right_seat_pos)
+	end },
+	{ button = globalPropertyf(CAMERA .. "shtur_pos"), y = 0.426766, psi = 1, the = 0.000004, place = function()
+		return 0.012037, -20.309763 + 0.242563 * get(navi_seat_move)
+	end },
+	{ button = globalPropertyf(CAMERA .. "rad_pos"), y = 0.487224, psi = 40, the = -1.166672, place = function()
+		return -0.983106 + 0.242563 * get(radio_seat_move), -19.899605
+	end },
+	{ button = globalPropertyf(CAMERA .. "eng_pos"), y = 0.403167, psi = 90, the = -3.666672, place = function()
+		return 0.333085 - 0.5 * get(eng_seat_move), -19.620485
+	end },
 }
+local seat = nil -- the seat the view is moving to
+local just_loaded = true
 
-switch[statusHeight]()
+local function move_to_seat(passed)
+	-- loaded cold and dark: start outside, next to the front door
+	if just_loaded and get(startup_running) < 1 and get(flight_time) > 1 then
+		just_loaded = false
+		set(head_x, -6.661125)
+		set(head_y, 0.87)
+		set(head_z, -17.455349 - OFFSET_Z)
+		set(head_psi, 90)
+		set(in_plane, 0)
+		set(walk, 1)
+	end
 
-function update()
-	if iswalking == true and settings.sound == true then
-		if not isSamplePlaying(walkSound) then playSample(walkSound) end
+	for _, s in ipairs(seats) do
+		if get(s.button) > 0 then
+			seat = s
+			set(walk, 0)
+		end
+	end
+	if not seat then return end
+
+	local x, z = seat.place()
+	local left = 0 -- how far it still is
+	local function glide(property, target, weight)
+		local now = get(property)
+		left = left + math.abs((target - now) * weight)
+		set(property, now + (target - now) * passed * 5)
+	end
+	glide(head_x, x, 1)
+	glide(head_y, seat.y, 1)
+	glide(head_z, z - OFFSET_Z, 1)
+	glide(head_psi, seat.psi, 0.1)
+	glide(head_the, seat.the, 0.1)
+	if left < 0.4 then seat = nil end
+end
+
+---------------------------------------------------------------------------------------------------
+-- walking
+---------------------------------------------------------------------------------------------------
+local STANDING, SEATED, GROUND = 0.87, 0.44045, -2.286266 -- height of the eyes
+local OUTSIDE_DOOR = -2.2 -- x of the door sill
+
+-- stairs and ladders, the first one that is there counts:
+-- out = value when it stands at the door, slope = how steep, bottom = x of its lower end, up = x where one can step on it
+local GND = "tu154m/custom/t154gnd/"
+local doors = {
+	{ from = -18.3, to = -17, z1 = -17.8, z2 = -17.3, side1 = -17.7, side2 = -17.4, door = globalPropertyf("tu154b2/custom/anim/pax_door_1"),
+		ladders = {
+			{ is = globalPropertyf("tu154b2/custom/anim/ladder_1"), out = 0, slope = 0.4, bottom = -10.13, up = { -10.13, -8.4 } },
+			{ is = globalPropertyf(GND .. "ladd1"), out = 0, slope = 0.8, bottom = -7.13, up = { -7.13, -6.4 } },
+			{ is = globalPropertyf(GND .. "stremya1"), out = 20, slope = 3, bottom = -3.13, up = { -3.13, -2.4 } },
+		} },
+	{ from = -7, to = -6.3, z1 = -7, z2 = -6.3, side1 = -6.75, side2 = -6.5, door = globalPropertyf("tu154b2/custom/anim/pax_door_2"),
+		ladders = {
+			{ is = globalPropertyf("tu154b2/custom/anim/ladder_2"), out = 0, slope = 0.4, bottom = -10.13, up = { -10.13, -8.4 } },
+			{ is = globalPropertyf(GND .. "ladd2"), out = 0, slope = 0.8, bottom = -7.13, up = { -7.13, -6.4 } },
+			{ is = globalPropertyf(GND .. "stremya2"), out = 20, slope = 3, bottom = -3.13, up = { -3.13, -2.4 }, side1 = -6.7 },
+			-- 2026-12-24: was compared with 0 (= away), so one could not walk down the automatic ladder
+			{ is = globalPropertyf(GND .. "autoladd"), out = 20, slope = 1.3, bottom = -5, up = { -4.8, -4.5 } },
+		} },
+}
+local function ladder_at(d)
+	for _, l in ipairs(d.ladders) do
+		if get(l.is) == l.out then return l end
+	end
+end
+
+local walk_counter = 0
+local height = 0 -- where the eyes should be
+
+local function start_walking(passed)
+	local y, z, psi = get(head_y), get(head_z), get(head_psi)
+	local backwards = psi > 150 and psi < 210
+	local walking = get(walk) > 0
+	if not walking and (z > -19.1 or z > -19.176 and backwards) or y > 0.81 and backwards then
+		walk_counter = walk_counter + 2 * passed
 	else
-		stopSample(walkSound)
+		walk_counter = 0
 	end
+	if walking then return end
 
-	print("mtrs:" .. get(globalPropertyf("sim/graphics/view/view_elevation_agl_mtrs")))
-	print("agl:" .. get(globalPropertyf("sim/flightmodel/position/y_agl")) * 0.3048 + maxHeight)
+	z = z + OFFSET_Z
+	if z > -19.1 and walk_counter > 1 or y > 0.81 and walk_counter > 3 or z > -19.496889 and backwards and walk_counter > 1 then
+		if get(walk_spd) > 0 then set(walk, 1) end
+		set(in_plane, math.abs(get(head_x)) < 1.78 and 1 or 0)
+	end
 end
 
-local function process_key(char, vkey, shift, ctrl, alt, event)
-	if event == KB_DOWN_EVENT then
-		if char == SASL_KEY_ESCAPE or char == SASL_KEY_RETURN then
-			enabled = "Start Walking"
-			return true
-		end
-		
-		local acf_peY = globalPropertyf("sim/graphics/view/pilots_head_y")
-
-		if vkey == SASL_VK_F then
-			local f = switch[statusHeight]
-			if f then
-				f()
+local function on_the_ground()
+	local x, z = get(head_x), get(head_z) + OFFSET_Z
+	if get(oil_qty_cap) > 0 and x > -1.75 and x < -0.9 and z > 11.5 and z < 12.406537 then
+		height = -1.63866 -- at the oil hatch
+	elseif math.abs(x) < 1 and z > -25 and z < 12 then
+		height = -2.5 -- under the fuselage
+	else
+		height = GROUND
+	end
+	-- at the lower end of any stairs or ladder: go up
+	for _, d in ipairs(doors) do
+		if z > d.z1 and z < d.z2 then
+			for _, l in ipairs(d.ladders) do
+				if get(l.is) == l.out and x > l.up[1] and x < l.up[2] then set(in_plane, 1) end
 			end
-			set(acf_peY, currentHeight)
 		end
 	end
-
-	if event == KB_UP_EVENT then
-		iswalking = false
-		walk = 0
-	end
-
-	if event == KB_HOLD_EVENT then
-		if vkey == SASL_VK_W then
-			--local inclination = globalPropertyf("sim/graphics/view/pilots_head_phi")
-			local acf_peX = globalPropertyf("sim/graphics/view/pilots_head_x")
-			local acf_peZ = globalPropertyf("sim/graphics/view/pilots_head_z")
-			local acf_peY = globalPropertyf("sim/graphics/view/pilots_head_y")
-			local heading = globalPropertyf("sim/graphics/view/pilots_head_psi")
-			local roll = globalPropertyf("sim/graphics/view/field_of_view_roll_deg")
-			local distance = .04
-
-			local x = get(acf_peX)
-			local z = get(acf_peZ)
-			local angle = math.rad( get(heading ) - 90 )
-			local sinX = x + distance * math.cos( angle )
-			local sinZ = z + distance * math.sin( angle )
-			set(acf_peZ, sinZ)
-			set(acf_peX, sinX)
-			--set(inclination, angle * math.cos(angle) * 2)
-			set(roll, 0)
-			iswalking = true
-			if settings.walk_movement == true then 
-				local sinWalk = math.sin(walk)
-				set(acf_peY, currentHeight + (sinWalk * .015))
-			end
-			walk = walk + .6
-		end
-
-		if vkey == SASL_VK_S then
-			--local inclination = globalPropertyf("sim/graphics/view/pilots_head_phi")
-			local acf_peX = globalPropertyf("sim/graphics/view/pilots_head_x")
-			local acf_peZ = globalPropertyf("sim/graphics/view/pilots_head_z")
-			local acf_peY = globalPropertyf("sim/graphics/view/pilots_head_y")
-			local heading = globalPropertyf("sim/graphics/view/pilots_head_psi")
-			local roll = globalPropertyf("sim/graphics/view/field_of_view_roll_deg")
-			local distance = .04
-
-			local x = get(acf_peX)
-			local z = get(acf_peZ)
-			local angle = math.rad( get(heading ) - 90 )
-			local sinX = x - distance * math.cos( angle )
-			local sinZ = z - distance * math.sin( angle )
-			set(acf_peZ, sinZ)
-			set(acf_peX, sinX)
-			--set(inclination, 0)
-			set(roll, 0)
-			iswalking = true
-			if settings.walk_movement == true then
-				local sinWalk = math.sin(walk)
-				set(acf_peY, currentHeight + (sinWalk * .03))
-			end
-			walk = walk + .6
-		end
-
-		if vkey == SASL_VK_D then
-			local inclination = globalPropertyf("sim/graphics/view/pilots_head_phi")
-			local acf_peX = globalPropertyf("sim/graphics/view/pilots_head_x")
-			local acf_peZ = globalPropertyf("sim/graphics/view/pilots_head_z")
-			local acf_peY = globalPropertyf("sim/graphics/view/pilots_head_y")
-			local heading = globalPropertyf("sim/graphics/view/pilots_head_psi")
-			local roll = globalPropertyf("sim/graphics/view/field_of_view_roll_deg")
-			local distance = .04
-
-			local x = get(acf_peX)
-			local z = get(acf_peZ)
-			local angle = math.rad( get(heading ) )
-			local sinX = x + distance * math.cos( angle )
-			local sinZ = z + distance * math.sin( angle )
-			set(acf_peZ, sinZ)
-			set(acf_peX, sinX)
-			set(inclination, 0)
-			set(roll, 0)
-			iswalking = true
-			if settings.walk_movement == true then
-				local sinWalk = math.sin(walk)
-				set(acf_peY, currentHeight + (sinWalk * .03))
-			end
-			walk = walk + .6
-		end
-
-		if vkey == SASL_VK_A then
-			--local inclination = globalPropertyf("sim/graphics/view/pilots_head_phi")
-			local acf_peX = globalPropertyf("sim/graphics/view/pilots_head_x")
-			local acf_peZ = globalPropertyf("sim/graphics/view/pilots_head_z")
-			local acf_peY = globalPropertyf("sim/graphics/view/pilots_head_y")
-			local heading = globalPropertyf("sim/graphics/view/pilots_head_psi")
-			local roll = globalPropertyf("sim/graphics/view/field_of_view_roll_deg")
-			local distance = .04
-
-			local x = get(acf_peX)
-			local z = get(acf_peZ)
-			local angle = math.rad( get(heading ) )
-			local sinX = x - distance * math.cos( angle )
-			local sinZ = z - distance * math.sin( angle )
-			set(acf_peZ, sinZ)
-			set(acf_peX, sinX)
-			--set(inclination, 0)
-			set(roll, 0)
-			iswalking = true
-			if settings.walk_movement == true then
-				local sinWalk = math.sin(walk)
-				set(acf_peY, currentHeight + (sinWalk * .03))
-			end
-			walk = walk + .6
-		end
-	end
-
-	return false
 end
 
-function onMouseDown(button)
-	enabled = "Stop Walking"
-	register_handler(process_key)
-	return true
+local function inside_the_plane()
+	local x, z = get(head_x), get(head_z) + OFFSET_Z
+	-- doors: between the handrails of the stairs, or not through the door at all
+	for _, d in ipairs(doors) do
+		if z > d.from and z < d.to then
+			local l = get(d.door) == 1 and ladder_at(d)
+			if l then
+				if x < OUTSIDE_DOOR then
+					if z > d.side2 then z = d.side2 elseif z < d.side1 then z = l.side1 or d.side1 end
+					set(head_z, z - OFFSET_Z)
+				end
+			elseif x < -0.88 then
+				x = -0.88
+				set(head_x, x)
+			end
+			break
+		end
+	end
+
+	local on_stairs
+	if x < OUTSIDE_DOOR then
+		for _, d in ipairs(doors) do
+			if z > d.z1 and z < d.z2 then on_stairs = d break end
+		end
+	end
+	if math.abs(x) > 0.45 and (z > -16.849638 and z < -8.625565 or z > -5.699145 and z < 7.215559) then
+		height = SEATED -- between the seats
+		set(walk_spd, 0)
+	elseif on_stairs then
+		local l = ladder_at(on_stairs)
+		if l then
+			height = STANDING - math.abs(x - OUTSIDE_DOOR) * l.slope
+			if height <= GROUND then
+				height = GROUND
+				if x < l.bottom then set(in_plane, 0) end
+			end
+		end
+	else
+		height = STANDING
+	end
+	if z < -20.2 then set(head_z, -20.2 - OFFSET_Z) end
+end
+
+local function walking(passed)
+	if get(external_view) > 0 then set(walk, 0) end
+	start_walking(passed)
+	if get(walk) ~= 1 then return end
+
+	if get(in_plane) == 0 then on_the_ground() end
+	if get(in_plane) == 1 then inside_the_plane() end
+
+	local y = get(head_y)
+	if math.abs(height - y) > 0.01 then
+		set(head_y, y + (height - y) * passed * 11)
+	else
+		set(head_y, height)
+	end
+end
+
+-- runs after the flight model, when X-Plane has already moved the view for this frame
+if sasl.registerFlightLoop and sasl.scheduleFlightLoop then
+	local AFTER_FLIGHT_MODEL = 1
+	sasl.scheduleFlightLoop(sasl.registerFlightLoop(AFTER_FLIGHT_MODEL, function()
+		if get(enable_walk) > 0 then
+			local passed = get(frame_time)
+			move_to_seat(passed)
+			walking(passed)
+		end
+		return -1 -- every frame
+	end), -1)
+end
+
+---------------------------------------------------------------------------------------------------
+-- keys. The handlers only listen: X-Plane still does its own part (return 1)
+---------------------------------------------------------------------------------------------------
+-- a view key ends the walking; if it started again while the key was held, the view is chosen once more
+local function view_key(name)
+	local command = sasl.findCommand("sim/view/" .. name)
+	if not command then return end
+	sasl.registerCommandHandler(command, 0, function(phase)
+		if phase == SASL_COMMAND_BEGIN then
+			set(walk, 0)
+			set(in_plane, 1)
+		elseif phase == SASL_COMMAND_END and get(enable_walk) > 0 and get(walk) > 0 then
+			sasl.commandOnce(command)
+		end
+		return 1
+	end)
+end
+for i = 0, 19 do view_key("quick_look_" .. i) end
+view_key("3d_cockpit")
+view_key("track_weapon")
+
+for _, name in ipairs({ "forward_fast", "backward_fast", "left_fast", "right_fast" }) do
+	local command = sasl.findCommand("sim/general/" .. name)
+	if command then
+		sasl.registerCommandHandler(command, 0, function(phase)
+			if get(enable_walk) > 0 then set(walk_spd, phase == SASL_COMMAND_END and 0 or 1) end
+			return 1
+		end)
+	end
 end

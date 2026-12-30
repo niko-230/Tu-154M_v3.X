@@ -48,8 +48,8 @@ scale_side_img = loadImage("taws_scale.png", 0, 255, 1000, 770)
 kont = globalPropertyi("tu154b2/custom/b2/kontur_on")
 kont_left = globalPropertyi("sim/custom/kontur/left_taws")
 kont_right = globalPropertyi("sim/custom/kontur/right_taws")
-rng_left = globalPropertyi("sim/cockpit2/EFIS/map_range")
-rng_right = globalPropertyi("sim/cockpit2/EFIS/map_range_copilot")
+rng_left = globalPropertyi("tu154m/custom/mfd/range_l") -- 2026-12-27: set in kontur.lua
+rng_right = globalPropertyi("tu154m/custom/mfd/range_r")
 slip = globalPropertyf("tu154b2/custom/nvu/diss_slip_angle")
 rp_fail = globalPropertyi("tu154b2/custom/taws/rppz_fail")
 rdy = globalPropertyi("tu154b2/custom/taws/disp_rdy")
@@ -128,7 +128,6 @@ local p_z_zne = get(pos_z)
 
 local LG = false
 
-local text_font = loadBitmapFont("taws_scr.fnt")
 
 local range_text = " 20"
 
@@ -162,6 +161,8 @@ function update()
 		if capt_side==0 then
 		   brightness = get(brt_handle_fo)
 		end
+		-- 2026-12-28 (user): same range as the rest of the Kontur picture (picture_light in kontur.lua): dim but visible at 0
+		brightness = 0.30 + 0.60 * math.max(0, math.min(1, brightness))
 	end
 	
 	local dist = get(rng_left)
@@ -455,21 +456,14 @@ components = {
 		visible = function()
 			return env_work
 		end,
-	},	
-		
-	
-	-- scales for side view
-	textureLit_alpha {
-		position = {0, 0, size[1], size[2]},
-		image = get(scale_side_img),
-		visible = function()
-			return screen_work
-		end,
-		alpha = function()
-			return brightness
-		end,
 	},
 
 }
 
-
+-- scales for side view, over the picture
+function draw()
+	if screen_work then
+		drawAll(components)
+		drawTexture(scale_side_img, 0, 0, size[1], size[2], {1, 1, 1, brightness})
+	end
+end

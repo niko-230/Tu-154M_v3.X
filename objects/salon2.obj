@@ -11170,9 +11170,9 @@ IDX 9212
 IDX 9209
 IDX 9211
 ANIM_begin
-ANIM_hide 1.000000 1.100000 sim/custom/optimize
+ANIM_hide 1.000000 1.100000 tu154m/custom/optimize
 ANIM_begin
-ANIM_hide 0.000000 0.100000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.100000 tu154m/custom/b2/kontur_90th
 ATTR_light_level 0.000000 1.000000 tu154b2/custom/lights/cabin_2d_light
 ATTR_hard 
 TRIS 0 318

@@ -939,6 +939,97 @@ end
 
 local sim_start_timer = 0
 
+-- soft blinking of 4 lamps (moved from xtlua T154.xsmooth_lights_blink, 2026-12-23).
+-- Counts real time, so it looks the same at any FPS (rhythm of the old script at 25 FPS).
+defineProperty("to_rudder_new", globalPropertyf("tu154m/custom/lights/to_rudder_new"))
+defineProperty("to_elevator_new", globalPropertyf("tu154m/custom/lights/to_elevator_new"))
+defineProperty("stab_work_new", globalPropertyf("tu154m/custom/lights/stab_work_new"))
+defineProperty("slats_extended_new", globalPropertyf("tu154m/custom/lights/slats_extended_new"))
+defineProperty("stab_deflection", globalPropertyf("sim/flightmodel2/controls/stabilizer_deflection_degrees"))
+
+local BLINK_PERIOD = 0.44 -- seconds, one full blink
+local BLINK_FROM, BLINK_TO = 0.08, 0.28 -- lit part of the blink
+local blink_slats = { source = slats_extended, out = slats_extended_new, brt = 0, time = 0 }
+local blink_stab = { source = stab_work, out = stab_work_new, brt = 0, time = 0 }
+local blink_rudder = { source = to_rudder, out = to_rudder_new, brt = 0, time = 0 }
+local blink_elevator = { source = to_elevator, out = to_elevator_new, brt = 0, time = 0 }
+local slats_slow = 0 -- slats and stabilizer position, followed slowly: the difference shows that they move
+local stab_slow = 0
+
+local function blink_lamp(lamp, moving)
+	local target = lamp.brt
+	if moving then
+		lamp.time = (lamp.time + passed) % BLINK_PERIOD
+	else
+		lamp.time = 0
+	end
+	if moving and get(lamp_test) < 1 then
+		if lamp.time >= BLINK_FROM and lamp.time < BLINK_TO then target = 1 else target = 0 end
+	else
+		local source = get(lamp.source)
+		if source == 0 then target = 0
+		elseif source * 1.1 > lamp.brt then target = math.max(lamp.brt, math.min(1, source * 1.1)) end
+	end
+	if target > lamp.brt then
+		lamp.brt = math.min(target, lamp.brt + 10 * passed)
+	else
+		lamp.brt = math.max(target, lamp.brt - 12 * passed)
+	end
+	set(lamp.out, lamp.brt)
+end
+
+local function blinking_lamps()
+	local power = get(bus27_volt_left) > 5 or get(bus27_volt_right) > 5
+	local slats_delta = get(slats) - slats_slow
+	local stab_delta = get(stab_deflection) - stab_slow
+	slats_slow = slats_slow + slats_delta * (1 - (1 - 0.015) ^ (passed * 25))
+	stab_slow = stab_slow + stab_delta * (1 - (1 - 0.035) ^ (passed * 25))
+	local forcer_rud = get(control_force_pos_rud)
+	local forcer_elev = get(control_force_pos)
+
+	blink_lamp(blink_slats, power and math.abs(slats_delta) > 0.04)
+	blink_lamp(blink_stab, power and math.abs(stab_delta) > 0.04)
+	blink_lamp(blink_rudder, power and forcer_rud > 0.01 and forcer_rud < 0.99)
+	blink_lamp(blink_elevator, power and forcer_elev > 0.01 and forcer_elev < 0.99)
+end
+
+-- 2026-12-23: cap of the hydraulic boosters, moved here from xtlua (T154.zmisc): pushed open when a booster is off
+local busters_cap_new = globalPropertyf("tu154m/custom/switchers/console/busters_cap_new")
+local cockpit_p_low = globalPropertyf("tu154b2/custom/lights/cockpit_p_low")
+
+local function open_busters_cap()
+	local cap = get(busters_cap_new)
+	if get(buster_on_1) * get(buster_on_2) * get(buster_on_3) < 1 then
+		if cap < 0.5 then cap = 0.5
+		else cap = math.min(cap + 0.5 * passed, 1) end
+		set(busters_cap_new, cap)
+	end
+	set(busters_cap, math.floor(cap))
+end
+
+-- lamp "low cabin pressure": the lamp test does not light it without 27 V (moved from T154.zmisc too; must run after kskv)
+local function cabin_pressure_lamp()
+	local left, right = get(bus27_volt_left), get(bus27_volt_right)
+	if (left <= 5 and right <= 5) or (right < 5 and get(lamp_test) > 0) then set(cockpit_p_low, 0) end
+end
+
+-- 2026-12-24: electric adjustment of the pedals, moved here from xtlua (T154.zmisc3)
+local PEDAL = "tu154m/custom/other/pedal_"
+local pedals = {
+	{ switch = globalPropertyf(PEDAL .. "left_sw"), position = globalPropertyf(PEDAL .. "left_pos"), bus36 = globalPropertyf("tu154b2/custom/elec/bus36_volt_left") },
+	{ switch = globalPropertyf(PEDAL .. "right_sw"), position = globalPropertyf(PEDAL .. "right_pos"), bus36 = globalPropertyf("tu154b2/custom/elec/bus36_volt_right") },
+}
+
+local function move_pedals()
+	for _, p in ipairs(pedals) do
+		local switch, position = get(p.switch), get(p.position)
+		if get(p.bus36) > 5 then
+			if switch > 0 then set(p.position, position < 1 and position + 0.05 * passed or 1)
+			elseif switch < 0 then set(p.position, position > 0 and position - 0.05 * passed or 0) end
+		end
+	end
+end
+
 function update()
 	passed = get(frame_time)
 	sim_start_timer = sim_start_timer + passed
@@ -952,6 +1043,10 @@ function update()
 	
 	gauges()
 	lamps()
+	blinking_lamps()
+	open_busters_cap()
+	cabin_pressure_lamp()
+	move_pedals()
 
 end
 

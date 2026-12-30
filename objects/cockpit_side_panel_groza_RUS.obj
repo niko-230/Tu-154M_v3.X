@@ -10416,7 +10416,7 @@ ANIM_end
 # 2026-12-06 (user): SO-72M carrying box = user's reshaped box (Blender export box10.obj, user's final coordinates), Groza box paint, cockpit v1 + v2
 # (old B-donor box geometry left unused in the pool)
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 ATTR_cull
 ATTR_light_level_reset
 TRIS 9243 54

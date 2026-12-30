@@ -420,6 +420,259 @@ end
 
 
 
+-- ===== ladders at the front doors, anti-icing treatment, snow on the fuselage, engine covers =====
+-- 2026-12-24: moved here from xtlua (T154.zzgnd_tech), same names, commands and behaviour
+local GND = "tu154m/custom/t154gnd/"
+local gnd_values = {
+	-- stremya = small stepladder, ladd = long ladder, autoladd = the aircraft's own ladder; 1 = front door, 2 = second door
+	stremya1 = globalPropertyf(GND .. "stremya1"), stremya1_call = globalPropertyf(GND .. "stremya1_call"),
+	stremya2 = globalPropertyf(GND .. "stremya2"), stremya2_call = globalPropertyf(GND .. "stremya2_call"),
+	ladd1 = globalPropertyf(GND .. "ladd1"), ladd1_call = globalPropertyf(GND .. "ladd1_call"),
+	ladd2 = globalPropertyf(GND .. "ladd2"), ladd2_call = globalPropertyf(GND .. "ladd2_call"),
+	autoladd = globalPropertyf(GND .. "autoladd"), autoladd_call = globalPropertyf(GND .. "autoladd_call"),
+	trap1_lit = globalPropertyf(GND .. "trap1_lit"), trap2_lit = globalPropertyf(GND .. "trap2_lit"),
+	-- anti-icing
+	ai_fluid_timeout_set = globalPropertyf(GND .. "ai_fluid_timeout_set"),
+	ai_fluid_type = globalPropertyf(GND .. "ai_fluid_type"), ai_fluid_type_was = globalPropertyf(GND .. "ai_fluid_type_was"),
+	ai_time = globalPropertyf(GND .. "ai_time"), ai_to_min = globalPropertyf(GND .. "ai_to_min"), ai_to_high = globalPropertyf(GND .. "ai_to_high"),
+	ai_started = globalPropertyf(GND .. "ai_started"),
+	ai_started_h = globalPropertyf(GND .. "ai_started_h"), ai_started_m = globalPropertyf(GND .. "ai_started_m"),
+	snow_fuse = globalPropertyf(GND .. "snow_fuse"),
+	-- values of other files
+	stairs1 = ladder_1, stairs2 = ladder_2, stairs1_call = ladder_1_call, stairs2_call = ladder_2_call,
+	gear_blocks = gear_blocks, engine_caps = engine_caps, deice2 = deice2,
+	hide_ru = hide_rus_objects, hide_en = hide_eng_objects,
+	N2_1 = eng_rpm1, N2_2 = eng_rpm2, N2_3 = eng_rpm3,
+	door1 = globalPropertyf("tu154b2/custom/anim/pax_door_1"), door2 = globalPropertyf("tu154b2/custom/anim/pax_door_2"),
+	efb_popup6 = globalPropertyf("tu154m/custom/t154_efb/popup_6"), efb_popup7 = globalPropertyf("tu154m/custom/t154_efb/popup_7"),
+	efb_page = globalPropertyf("tu154m/custom/t154_efb/page"),
+	hide_mil = globalPropertyf("tu154m/custom/t154cfg/hide_mil"),
+	hide_autoladder = globalPropertyf("tu154m/custom/t154cfg/hide_autoladder"), sd_mode = globalPropertyf("tu154m/custom/t154cfg/sd_mode"),
+	speed = globalPropertyf("sim/flightmodel2/position/groundspeed"), on_ground = globalPropertyi("sim/flightmodel/failures/onground_all"),
+	head_z = globalPropertyf("sim/graphics/view/pilots_head_z"),
+	zulu_h = globalPropertyi("sim/cockpit2/clock_timer/zulu_time_hours"), zulu_m = globalPropertyi("sim/cockpit2/clock_timer/zulu_time_minutes"),
+	snowing = globalPropertyf("sim/weather/aircraft/snow_on_aircraft_ratio"), oat = globalPropertyf("sim/cockpit2/temperature/outside_air_temp_degc"),
+}
+-- g.name reads the value, g.name = x writes it
+local g = setmetatable({}, {
+	__index = function(_, name) return get(gnd_values[name]) end,
+	__newindex = function(_, name, value) set(gnd_values[name], value) end,
+})
+
+g.ladd1, g.ladd2 = 28, 28 -- far from the aircraft
+
+-- calls. A new ladder comes only after the other ones at the same door are cancelled
+local HEAD_Z_FRONT = -18.218784 -- further back than this = not in the cockpit
+local will_change = false
+
+local function gnd_command(name, description, pressed, released)
+	sasl.registerCommandHandler(sasl.createCommand("t154gnd/" .. name, description), 0, function(phase)
+		if phase == SASL_COMMAND_BEGIN then pressed()
+		elseif phase == SASL_COMMAND_END then released() end
+		return 0
+	end)
+end
+
+local function cancel(...)
+	for _, name in ipairs({ ... }) do g[name] = 0 end
+end
+
+local function stepladders_away()
+	cancel("stremya1_call", "stremya2_call", "stremya1", "stremya2")
+end
+
+gnd_command("call_stremyanka", "Call Stremyanka", function()
+	if g.efb_popup6 > 0 then
+		if g.stremya1_call < 1 then cancel("stairs1_call", "ladd1_call") will_change = true
+		else g.stremya1_call = 0 end
+	elseif g.efb_popup7 > 0 then
+		if g.stremya2_call < 1 then cancel("stairs2_call", "ladd2_call", "autoladd_call") will_change = true
+		else g.stremya2_call = 0 end
+	elseif g.head_z > HEAD_Z_FRONT then
+		if g.door1 > 0.8 then
+			if g.stremya1_call < 1 then cancel("stairs1_call", "ladd1_call", "stremya2_call") will_change = true
+			else stepladders_away() end
+		end
+		if g.door2 > 0.8 and g.door1 == 0 then
+			if g.stremya2_call < 1 then cancel("stairs2_call", "ladd2_call", "stremya1_call", "autoladd_call") will_change = true
+			else stepladders_away() end
+		end
+	end
+end, function()
+	if g.efb_popup6 > 0 then
+		if g.stairs1_call + g.ladd1_call < 1 and will_change then g.stremya1_call = 1 will_change = false end
+	elseif g.efb_popup7 > 0 then
+		if g.stairs2_call + g.ladd2_call + g.autoladd_call < 1 and will_change then g.stremya2_call = 1 will_change = false end
+	elseif g.head_z > HEAD_Z_FRONT then
+		if g.stairs1_call + g.ladd1_call < 1 and will_change then
+			if g.door1 < g.door2 then g.stremya2_call = 1 g.stremya2 = 20
+			else g.stremya1_call = 1 g.stremya1 = 20 end
+			will_change = false
+		end
+	end
+end)
+
+gnd_command("call_lestnica", "Call Lestnica", function()
+	if g.efb_popup6 > 0 then
+		if g.ladd1_call < 1 then cancel("stairs1_call", "stremya1_call", "autoladd_call") will_change = true
+		else g.ladd1_call = 0 end
+	end
+	if g.efb_popup7 > 0 then
+		if g.ladd2_call < 1 then cancel("stairs2_call", "stremya2_call", "autoladd_call") will_change = true
+		else g.ladd2_call = 0 end
+	end
+end, function()
+	if g.efb_popup6 > 0 and g.stairs1_call + g.stremya1_call < 1 and will_change then
+		g.ladd1_call = 1 will_change = false
+	end
+	if g.efb_popup7 > 0 and g.stairs2_call + g.stremya2_call + g.autoladd_call < 1 and will_change then
+		g.ladd2_call = 1 will_change = false
+	end
+end)
+
+gnd_command("call_autolest", "Call Autolest", function()
+	if g.efb_popup7 > 0 then
+		if g.autoladd_call < 1 then cancel("stairs2_call", "stremya2_call", "ladd2_call") will_change = true
+		else g.autoladd_call = 0 end
+	end
+end, function()
+	if g.efb_popup7 > 0 and g.stairs2_call + g.stremya2_call + g.ladd2_call < 1 and will_change then
+		g.autoladd_call = 1 will_change = false
+	end
+end)
+
+-- fitting engine covers is cancelled while any engine turns; covers already on stay on
+local engine_caps_was = -1
+local function engine_covers()
+	if g.engine_caps > 0 and engine_caps_was == 0 and (g.N2_1 > 5 or g.N2_2 > 5 or g.N2_3 > 5) then g.engine_caps = 0 end
+	engine_caps_was = g.engine_caps
+end
+
+local function raise(name, limit, step)
+	if g[name] < limit then g[name] = g[name] + step else g[name] = limit end
+end
+local function lower(name, step)
+	if g[name] > 0 then g[name] = g[name] - step else g[name] = 0 end
+end
+
+-- stepladder or automatic ladder: 0 = away, 20 = at the door
+local function door_ladder(name, door, ladd, stairs, free, passed)
+	if g[door] > 0 and g.speed < 0.35 then
+		if g[name .. "_call"] > 0 and g[door] > 0.9 and g[ladd] > 15 and math.abs(g[stairs]) > 25 and free then
+			raise(name, 20, 3 * passed)
+		else
+			lower(name, 3 * passed)
+		end
+	else
+		lower(name, 15 * passed)
+		g[name .. "_call"] = 0
+	end
+end
+
+-- long ladder: 28 = away, 0 = at the door; comes only with the chocks on and the passenger stairs away
+local function long_ladder(name, stairs, passed)
+	if g.gear_blocks > 0 and math.abs(g[stairs]) > 48 then
+		if g[name .. "_call"] > 0 then lower(name, 2 * passed) else raise(name, 28, 2 * passed) end
+	else
+		raise(name, 28, 3 * passed)
+		if g.gear_blocks < 1 then g[name .. "_call"] = 0 end
+	end
+end
+
+local function ladders(passed)
+	g.hide_en = g.hide_ru > 0 and 0 or 1 -- cockpit language
+
+	g.trap1_lit = g.stairs1_call + g.ladd1_call + g.stremya1_call
+	g.trap2_lit = g.stairs2_call + g.ladd2_call + g.stremya2_call + g.autoladd_call
+	if g.stairs1_call > 0 then cancel("ladd1_call", "stremya1_call") end
+	if g.stairs2_call > 0 then cancel("ladd2_call", "stremya2_call", "autoladd_call") end
+	if g.hide_autoladder > 0 then cancel("autoladd_call", "autoladd") end
+	g.sd_mode = 1 - g.hide_autoladder
+	if g.door1 < 0.95 then g.stremya1 = 0 end
+	if g.door2 < 0.95 then cancel("stremya2", "autoladd") end
+
+	door_ladder("stremya1", "door1", "ladd1", "stairs1", true, passed)
+	long_ladder("ladd1", "stairs1", passed)
+	door_ladder("stremya2", "door2", "ladd2", "stairs2", g.autoladd == 0, passed)
+	door_ladder("autoladd", "door2", "ladd2", "stairs2", g.stremya2 == 0, passed)
+	long_ladder("ladd2", "stairs2", passed)
+end
+
+-- fluids by type: protection time (s), treatment time with and without snow (min), shown protection from-to (min), snow removal speed
+local fluids = {
+	[0] = { protect = 400, time = 3, snow_time = 1.5, from = 6, to = 10, clean = 0.005 },
+	[1] = { protect = 1675, time = 3, snow_time = 7.5, from = 20, to = 45, clean = 0.002 },
+	[2] = { protect = 670, time = 3, snow_time = 7.5, from = 10, to = 20, clean = 0.0025 },
+	[3] = { protect = 2400, time = 3, snow_time = 7.5, from = 35, to = 75, clean = 0.0018 },
+	[4] = { protect = 2400, time = 6, snow_time = 2, from = 35, to = 75, clean = 0.005 },
+}
+local fluid_timeout = 0
+
+local function anti_icing(passed)
+	local fluid = fluids[g.ai_fluid_type]
+	if g.ai_started < 1 and fluid then
+		fluid_timeout = fluid.protect * (1.65 - g.snowing)
+		g.ai_time = (fluid.time + g.snow_fuse * fluid.snow_time) * 60 + 200 * (1 - g.hide_mil)
+		g.ai_to_min = fluid.from
+		g.ai_to_high = fluid.to
+	end
+
+	if g.gear_blocks < 1 and g.speed < 1 and g.on_ground > 0 then
+		if g.ai_started > 0 then
+			if g.ai_time > 0 then
+				g.ai_time = g.ai_time - passed
+				if g.ai_time > 5 and g.ai_fluid_timeout_set < 50 then g.ai_fluid_timeout_set = 50 end
+			elseif g.snow_fuse >= 0.01 then
+				g.ai_time = g.ai_time + 30 -- still snow on the fuselage: go on
+			else
+				g.ai_fluid_timeout_set = fluid_timeout
+				g.ai_fluid_type_was = g.ai_fluid_type + 1
+				g.ai_started_h = g.zulu_h
+				g.ai_started_m = g.zulu_m
+				g.ai_started = 0
+			end
+		end
+	elseif g.ai_started > 0 then
+		g.ai_started = 0
+	elseif g.efb_page == 41 then
+		g.efb_page = 4
+	end
+
+	if g.ai_fluid_timeout_set > 0 and g.on_ground > 0 then
+		g.ai_fluid_timeout_set = g.ai_fluid_timeout_set - passed
+	elseif g.on_ground < 1 then
+		g.ai_fluid_timeout_set = 0
+	end
+	if g.speed > 100 and g.ai_fluid_type_was > 0 then g.ai_fluid_type_was = 0 end
+end
+
+local function snow_on_fuselage(passed)
+	local snow = g.snow_fuse
+	if g.speed < 4 and g.ai_fluid_timeout_set < 5 then
+		if g.snowing > 0 and snow < 1 then g.snow_fuse = snow + 0.015 * g.snowing * passed end
+	elseif g.speed > 30 then
+		if snow > 0 then g.snow_fuse = snow - 0.0004 * g.speed * passed end
+	elseif g.ai_started > 0 and g.deice2 > 1 then
+		local fluid = fluids[g.ai_fluid_type]
+		if snow > 0 and fluid then g.snow_fuse = snow - fluid.clean * passed end
+	elseif g.oat > 1 then
+		if snow > 0 then g.snow_fuse = snow - 0.0001 * g.oat * passed end
+	end
+end
+
+-- runs after the flight model, when every other file has already set its values for this frame
+if sasl.registerFlightLoop and sasl.scheduleFlightLoop then
+	local AFTER_FLIGHT_MODEL = 1
+	sasl.scheduleFlightLoop(sasl.registerFlightLoop(AFTER_FLIGHT_MODEL, function()
+		local passed = get(frame_time)
+		engine_covers()
+		ladders(passed)
+		anti_icing(passed)
+		snow_on_fuselage(passed)
+		return -1 -- every frame
+	end), -1)
+end
+
 components = {
 
 	

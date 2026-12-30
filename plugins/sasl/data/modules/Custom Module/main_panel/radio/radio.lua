@@ -134,4 +134,231 @@ components = {
 	
 }
 
+-- Radio knobs, volumes and lamps (moved from xtlua T154.radio, 2026-12-23)
+local M = "tu154m/custom/"
+local B = "tu154b2/custom/"
+local X = "sim/cockpit2/radios/actuators/"
 
+local bus27_left = globalPropertyf(B.."elec/bus27_volt_left")
+local bus27_right = globalPropertyf(B.."elec/bus27_volt_right")
+local cockpit_v1 = globalPropertyi(B.."b2/kontur_on")
+local frame_time = globalPropertyf(B.."time/frame_time")
+
+-- УКВ 1 and УКВ 2
+local function vhf_set(num, bus27)
+	return {
+		num = num,
+		bus27 = bus27,
+		on = globalPropertyi(B.."switchers/ovhd/vhf_"..num.."_on"),
+		left = globalPropertyi(B.."rotary/ovhd/vhf_"..num.."_left"),
+		right = globalPropertyi(B.."rotary/ovhd/vhf_"..num.."_right"),
+		mhz = globalPropertyi(X.."com"..num.."_frequency_Mhz"),
+		khz = globalPropertyi(X.."com"..num.."_frequency_khz"),
+		volume = globalPropertyf(X.."audio_volume_com"..num),
+		fast_mode = globalPropertyf(M.."radios/vhf"..num.."_100mode"),
+		knob_volume = globalPropertyf(M.."radios/vhf"..num.."_vol"),
+		lamp = globalPropertyf(M.."radios/vhf"..num.."_ap_lit"),
+		fast = 0, -- grows with quick knob clicks, above 1 = fast tuning in steps of 100 kHz
+	}
+end
+local vhf_1 = vhf_set(1, bus27_left)
+local vhf_2 = vhf_set(2, bus27_right)
+
+-- УКВ 2 of cockpit v1 (own knobs) and the third VHF
+local function own_set(num)
+	return {
+		mhz = globalPropertyf(M.."radios/vhfnew_"..num.."_mhz"),
+		khz = globalPropertyf(M.."radios/vhfnew_"..num.."_khz"),
+		left = globalPropertyf(M.."vhf"..num.."_left_rot"),
+		right = globalPropertyf(M.."vhf"..num.."_right_rot"),
+		knob_volume = globalPropertyf(M.."radios/vhf"..num.."new_vol"),
+	}
+end
+local own_2 = own_set(2)
+local own_3 = own_set(3)
+local vhf_3_on = globalPropertyf(M.."switchers/ovhd/vhf_3_on")
+local vhf_2_3_switch = globalPropertyf(M.."radios/vhf2_3_switch")
+local com2_full = globalPropertyi(X.."com2_frequency_hz_833")
+local com1_standby_mhz = globalPropertyi(X.."com1_standby_frequency_Mhz")
+local com1_standby_khz = globalPropertyi(X.."com1_standby_frequency_khz")
+
+local function vhf_powered(vhf)
+	return get(vhf.bus27) > 5 and get(vhf.on) > 0
+end
+
+local function turn(knob, direction)
+	set(knob, get(knob) + direction)
+end
+
+local function fast_click(vhf)
+	if vhf.fast < 1 then vhf.fast = vhf.fast + 0.15 end
+end
+
+local function knob_command(name, description, action)
+	sasl.registerCommandHandler(sasl.createCommand("t154/"..name, "T154 "..description), 0, function(phase)
+		if phase == 0 then action() end
+		return 0
+	end)
+end
+
+for _, vhf in ipairs({ vhf_1, vhf_2 }) do
+	local com = "com"..vhf.num
+	for name, direction in pairs({ up = 1, dn = -1 }) do
+		local word = direction > 0 and "up" or "down"
+		local fine = sasl.findCommand("sim/radios/actv_"..com.."_fine_"..word.."_833")
+		local coarse = sasl.findCommand("sim/radios/actv_"..com.."_coarse_"..word)
+		local coarse_v1 = vhf.num == 1 and sasl.findCommand("sim/radios/actv_com1_coarse_"..word.."_833") or coarse
+
+		knob_command("vhf/"..com.."_fine_"..name, "VHF "..com.." fine "..name, function()
+			if vhf_powered(vhf) then
+				sasl.commandOnce(fine)
+				fast_click(vhf)
+				if get(vhf.fast_mode) > 0 then
+					local khz = get(vhf.khz)
+					if direction < 0 then
+						set(vhf.khz, math.floor(khz * 0.01) * 100)
+					elseif khz < 901 then
+						set(vhf.khz, math.ceil(khz * 0.01) * 100)
+					else
+						set(vhf.khz, 0)
+					end
+				end
+			end
+			turn(vhf.right, direction)
+		end)
+
+		knob_command("vhf/"..com.."_coarse_"..name, "VHF "..com.." coarse "..name, function()
+			if get(cockpit_v1) == 0 then
+				sasl.commandOnce(coarse)
+			elseif vhf_powered(vhf) then
+				sasl.commandOnce(coarse_v1)
+			end
+			turn(vhf.left, direction)
+		end)
+	end
+end
+
+local function own_mhz_command(num, own, name, direction)
+	knob_command("vhf/vhf"..num.."_mhz_"..name, "VHF"..num.." mhz "..name, function()
+		local mhz = get(own.mhz) + direction
+		if mhz > 136 then mhz = 118 elseif mhz < 118 then mhz = 136 end
+		set(own.mhz, mhz)
+		turn(own.left, direction)
+	end)
+end
+own_mhz_command(2, own_2, "up", 1)
+own_mhz_command(2, own_2, "dn", -1)
+own_mhz_command(3, own_3, "up", 1)
+own_mhz_command(3, own_3, "dn", -1)
+
+-- 8.33 kHz channels: steps of 5, the names ending with 20, 45, 70, 95 do not exist
+local function next_channel(khz, step)
+	khz = math.floor(khz / 5 + 0.5) * 5 + step
+	if khz % 25 == 20 then khz = khz + step end
+	return khz % 1000
+end
+
+local function own_2_khz(direction)
+	return function()
+		local khz = next_channel(get(own_2.khz), 5 * direction)
+		fast_click(vhf_2)
+		if get(vhf_2.fast_mode) > 0 then
+			khz = (direction > 0 and math.ceil(khz * 0.01) or math.floor(khz * 0.01)) * 100
+			if khz >= 1000 then khz = 0 end
+		end
+		set(own_2.khz, khz)
+		turn(own_2.right, direction)
+	end
+end
+knob_command("vhf/vhf2_khz_up", "VHF2 khz up", own_2_khz(1))
+knob_command("vhf/vhf2_khz_dn", "VHF2 khz dn", own_2_khz(-1))
+
+knob_command("vhf/vhf3_khz_up", "VHF3 khz up", function()
+	if get(own_3.khz) < 975 then set(own_3.khz, get(own_3.khz) + 25) else set(own_3.khz, 0) end
+	turn(own_3.right, 1)
+end)
+knob_command("vhf/vhf3_khz_dn", "VHF3 khz dn", function()
+	if get(own_3.khz) > 0 then set(own_3.khz, get(own_3.khz) - 25) else set(own_3.khz, 975) end
+	turn(own_3.right, -1)
+end)
+
+-- КУРС-МП fine knobs
+for num = 1, 2 do
+	for name, word in pairs({ up = "up", dn = "down" }) do
+		local fine = sasl.findCommand("sim/radios/actv_nav"..num.."_fine_"..word)
+		knob_command("nav/nav"..num.."_fine_"..name, "KURS-MP nav"..num.." fine "..name, function() sasl.commandOnce(fine) end)
+	end
+end
+
+-- СПУ: the lower of its two volume knobs limits all radios
+local spu_volume_1 = globalPropertyf(M.."radio/spu_volume1_n")
+local spu_volume_2 = globalPropertyf(M.."radio/spu_volume2_n")
+local spu_source = globalPropertyf(M.."radio/spu_source_n")
+local ark_signal_1 = globalPropertyf(B.."radio/ark15_L_signal")
+local ark_signal_2 = globalPropertyf(B.."radio/ark15_R_signal")
+local volume_adf_1 = globalPropertyf(X.."audio_volume_adf1")
+local volume_adf_2 = globalPropertyf(X.."audio_volume_adf2")
+local volumes = {}
+for i, name in ipairs({ "dme", "dme1", "dme2", "mark", "nav1", "nav2" }) do volumes[i] = globalPropertyf(X.."audio_volume_"..name) end
+
+local function radio_volumes()
+	local spu = 0
+	if get(spu_source) < 1 then spu = math.min(get(spu_volume_1), get(spu_volume_2)) end
+	set(volume_adf_1, spu * get(ark_signal_1))
+	set(volume_adf_2, spu * get(ark_signal_2))
+	for _, volume in ipairs(volumes) do set(volume, spu) end
+	set(vhf_1.volume, math.min(get(vhf_1.knob_volume), spu))
+
+	local com2_knob = vhf_2.knob_volume
+	if get(cockpit_v1) == 1 then
+		if get(vhf_2_3_switch) == 0 then
+			com2_knob = own_2.knob_volume
+		elseif get(vhf_3_on) > 0 then
+			com2_knob = own_3.knob_volume
+		else
+			set(vhf_2.volume, 0)
+			return
+		end
+	end
+	set(vhf_2.volume, math.min(get(com2_knob), spu))
+end
+
+local first_frame = true
+
+local function radio_frequencies()
+	if first_frame then -- УКВ 2 of cockpit v1 starts on the standby frequency of radio 1
+		first_frame = false
+		if get(own_2.mhz) == 0 then
+			set(own_2.mhz, get(com1_standby_mhz))
+			set(own_2.khz, get(com1_standby_khz))
+		end
+	end
+	for _, own in ipairs({ own_2, own_3 }) do
+		if get(own.mhz) < 118 then set(own.mhz, 118) end
+		if get(own.khz) > 999 then set(own.khz, 0) end
+	end
+	if get(cockpit_v1) == 1 then
+		if get(vhf_2_3_switch) == 0 then
+			set(com2_full, get(own_2.mhz) * 1000 + get(own_2.khz))
+		elseif get(vhf_3_on) > 0 then
+			set(vhf_2.mhz, get(own_3.mhz))
+			set(vhf_2.khz, get(own_3.khz))
+		else
+			set(vhf_2.mhz, 0)
+			set(vhf_2.khz, 0)
+		end
+	end
+end
+
+function update()
+	local passed = get(frame_time)
+	radio_frequencies()
+	radio_volumes()
+	for _, vhf in ipairs({ vhf_1, vhf_2 }) do
+		if vhf.fast > 0 then vhf.fast = vhf.fast - passed else set(vhf.fast_mode, 0) end
+		if vhf.fast > 1 then set(vhf.fast_mode, 1) end
+		-- 121.500 lamp
+		set(vhf.lamp, (vhf_powered(vhf) and get(vhf.mhz) == 121 and get(vhf.khz) == 500) and 1 or 0)
+	end
+	updateAll(components)
+end

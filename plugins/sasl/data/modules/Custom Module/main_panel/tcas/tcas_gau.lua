@@ -210,6 +210,77 @@ end
 -- function draw()
 	 -- drawBitmapText(font, 30, 420, fl_text_draw, TEXT_ALIGN_LEFT, 1,1,1)
  -- end
+-- 2026-12-28 (user): variometer / TCAS display of the M donor (tcas_gau and its acf pages), only in cockpit v1 while the tablet has
+-- Navigation = Kontur + KLN. Its scales and marks are in tcas_scale.png, right of ours. It has no TA SEL and no brightness knob.
+local m_vsi = {
+	chosen = globalPropertyi("tu154m/custom/mfd/kontur"),
+	cockpit_v1 = globalPropertyi("tu154b2/custom/b2/kontur_on"),
+	screen_mode = globalPropertyi("tu154b2/custom/tcas/screen_mode"),
+	folder = sasl.getAircraftPath().."/cockpit_3d/generic/TCAS/",
+	pictures = {},
+	black = { { -6, 0, 6, 530 }, { 0, 0, 482, 62 }, { 0, 520, 482, 10 }, { 50, 402, 75, 64 }, { 62, 64, 76, 36 }, { 376, 64, 60, 36 } },
+}
+do
+	local function part(cell, x, y, w, h) return loadImage("tcas_scale.png", 512 * cell + x, y, w, h) end
+	m_vsi.scale = part(1, 14, 24, 482, 482)
+	m_vsi.ra = {}
+	-- climb, climb 10, descend, descend 10, maintain: the same messages as our scales
+	for cell, messages in ipairs({ { 1, 2 }, { 3, 4 }, { 6, 7 }, { 8, 9 }, { 13 } }) do
+		local p = part(cell + 1, 14, 24, 482, 482)
+		for _, message in ipairs(messages) do m_vsi.ra[message] = p end
+	end
+	m_vsi.rings = {
+		[0] = { part(7, 18, 45, 268, 174), 106, 182, 268, 174 },
+		[1] = { part(7, 276, 261, 194, 194), 144, 105, 194, 194 },
+		[2] = { part(7, 123, 345, 102, 102), 191, 151, 102, 102 },
+		[3] = { part(7, 18, 374, 72, 72), 205, 165, 72, 72 },
+	}
+end
+function m_vsi.picture(name, middle, y, w, h)
+	local p = m_vsi.pictures[name]
+	if p == nil then p = loadImage(m_vsi.folder..name.."-1.png") or false m_vsi.pictures[name] = p end
+	if p then drawTexture(p, middle - w / 2, y - h / 2, w, h, { 1, 1, 1, 1 }) end
+end
+function m_vsi.active() return get(m_vsi.chosen) > 0 and get(m_vsi.cockpit_v1) > 0 end
+function m_vsi.draw()
+	local white = { 1, 1, 1, 1 }
+	if not vvi_power then
+		drawRectangle(-6, 0, size[1] + 6, size[2], 0, 0, 0, 1)
+		return
+	end
+	local works = tcas_power and get(m_vsi.screen_mode) < 100
+	local tcas_ok = works and get(cas_fail) == 0
+	if tcas_ok and (mode_show > 2 or mode_show == -1) then
+		local r = m_vsi.rings[mode_show == -1 and 2 or range_show]
+		if r then drawTexture(r[1], r[2], r[3], r[4], r[5], white)
+		elseif range_show == 4 then drawTexture(get(scale_40), 222, 182, 38, 38, white) end -- the M donor has no 40 NM
+	end
+	for _, r in ipairs(m_vsi.black) do drawRectangle(r[1], r[2], r[3], r[4], 0, 0, 0, 1) end -- behind the marks round the scale
+	drawTexture(m_vsi.scale, 0, 38, 482, 482, white)
+	if works and m_vsi.ra[ra_mode] then drawTexture(m_vsi.ra[ra_mode], 0, 38, 482, 482, white) end
+	drawRotatedTexture(get(m_vsi.arrow), vvi_ang_act, 71, 259, 342, 22, white)
+	if not tcas_ok then m_vsi.picture("tcasfail", 319.5, 270, 145, 32)
+	else
+		if mode_show == -1 then m_vsi.picture("test", 86, 433, 60, 28)
+		elseif mode_show == 3 then m_vsi.picture("ta", 86, 433, 60, 56)
+		elseif mode_show >= 0 and mode_show < 3 then m_vsi.picture("notcas", 319.5, 270, 125, 32) end
+		if level == 1 then m_vsi.picture("abv", 95.5, 92, 55, 28)
+		elseif level == -1 then m_vsi.picture("blw", 95.5, 92, 55, 28) end
+		if range_show == 1 then m_vsi.picture("5", 403.5, 92, 55, 28)
+		elseif range_show == 2 then m_vsi.picture("10", 403.5, 92, 55, 28)
+		elseif range_show == 3 then m_vsi.picture("15", 403.5, 92, 55, 28)
+		elseif range_show == 4 or range_show == 0 then
+			drawTexture(get(range_show == 4 and m_vsi.r40 or m_vsi.r3), range_show == 4 and 384.5 or 393.5, 80, range_show == 4 and 38 or 20, 24, white)
+		end
+	end
+	if fl_text_draw ~= "" then drawText(fnt, 10, 154, fl_text_draw, 15, true, false, TEXT_ALIGN_LEFT, 0.2, 0.8, 0.86, 1) end
+end
+m_vsi.arrow = loadImage("tcas_scale.png", 514, 1, 342, 22)
+m_vsi.r40 = loadImage("tcas_marks.png", 434, 227, 38, 24) -- "40" and "3" of our own RNG marks
+m_vsi.r3 = loadImage("tcas_marks.png", 435, 196, 20, 24)
+function draw()
+	if m_vsi.active() then m_vsi.draw() else drawAll(components) end
+end
 components = {
     
 	-- scale 40nm

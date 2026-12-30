@@ -34,41 +34,41 @@ LIGHT_SPILL_CUSTOM   0.25 -0.924724 -20.755458 0 0 0 0 0 0 0 0 0 sim/weapons/z  
 LIGHT_SPILL_CUSTOM   0.3 -0.924724 -20.755458 0 0 0 0 0 0 0 0 0 sim/weapons/z  #overhead back
 
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/vest_light1
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/vest_light1
 LIGHT_SPILL_CUSTOM    0.0 -0.39539 -17.5242 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 ANIM_end
 
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/vest_light2
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/vest_light2
 LIGHT_SPILL_CUSTOM    0.0 -0.36503 -6.92985 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 ANIM_end
 
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/vest_light3
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/vest_light3
 LIGHT_SPILL_CUSTOM    0.0 -0.6 8 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 ANIM_end
 
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/dezhur_vest_light1
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/dezhur_vest_light1
 LIGHT_SPILL_CUSTOM    -0.62286 -0.5744 -17.159 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 ANIM_end
 
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/dezhur_vest_light2
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/dezhur_vest_light2
 LIGHT_SPILL_CUSTOM    -0.62286 -0.5744 -6.22005 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 ANIM_end
 
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/dezhur_vest_light3
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/dezhur_vest_light3
 LIGHT_SPILL_CUSTOM    0.0 -0.6 8 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 ANIM_end
 
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/kitchen_light1
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/kitchen_light1
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -8.20215 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 ANIM_end
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/cent_light1
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/cent_light1
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -16.6241 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -15.9068 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -15.1924 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
@@ -82,7 +82,7 @@ LIGHT_SPILL_CUSTOM    0.0 -0.6 -10.1567 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cab
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -9.43929 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
 ANIM_end
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/cent_light2
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/cent_light2
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -5.66095 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -4.94364 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -4.22919 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
@@ -101,7 +101,7 @@ LIGHT_SPILL_CUSTOM    0.0 -0.6 4.40251 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabi
 LIGHT_SPILL_CUSTOM    0.0 -0.6 5.12005 0 0 0 0 0 0 0 0 0 sim/weapons/Rrad  #cabin main ceiling light (own reach, 2026-12-14)
 ANIM_end
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/side_light1
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/side_light1
 LIGHT_SPILL_CUSTOM    0.8 -0.6 -16 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 LIGHT_SPILL_CUSTOM    0.8 -0.6 -14 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 LIGHT_SPILL_CUSTOM    0.8 -0.6 -12 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
@@ -112,7 +112,7 @@ LIGHT_SPILL_CUSTOM    -0.8 -0.6 -12 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin l
 LIGHT_SPILL_CUSTOM    -0.8 -0.6 -10 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 ANIM_end
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/side_light2
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/side_light2
 LIGHT_SPILL_CUSTOM    0.8 -0.6 -6 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 LIGHT_SPILL_CUSTOM    0.8 -0.6 -4 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
 LIGHT_SPILL_CUSTOM    0.8 -0.6 -2 0 0 0 0 0 0 0 0 0 sim/weapons/Prad  #cabin light
@@ -131,7 +131,7 @@ ANIM_end
 
 
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/dezhur_cabin_light1
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/dezhur_cabin_light1
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -16.9867 0 0 0 0 0 0 0 0 0 sim/weapons/Qrad  #cabin light
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -16.2691 0 0 0 0 0 0 0 0 0 sim/weapons/Qrad  #cabin light
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -15.5526 0 0 0 0 0 0 0 0 0 sim/weapons/Qrad  #cabin light
@@ -147,12 +147,12 @@ LIGHT_SPILL_CUSTOM    0.0 -0.6 -9.0819 0 0 0 0 0 0 0 0 0 sim/weapons/Qrad  #cabi
 ANIM_end
 
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/t154gnd/rp_lit
+ANIM_hide 0.000000 0.000000 tu154m/custom/t154gnd/rp_lit
 LIGHT_PARAM airplane_inst_sp 3.37069 -3.23874 -3.76902 7.20 4.30 1.40 4.70 0.30 -0.25 0 0.30 0.64278
 ANIM_end
 
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/cabin/dezhur_cabin_light2
+ANIM_hide 0.000000 0.000000 tu154m/custom/cabin/dezhur_cabin_light2
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -6.02351 0 0 0 0 0 0 0 0 0 sim/weapons/Qrad  #cabin light
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -5.3059 0 0 0 0 0 0 0 0 0 sim/weapons/Qrad  #cabin light
 LIGHT_SPILL_CUSTOM    0.0 -0.6 -4.58945 0 0 0 0 0 0 0 0 0 sim/weapons/Qrad  #cabin light
@@ -187,11 +187,11 @@ LIGHT_SPILL_CUSTOM    0.82811 -1.27371 -20.2545 0 0 0 0 0 0 0 0 0 sim/weapons/V_
 
 ANIM_begin
 ANIM_trans 0.749741 -1.040330 -20.230101 0.749741 -1.040330 -20.230101 0.000000 0.000000 none
-ANIM_rotate 0.000000 0.000000 -1.000000 0.000000 16.000000 0.000000 1.000000 sim/custom/eng_light_angle_result
+ANIM_rotate 0.000000 0.000000 -1.000000 0.000000 16.000000 0.000000 1.000000 tu154m/custom/eng_light_angle_result
 ANIM_trans -0.749741 1.040330 20.230101 -0.749741 1.040330 20.230101 0.000000 0.000000 none
 ANIM_begin
 ANIM_trans 0.658095 -0.978122 -19.638000 0.658095 -0.978122 -19.638000 0.000000 0.000000 none
-ANIM_rotate 0.000000 0.000000 -1.000000 0.000000 30.000000 0.000000 1.000000 sim/custom/eng_light_angle2_new
+ANIM_rotate 0.000000 0.000000 -1.000000 0.000000 30.000000 0.000000 1.000000 tu154m/custom/eng_light_angle2_new
 ANIM_trans -0.658095 0.978122 19.638000 -0.658095 0.978122 19.638000 0.000000 0.000000 none
 LIGHT_SPILL_CUSTOM    0.672479 -0.95813 -20.2 0 0 0 0 0 0 0 0 0 sim/weapons/L    #engine panel
 LIGHT_SPILL_CUSTOM    0.672479 -0.95813 -20.1 0 0 0 0 0 0 0 0 0 sim/weapons/L    #engine panel

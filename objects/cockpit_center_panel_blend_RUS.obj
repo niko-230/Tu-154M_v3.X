@@ -9900,7 +9900,7 @@ ANIM_hide 1.000000 1.000000 tu154b2/custom/b2/kontur_on
 TRIS 9324 6
 ANIM_end
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_70th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_70th
 TRIS 9330 66
 ANIM_end
 ANIM_begin

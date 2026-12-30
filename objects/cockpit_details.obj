@@ -83648,17 +83648,17 @@ IDX 69614
 IDX 69615
 IDX 69616
 ANIM_begin
-ANIM_trans_begin sim/custom/other/right_seat_move
+ANIM_trans_begin tu154m/custom/other/right_seat_move
 ANIM_trans_key 0.000000 0.000000 0.000000 0.000000
 ANIM_trans_key 0.500000 -0.000290 0.000198 0.208098
 ANIM_trans_key 1.000000 0.006607 0.000198 0.266493
 ANIM_trans_end
-ANIM_trans 0.000000 0.000000 0.000000 -0.011430 0.004609 0.335976 0.000000 1.000000 sim/custom/other/right_seat_pos
+ANIM_trans 0.000000 0.000000 0.000000 -0.011430 0.004609 0.335976 0.000000 1.000000 tu154m/custom/other/right_seat_pos
 ATTR_hard 
 TRIS 0 10920
 ANIM_end
 ANIM_begin
-ANIM_trans 0.000000 0.000000 0.000000 0.000000 0.000000 -0.135000 0.000000 1.000000 sim/custom/other/pedal_right_pos
+ANIM_trans 0.000000 0.000000 0.000000 0.000000 0.000000 -0.135000 0.000000 1.000000 tu154m/custom/other/pedal_right_pos
 ANIM_begin
 ANIM_trans 0.344000 -2.730970 -21.585300 0.344000 -2.730970 -21.585300 0.000000 0.000000 none
 ANIM_rotate 1.000000 0.000000 0.000000 0.000000 17.000000 0.000000 1.000000 tu154b2/custom/controlls/pedals
@@ -83694,7 +83694,7 @@ ANIM_end
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_trans 0.000000 0.000000 0.000000 0.000000 0.000000 -0.135000 0.000000 1.000000 sim/custom/other/pedal_left_pos
+ANIM_trans 0.000000 0.000000 0.000000 0.000000 0.000000 -0.135000 0.000000 1.000000 tu154m/custom/other/pedal_left_pos
 ANIM_begin
 ANIM_trans -0.668159 -2.708990 -21.578699 -0.668159 -2.708990 -21.578699 0.000000 0.000000 none
 ANIM_rotate 1.000000 0.000000 0.000000 0.000000 17.000000 0.000000 1.000000 tu154b2/custom/controlls/pedals
@@ -83770,7 +83770,7 @@ ANIM_end
 TRIS 16614 324
 ANIM_end
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 TRIS 16938 1296
 ANIM_end
 ANIM_begin
@@ -83806,7 +83806,7 @@ ANIM_trans -0.555808 0.923329 20.125000 -0.555808 0.923329 20.125000 0.000000 0.
 TRIS 52122 828
 ANIM_end
 ANIM_begin
-ANIM_trans 0.000000 0.000000 0.000000 0.000000 -0.052112 0.000000 0.000000 1.000000 sim/custom/yoke_height
+ANIM_trans 0.000000 0.000000 0.000000 0.000000 -0.052112 0.000000 0.000000 1.000000 tu154m/custom/yoke_height
 ANIM_hide 0.000000 0.000000 tu154b2/custom/anim/show_yokes
 ANIM_trans 0.483000 -2.547000 -21.111401 0.483000 -2.547000 -21.111401 0.000000 0.000000 none
 ANIM_rotate_begin -1.000000 0.000000 0.000000 tu154b2/custom/controlls/yoke_pitch
@@ -83851,7 +83851,7 @@ TRIS 71970 12
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_trans 0.000000 0.000000 0.000000 0.000000 -0.052112 0.000000 0.000000 1.000000 sim/custom/yoke_height
+ANIM_trans 0.000000 0.000000 0.000000 0.000000 -0.052112 0.000000 0.000000 1.000000 tu154m/custom/yoke_height
 ANIM_hide 0.000000 0.000000 tu154b2/custom/anim/show_yokes
 ANIM_trans 1.466660 -2.547000 -21.111401 1.466660 -2.547000 -21.111401 0.000000 0.000000 none
 ANIM_rotate_begin -1.000000 0.000000 0.000000 tu154b2/custom/controlls/yoke_pitch
@@ -84028,7 +84028,7 @@ ATTR_draw_enable
 ATTR_no_solid_camera
 ATTR_no_cockpit
 ATTR_blend
-ATTR_shiny_rat 0
+ATTR_shiny_rat 1
 TRIS 135264 822
 ANIM_end
 ANIM_end
@@ -84042,7 +84042,7 @@ ATTR_draw_enable
 ATTR_no_solid_camera
 ATTR_no_cockpit
 ATTR_blend
-ATTR_shiny_rat 0
+ATTR_shiny_rat 1
 TRIS 136086 189
 ANIM_end
 ANIM_begin
@@ -84059,7 +84059,7 @@ ATTR_draw_enable
 ATTR_no_solid_camera
 ATTR_no_cockpit
 ATTR_blend
-ATTR_shiny_rat 0
+ATTR_shiny_rat 1
 TRIS 136275 144
 ANIM_end
 ANIM_end
@@ -84077,7 +84077,7 @@ ATTR_draw_enable
 ATTR_no_solid_camera
 ATTR_no_cockpit
 ATTR_blend
-ATTR_shiny_rat 0
+ATTR_shiny_rat 1
 TRIS 136419 36
 ANIM_end
 ANIM_end

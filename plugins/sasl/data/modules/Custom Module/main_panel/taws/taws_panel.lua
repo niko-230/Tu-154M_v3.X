@@ -308,6 +308,117 @@ end
 
 
 
+-- СРПБЗ panel buttons, lighting and overhead switch (moved from xtlua T154.egpws, 2026-12-23)
+defineProperty("srpbz", globalPropertyf("tu154b2/custom/kontur/srpbz")) -- overhead switch СРПБЗ
+defineProperty("dis_sound", globalPropertyf("tu154b2/custom/egpws/dis_sound")) -- ЗВУК ЗАПР
+defineProperty("dis_gear", globalPropertyf("tu154b2/custom/egpws/dis_gear")) -- ШАС ЗАПР
+defineProperty("dis_flaps", globalPropertyf("tu154b2/custom/egpws/dis_flaps")) -- ЗАКР ЗАПР
+defineProperty("dis_rppz", globalPropertyf("tu154b2/custom/egpws/dis_rppz")) -- РППЗ ЗАПР
+defineProperty("dis_gs", globalPropertyf("tu154b2/custom/egpws/dis_gs")) -- ГЛСД ЗАПР
+defineProperty("srpbz_lit", globalPropertyf("tu154m/custom/kontur/srpbz_lit"))
+defineProperty("srpbz_lit_set", globalPropertyf("tu154m/custom/kontur/srpbz_lit_set"))
+defineProperty("srpbz_rppz_lit", globalPropertyf("tu154m/custom/kontur/srpbz_rppz_lit"))
+defineProperty("srpbz_sppz_lit", globalPropertyf("tu154m/custom/kontur/srpbz_sppz_lit"))
+defineProperty("srpbz_test_lit", globalPropertyf("tu154m/custom/kontur/srpbz_test_lit"))
+defineProperty("sppz_fail", globalPropertyi("tu154b2/custom/taws/sppz_fail"))
+defineProperty("rppz_fail", globalPropertyi("tu154b2/custom/taws/rppz_fail"))
+defineProperty("on_ground", globalPropertyi("sim/flightmodel/failures/onground_all"))
+defineProperty("bus36_volt_left", globalPropertyf("tu154b2/custom/elec/bus36_volt_left"))
+defineProperty("bus36_volt_right", globalPropertyf("tu154b2/custom/elec/bus36_volt_right"))
+defineProperty("startup_running", globalPropertyi("sim/operation/prefs/startup_running"))
+
+local dis_buttons = { dis_sound, dis_gear, dis_flaps, dis_rppz, dis_gs }
+
+local function set_dis_buttons(value)
+	for _, button in ipairs(dis_buttons) do set(button, value) end
+end
+
+local function srpbz_command(name, description, action)
+	sasl.registerCommandHandler(sasl.createCommand(name, description), 0, function(phase)
+		if phase == SASL_COMMAND_BEGIN then
+			action()
+			set(but_up, 1) -- click sound
+		elseif phase == SASL_COMMAND_END then
+			set(but_up, 0)
+		end
+		return 0
+	end)
+end
+
+local function dis_toggle(button)
+	return function()
+		if get(button) == 0 and get(srpbz) > 0 then set(button, 1) else set(button, 0) end
+	end
+end
+
+srpbz_command("egpws/qfeqnh_chng", "EGPWS QFEQNH change", function()
+	if get(srpbz) > 0 then
+		if get(egpws_mode) == 0 then set(egpws_mode, 1) else set(egpws_mode, 0) end
+	end
+end)
+srpbz_command("egpws/dis_sound", "EGPWS Disable sound", dis_toggle(dis_sound))
+srpbz_command("egpws/dis_gear", "EGPWS Disable gear", dis_toggle(dis_gear))
+srpbz_command("egpws/dis_flaps", "EGPWS Disable flaps", dis_toggle(dis_flaps))
+srpbz_command("egpws/dis_rppz", "EGPWS Disable rppz", dis_toggle(dis_rppz))
+srpbz_command("egpws/dis_gs", "EGPWS Disable GS", dis_toggle(dis_gs))
+
+-- overhead switch (its click sound is made in overhead/overhead.lua)
+sasl.registerCommandHandler(sasl.createCommand("srpbz/onoff", "SRPBZ ON/OFF"), 0, function(phase)
+	if phase == SASL_COMMAND_BEGIN then
+		if get(srpbz) > 0 then set(srpbz, 0) else set(srpbz, 1) end
+	end
+	return 0
+end)
+
+if get(startup_running) > 0 then set(srpbz, 1) end -- loaded with engines running: switch on
+
+local srpbz_test_was_on = false
+
+local function srpbz_panel()
+	local mode = get(mode_set)
+
+	-- starting, test or failure: the failure lamp is lit
+	if mode > 3 and (get(bus27_volt_left) > 5 or get(bus27_volt_right) > 5) then set(srpbz_fail_lamp, 1) end
+
+	if get(srpbz) > 0 and (get(bus36_volt_left) > 0 or get(bus36_volt_right) > 0) then
+		local light = get(srpbz_lit_set)
+		set(srpbz_lit, light)
+		set(srpbz_sppz_lit, (get(sppz_fail) > 0 or mode == 5) and light or 0)
+		set(srpbz_rppz_lit, (get(rppz_fail) > 0 or mode == 5) and light or 0)
+		set(srpbz_test_lit, get(on_ground) > 0 and light or 0)
+	else
+		set_dis_buttons(0)
+		set(srpbz_lit, 0)
+		set(srpbz_sppz_lit, 0)
+		set(srpbz_rppz_lit, 0)
+		set(srpbz_test_lit, 0)
+	end
+
+	if mode == 5 then -- test: everything lit
+		srpbz_test_was_on = true
+		set_dis_buttons(-1)
+		set(egpws_mode, -1)
+	elseif srpbz_test_was_on then
+		srpbz_test_was_on = false
+		set_dis_buttons(0)
+		set(egpws_mode, 1)
+	end
+end
+
+-- the two electronic altimeters differ by more than 60 m: both lamps are lit (moved from xtlua T154.vbe_cm, 2026-12-23)
+defineProperty("vbe_1_on", globalPropertyi("tu154b2/custom/switchers/ovhd/vbe_1_on"))
+defineProperty("vbe_2_on", globalPropertyi("tu154b2/custom/switchers/ovhd/vbe_2_on"))
+defineProperty("vbe_alt_left", globalPropertyf("tu154b2/custom/gauges/alt/vbe_alt_left"))
+defineProperty("vbe_alt_right", globalPropertyf("tu154b2/custom/gauges/alt/vbe_alt_right"))
+
+local function altimeters_differ()
+	local power = get(bus27_volt_left) > 0 and get(bus27_volt_right) > 0 and get(vbe_1_on) > 0 and get(vbe_2_on) > 0
+	if power and get(ssos_alarmmsg) == 0 and math.abs(get(vbe_alt_left) - get(vbe_alt_right)) > 60 then
+		set(check_alt_left_lamp, 1)
+		set(check_alt_right_lamp, 1)
+	end
+end
+
 function update()
 	
 	passed = get(frame_time)
@@ -316,6 +427,8 @@ function update()
 	--switchers_check()
 	
 	lamps()
+	altimeters_differ()
+	srpbz_panel()
 	
 	if get(brightness) < 0.1 then set(brightness, 0.1) end
 

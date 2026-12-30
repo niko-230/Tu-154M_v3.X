@@ -347,12 +347,40 @@ end
 
 registerCommandHandler(PNP_head_right_R, 0, PNP_head_right_R_hnd)
 
+-- keyboard / joystick commands moved from xtlua T154.systems (2026-12-23), same names
+local function absu_hold_command(name, description, button)
+	registerCommandHandler(createCommand(name, description), 0, function(phase)
+		if phase == 0 then set(button, 1) elseif phase == 2 then set(button, 0) end
+		return 0
+	end)
+end
+absu_hold_command("t154/absu_reset", "T154 ABSU SBROS", absu_reset)
+absu_hold_command("t154/absu_zk", "T154 ABSU ZK", absu_zk)
+absu_hold_command("t154/absu_nvu", "T154 ABSU NVU", absu_nvu)
 
+-- turn handle: one press = 2 steps, held longer than 0.3 s = keeps turning and stops at the center
+local absu_hold_time = 0
 
+local function absu_roll_command(name, description, direction)
+	registerCommandHandler(createCommand(name, description), 0, function(phase)
+		local handle = get(absu_turn_handle)
+		if phase == 0 then
+			absu_hold_time = 0
+			if handle * direction < 50 then set(absu_turn_handle, handle + 2 * direction) end
+		elseif phase == 1 then
+			absu_hold_time = absu_hold_time + get(absu_frame_time)
+			if absu_hold_time > 0.3 and handle ~= 0 and handle * direction < 50 then
+				set(absu_turn_handle, handle + 2 * direction)
+			end
+		end
+		return 0
+	end)
+end
+defineProperty("absu_frame_time", globalPropertyf("tu154b2/custom/time/frame_time"))
+absu_roll_command("t154/absu_roll_left", "T154 ABSU Roll left", -1)
+absu_roll_command("t154/absu_roll_right", "T154 ABSU Roll right", 1)
 
-
-
-
-
-
-
+registerCommandHandler(createCommand("t154/absu_roll_center", "T154 ABSU Roll center"), 0, function(phase)
+	if phase == 0 then set(absu_turn_handle, 0) end
+	return 0
+end)

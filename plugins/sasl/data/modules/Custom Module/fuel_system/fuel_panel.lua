@@ -830,6 +830,26 @@ local function electric_meters()
 end
 
 
+-- 2026-12-23: at the lamp test the fuel lamps light one after another, moved here from xtlua (T154.zmisc2)
+local lamp_wave = { -- lamp, lights when the counter (from 3 down to 0) is not above this
+	{ fuel_pump_1, 0.8 }, { fuel_pump_2, 8.0 }, { fuel_pump_3, 1.6 }, { fuel_pump_4, 1.4 }, { fuel_pump_10, 1.2 }, { fuel_pump_11, 1.0 },
+	{ fuel_pump_left_5, 2.9 }, { fuel_pump_left_6, 2.7 }, { fuel_pump_left_7, 2.5 }, { fuel_pump_left_8, 2.3 }, { fuel_pump_left_9, 2.1 },
+	{ fuel_pump_right_5, 1.9 }, { fuel_pump_right_6, 1.7 }, { fuel_pump_right_7, 1.5 }, { fuel_pump_right_8, 1.1 }, { fuel_pump_right_9, 0.9 },
+	{ fuel_tank2_left_fail, 0.7 }, { fuel_tank2_right_fail, 0.5 }, { fuel_tank3_left_fail, 0.3 }, { fuel_tank3_right_fail, 0.1 },
+}
+local lamp_wave_counter = 3
+
+local function lamp_test_wave()
+	if get(test_lamps) > 0 and (get(bus27_volt_left) > 5 or get(bus27_volt_right) > 5) then
+		for _, lamp in ipairs(lamp_wave) do
+			if lamp_wave_counter > lamp[2] then set(lamp[1], 0) end
+		end
+		lamp_wave_counter = math.max(lamp_wave_counter - 11.25 * passed, 0)
+	else
+		lamp_wave_counter = 3
+	end
+end
+
 local sim_start_timer = 0
 
 function update()
@@ -863,5 +883,6 @@ if MASTER then
 end
 	electric_meters()
 	lamps()
+	lamp_test_wave()
 	
 end

@@ -2,6 +2,24 @@ print("This is the Tu154B-2 for XP12")
 size = { 4096, 4096 }
 print("Lua version is", _VERSION)
 
+-- 2026-12-23: the values made by xtlua were renamed from sim/custom/... to tu154m/custom/...
+-- (SASL cannot create names that start with sim/). Files that still ask for the old name
+-- (also the compiled ones) are given the new name here. Must stay above everything else.
+for _, finder in ipairs({ "globalProperty", "globalPropertyd", "globalPropertyf", "globalPropertyi", "globalPropertys",
+	"globalPropertyia", "globalPropertyiae", "globalPropertyfa", "globalPropertyfae" }) do
+	local original = _G[finder]
+	_G[finder] = function(name, ...)
+		if type(name) == "string" and string.sub(name, 1, 11) == "sim/custom/" then
+			name = "tu154m/custom/" .. string.sub(name, 12)
+		end
+		-- 2026-12-23: tu154m/custom/kontur/... renamed to tu154m/custom/mfd/... (the СРПБЗ values kontur/srpbz... keep their names)
+		if type(name) == "string" and string.sub(name, 1, 21) == "tu154m/custom/kontur/" and string.sub(name, 22, 26) ~= "srpbz" then
+			name = "tu154m/custom/mfd/" .. string.sub(name, 22)
+		end
+		return original(name, ...)
+	end
+end
+
 if jit and jit.os ~= "Windows" then
 	jit.off()
 	jit.flush()
@@ -133,6 +151,7 @@ components = {
 	dataref_creator_3 {}, -- failures datarefs
 	
 	save_state {}, -- safe current state
+	tablet {}, -- the tablet (EFB)
 	
 	time_logic {},
 	flap_aero {},
@@ -165,6 +184,7 @@ components = {
 	brake_system {},
 	sounds {},
 	panels_2d {},
+	walk {}, -- walking in and around the plane
 	--camera_shake {},
 
 

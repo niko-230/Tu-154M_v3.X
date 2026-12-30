@@ -635,3 +635,12 @@ components = {
 	}, 	
 
 }
+
+-- next checklist, moved from xtlua T154.systems (2026-12-23), same name
+registerCommandHandler(createCommand("t154/checklist_next", "T154 Checklist next"), 0, function(phase)
+	if phase == 0 then
+		local number = get(checklist_selected)
+		if number < 9 then set(checklist_selected, number + 1) else set(checklist_selected, 1) end
+	end
+	return 0
+end)

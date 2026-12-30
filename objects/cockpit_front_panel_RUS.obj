@@ -17047,7 +17047,7 @@ IDX 13870
 IDX 13852
 ATTR_layer_group Cockpit 0
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 TRIS 0 8967
 ATTR_solid_camera
 ATTR_light_level 0.000000 1.000000 tu154b2/custom/light/no_LIT
@@ -17885,7 +17885,7 @@ ANIM_begin
 # 2026-12-05 (user): SO-72M set set seated on the user's final box (box10.obj): face flat on the box top, centred, edges parallel to the box edges (user)
 ANIM_trans -0.000000 -0.000000 -0.000000 -0.000000 -0.000000 -0.000000 0 0 none
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 ATTR_cull
 ATTR_light_level 0.000000 1.000000 tu154b2/custom/light/no_LIT
 ATTR_no_solid_camera
@@ -17896,7 +17896,7 @@ ANIM_begin
 # 2026-12-05 (user): SO-72M set set seated on the user's final box (box10.obj): face flat on the box top, centred, edges parallel to the box edges (user)
 ANIM_trans -0.000000 -0.000000 -0.000000 -0.000000 -0.000000 -0.000000 0 0 none
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 ATTR_cull
 ATTR_light_level 0.000000 1.000000 tu154b2/custom/light/no_LIT
 ATTR_no_solid_camera
@@ -17907,7 +17907,7 @@ ANIM_begin
 # 2026-12-05 (user): SO-72M set set seated on the user's final box (box10.obj): face flat on the box top, centred, edges parallel to the box edges (user)
 ANIM_trans -0.000000 -0.000000 -0.000000 -0.000000 -0.000000 -0.000000 0 0 none
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 ATTR_cull
 ATTR_light_level 0.000000 1.000000 tu154b2/custom/light/no_LIT
 ATTR_no_solid_camera
@@ -17918,7 +17918,7 @@ ANIM_begin
 # 2026-12-05 (user): SO-72M set set seated on the user's final box (box10.obj): face flat on the box top, centred, edges parallel to the box edges (user)
 ANIM_trans -0.000000 -0.000000 -0.000000 -0.000000 -0.000000 -0.000000 0 0 none
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 ATTR_cull
 ATTR_light_level 0.000000 1.000000 tu154b2/custom/light/no_LIT
 ATTR_no_solid_camera

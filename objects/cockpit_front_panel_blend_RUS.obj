@@ -6164,11 +6164,11 @@ IDX 5375
 IDX 5376
 IDX 5345
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 ATTR_light_level 0.000000 1.000000 tu154b2/custom/lights/left_panel_flood
 ANIM_end
-# 2026-12-07 (user): VHF faces lit on/off with VHF power like Kurs-MP (vhf_cc = 1.2 when powered), not on the overhead knob
-ATTR_light_level 0.000000 1.200000 tu154b2/custom/radio/vhf1_cc
+# 2026-12-30 (user): VHF faces lit only when powered and the sun is low, like the KLN (main_panel.lua); not on the overhead knob
+ATTR_light_level 0.000000 1.000000 tu154b2/custom/lights/vhf1_face
 ATTR_no_cull
 TRIS 0 144
 ATTR_cull
@@ -6196,7 +6196,7 @@ TRIS 3954 528
 # --- appended: VHF_blend bezel piece, NEW second object, shared both cockpit versions (ungated), original TRIS 246 444 left untouched, winding pre-fixed ---
 ANIM_begin
 ANIM_hide 0.000000 0.000000 tu154b2/custom/b2/kontur_on
-ATTR_light_level 0.000000 1.200000 tu154b2/custom/radio/vhf2_cc
+ATTR_light_level 0.000000 1.000000 tu154b2/custom/lights/vhf2_face
 ATTR_no_cull
 TRIS 4482 144
 ATTR_cull
@@ -6205,7 +6205,7 @@ ANIM_end
 # --- V2-cockpit bezel, imported from user's own Blender-repositioned copy (import_VHF.obj); ATTR_no_cull ---
 ANIM_begin
 ANIM_hide 1.000000 1.000000 tu154b2/custom/b2/kontur_on
-ATTR_light_level 0.000000 1.200000 tu154b2/custom/radio/vhf2_cc
+ATTR_light_level 0.000000 1.000000 tu154b2/custom/lights/vhf2_face
 ATTR_no_cull
 TRIS 4626 144
 ATTR_cull
@@ -6217,7 +6217,7 @@ ANIM_begin
 # 2026-12-05 (user): SO-72M set set seated on the user's final box (box10.obj): face flat on the box top, centred, edges parallel to the box edges (user)
 ANIM_trans -0.000000 -0.000000 -0.000000 -0.000000 -0.000000 -0.000000 0 0 none
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 ATTR_cull
 # 2026-11-30 (user): SO-72M face lit when the set is powered (co72_mode > 0), no longer on the captain side panel flood knob
 ATTR_light_level 0.000000 1.000000 tu154b2/custom/tcas/co72_mode
@@ -6236,10 +6236,10 @@ ATTR_light_level_reset
 # its paint copied 1:1 from gps.png into free space of cockpit_front_panel_RUS.png (x 3780-4028, y 21-210); gps.obj, srpbz_knob_v1.obj, gps.png, gps_LIT.png retired
 ATTR_reset
 ANIM_begin
-ANIM_hide 0.000000 0.000000 sim/custom/b2/kontur_90th
+ANIM_hide 0.000000 0.000000 tu154m/custom/b2/kontur_90th
 ANIM_begin
 ANIM_trans 0.323937 -1.852558 -21.564591 0.323937 -1.852558 -21.564591 0 0 none
-ANIM_rotate 0.000000 -0.139148 -0.990272 0.000000 280.000000 0.000000 1.000000 sim/custom/kontur/srpbz_lit_set
+ANIM_rotate 0.000000 -0.139148 -0.990272 0.000000 280.000000 0.000000 1.000000 tu154m/custom/kontur/srpbz_lit_set
 ANIM_trans -0.323937 1.852558 21.564591 -0.323937 1.852558 21.564591 0 0 none
 ATTR_light_level 0.000000 1.000000 tu154b2/custom/light/no_LIT
 TRIS 5280 240
