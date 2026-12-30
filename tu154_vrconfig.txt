@@ -169,28 +169,28 @@ BEGIN_MANIP drag_axis tu154b2/custom/switchers/eng/fire_sensor_sel
 	DEG_PER_ACTION 15
 END_MANIP
 
-BEGIN_MANIP drag_axis sim/custom/co70_sqwk_1
-	ACTION axis_knob 0 7 1 sim/custom/co70_sqwk_1
+BEGIN_MANIP drag_axis tu154m/custom/co70_sqwk_1
+	ACTION axis_knob 0 7 1 tu154m/custom/co70_sqwk_1
 	DEG_PER_ACTION 30
 END_MANIP
 
-BEGIN_MANIP drag_axis sim/custom/co70_sqwk_4
-	ACTION axis_knob 0 7 1 sim/custom/co70_sqwk_4
+BEGIN_MANIP drag_axis tu154m/custom/co70_sqwk_4
+	ACTION axis_knob 0 7 1 tu154m/custom/co70_sqwk_4
 	DEG_PER_ACTION 30
 END_MANIP
 
-BEGIN_MANIP drag_axis sim/custom/co63_sqwk_4
-	ACTION axis_knob 0 7 1 sim/custom/co63_sqwk_4
+BEGIN_MANIP drag_axis tu154m/custom/co63_sqwk_4
+	ACTION axis_knob 0 7 1 tu154m/custom/co63_sqwk_4
 	DEG_PER_ACTION 30
 END_MANIP
 
-BEGIN_MANIP drag_axis sim/custom/co63_mode
-	ACTION axis_knob 0 2 1 sim/custom/co63_mode
+BEGIN_MANIP drag_axis tu154m/custom/co63_mode
+	ACTION axis_knob 0 2 1 tu154m/custom/co63_mode
 	DEG_PER_ACTION 30
 END_MANIP
 
-BEGIN_MANIP drag_axis sim/custom/co70_mode
-	ACTION axis_knob 0 3 -1 sim/custom/co70_mode
+BEGIN_MANIP drag_axis tu154m/custom/co70_mode
+	ACTION axis_knob 0 3 -1 tu154m/custom/co70_mode
 	DEG_PER_ACTION 30
 END_MANIP
 
