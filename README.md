@@ -116,30 +116,22 @@ This is a free community project. It is not affiliated with Tupolev, any airline
 ## What's new
 
 **3.3.5**
+- XTLua is no longer used
 - MFD-640 and Kontur are both available in the UNS cockpit
 - English cockpit textures
 - TAWS callouts follow EFB language settings
 - Winglets option
 - Effects added to brakes for overheating
-- KLN gets lit buttons in dark
-- XTLua is no longer used
 
 **3.3**
-- MFD-640 added, also shows the KLN route
+- MFD-640 added
 - Groza M-154 radar with full functionality
-- UNS-1 and its manual updated
-- Lower load on your system
 
-**3.2.3.1**
+**3.2**
 - Kontur shows the top of descent when all requirements are met
 - KURS-MP devices added for VOR operation
 - Soft engine covers with Civil ground equipment, hard covers with Military and Default
 - Visual and sound refinements
-
-**3.2.2**
-- Radar screens follow the chosen cockpit without a reload
-
-**3.2**
 - UNS-1 fully reworked to follow the original
 
 **3.1**
@@ -148,7 +140,7 @@ This is a free community project. It is not affiliated with Tupolev, any airline
 - EFB tables revised
 
 **3.0**
-- Engines, wings, fuselage and flight model reworked on the basis of Tu-154 B-2
+- Engines, wings, fuselage and flight model reworked on the basis of Tu-154 B-2 and original Tu-154M XP mods
 - Sound re-engineered
 - Digital devices recreated
 - Objects edited
