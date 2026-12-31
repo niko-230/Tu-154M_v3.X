@@ -153,7 +153,7 @@ cockpit_3d/generic/EFB/en/bg_pg4pu21-1.png|21395
 cockpit_3d/generic/EFB/en/bg_pg4pu21.png|20107
 cockpit_3d/generic/EFB/en/bg_pg5-1.png|115379
 cockpit_3d/generic/EFB/en/bg_pg5.png|4822
-cockpit_3d/generic/EFB/en/bg_pg51-1.png|107222
+cockpit_3d/generic/EFB/en/bg_pg51-1.png|111721
 cockpit_3d/generic/EFB/en/bg_pg51.png|4822
 cockpit_3d/generic/EFB/en/bg_pg52-1.png|120518
 cockpit_3d/generic/EFB/en/bg_pg52.png|22363
@@ -394,7 +394,7 @@ cockpit_3d/generic/EFB/ru/bg_pg4pu21-1.png|21214
 cockpit_3d/generic/EFB/ru/bg_pg4pu21.png|20107
 cockpit_3d/generic/EFB/ru/bg_pg5-1.png|134212
 cockpit_3d/generic/EFB/ru/bg_pg5.png|4822
-cockpit_3d/generic/EFB/ru/bg_pg51-1.png|129653
+cockpit_3d/generic/EFB/ru/bg_pg51-1.png|136239
 cockpit_3d/generic/EFB/ru/bg_pg51.png|4822
 cockpit_3d/generic/EFB/ru/bg_pg52-1.png|137960
 cockpit_3d/generic/EFB/ru/bg_pg52.png|22363
@@ -1424,7 +1424,7 @@ objects/kln_NML.png|4546445
 objects/lamps.obj|125005
 objects/lamps.png|212513
 objects/lamps_LIT.png|78188
-objects/lites.obj|5248
+objects/lites.obj|6169
 objects/lites.png|129191
 objects/outside_misc.obj|24495
 objects/outside_misc.png|1785341
@@ -1463,7 +1463,7 @@ objects/vm15_scale_LIT.png|37441
 objects/windshield_thermal_cabin.png|206144
 objects/windshield_thermal_out.png|162854
 objects/windshield_thermal_side.png|38209
-objects/wings.obj|1164948
+objects/wings.obj|1423344
 objects/wings.png|4590917
 objects/wings_NML.png|2782086
 objects/wipers.png|46180
@@ -1954,7 +1954,7 @@ plugins/sasl/data/modules/Custom Module/rectangle_ctr.lua|369
 plugins/sasl/data/modules/Custom Module/rectangle_ctr_fuel.lua|358
 plugins/sasl/data/modules/Custom Module/red_digit_strip.png|84245
 plugins/sasl/data/modules/Custom Module/rsbn_reds.png|6351
-plugins/sasl/data/modules/Custom Module/save_state.lua|129538
+plugins/sasl/data/modules/Custom Module/save_state.lua|129794
 plugins/sasl/data/modules/Custom Module/sounds/FE_top_sounds.lua|18581
 plugins/sasl/data/modules/Custom Module/sounds/cabin_sounds.lua|36376
 plugins/sasl/data/modules/Custom Module/sounds/cabin_sounds2.lua|19580
@@ -2855,7 +2855,7 @@ plugins/sasl/data/modules/configuration/wprefs.ini|274
 plugins/sasl/data/modules/main.lua|6083
 plugins/sasl/data/modules/state.txt|2716
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|78421
+plugins/sasl/data/output/SASLLog.txt|65966
 plugins/sasl/data/output/readme.txt|57
 plugins/sasl/data/scripts/init.lua|43226
 plugins/sasl/functions.txt|6374
@@ -2925,7 +2925,7 @@ sounds/systems/click.wav|2188
 sounds/systems/flap.wav|2188
 sounds/systems/gear.wav|2188
 sounds/weather/wind.wav|520560
-tu154.acf|2333897
+tu154.acf|2335672
 tu154_cockpit.obj|1836369
 tu154_icon11.png|129874
 tu154_icon11_thumb.png|10765
