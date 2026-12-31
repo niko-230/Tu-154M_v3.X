@@ -47767,7 +47767,7 @@ P acf/_n1_power_curve1 5.409999847
 P acf/_n1_power_curve2 5.409999847
 P acf/_n1_rated_thrust 100.000000000
 P acf/_n2_power_curve 1.000000000
-P acf/_name Tu-154M
+P acf/_name Tu-154M v3
 P acf/_new_plot_XP3D_cock/0 1
 P acf/_new_plot_outer_acf/0 1
 P acf/_no_default_chocks 1
@@ -54853,7 +54853,7 @@ GROUP EFB_ru
         CLICK_DY 0
 
       gen_pointer cfg
-        POS 2705.000000 173.000000
+        POS 2705.000000 129.000000
         IMAGE EFB/ru/config/cpt
         DATAREF 
         SHOW_EQUAL 1.000000 tu154m/custom/t154cfg/sync_baro
@@ -54867,7 +54867,7 @@ GROUP EFB_ru
         OFFSET 0.000000
 
       gen_pointer cfg
-        POS 2705.000000 173.000000
+        POS 2705.000000 129.000000
         IMAGE EFB/ru/config/fo
         DATAREF 
         SHOW_EQUAL 2.000000 tu154m/custom/t154cfg/sync_baro
@@ -54937,7 +54937,21 @@ GROUP EFB_ru
         OFFSET 0.000000
 
       gen_pointer cfg
-        POS 2702.000000 128.000000
+        POS 2707.000000 173.000000
+        IMAGE EFB/ru/config/off
+        DATAREF 
+        SHOW_EQUAL 0.000000 tu154m/custom/t154cfg/winglets
+        LIGHT_MODE GLASS_AUTO
+        LIGHT_RHEOSTAT 19
+        CORNERS 10.000000 -1.750000  10.000000 -2.000000  10.750000 -2.000000  10.750000 -1.750000
+        KEY_FRAME 0.000000 0.000000 1.000000
+        KEY_FRAME 1.000000 1.000000
+        IS_DRAGGABLE 0
+        IS_VERTICAL 1
+        OFFSET 0.000000
+
+      gen_pointer cfg
+        POS 2702.000000 84.000000
         IMAGE EFB/ru/config/kontur
         DATAREF 
         SHOW_EQUAL 1.000000 tu154b2/custom/b2/kontur_on
@@ -54951,7 +54965,7 @@ GROUP EFB_ru
         OFFSET 0.000000
 
       gen_pointer cfg
-        POS 2702.000000 128.000000
+        POS 2702.000000 84.000000
         IMAGE EFB/ru/config/kontur90
         DATAREF 
         SHOW_EQUAL 0.000000 tu154m/custom/b2/kontur_90th
@@ -54965,7 +54979,7 @@ GROUP EFB_ru
         OFFSET 0.000000
 
       gen_pointer cfg
-        POS 2703.000000 128.000000
+        POS 2703.000000 84.000000
         IMAGE EFB/ru/config/kontur80
         DATAREF 
         SHOW_EQUAL 0.000000 tu154m/custom/b2/kontur_pa_off
@@ -54979,7 +54993,7 @@ GROUP EFB_ru
         OFFSET 0.000000
 
       gen_pointer cfg
-        POS 2706.000000 87.000000
+        POS 2706.000000 43.000000
         IMAGE EFB/ru/config/off
         DATAREF 
         SHOW_EQUAL 0.000000 tu154m/custom/t154cfg/walk_icons
@@ -55133,6 +55147,20 @@ GROUP EFB_ru
         gen_trigger cmd
           POS 2698.000000 169.500000
           IMAGE EFB/ru/trnsp_1
+          COMMAND t154cfg/winglets
+          LIGHT_MODE GLASS_TRANS_AUOTO
+          LIGHT_RHEOSTAT 19
+          KEY_FRAME 0.000000 0.000000 1.000000
+          KEY_FRAME 1.000000 1.000000
+          CLICK_RADIUS 178.000000
+          CLICK_RADIUS_DY -160.000000
+          CURSOR DEFAULT
+          CLICK_DX 0
+          CLICK_DY 0
+
+        gen_trigger cmd
+          POS 2698.000000 125.500000
+          IMAGE EFB/ru/trnsp_1
           COMMAND t154cfg/changesyncbaro
           LIGHT_MODE GLASS_TRANS_AUOTO
           LIGHT_RHEOSTAT 19
@@ -55145,7 +55173,7 @@ GROUP EFB_ru
           CLICK_DY 0
 
         gen_trigger cmd
-          POS 2698.000000 126.500000
+          POS 2698.000000 82.500000
           IMAGE EFB/ru/trnsp_1
           COMMAND t154cfg/kontur_onoff
           SHOW_GREATER 1.000000 sim/flightmodel/failures/onground_all
@@ -55160,7 +55188,7 @@ GROUP EFB_ru
           CLICK_DY 0
 
         gen_trigger cmd
-          POS 2698.000000 82.500000
+          POS 2698.000000 38.500000
           IMAGE EFB/ru/trnsp_1
           COMMAND t154cfg/walk_icons
           LIGHT_MODE GLASS_TRANS_AUOTO
@@ -65166,7 +65194,7 @@ GROUP EFB_en
         CLICK_DY 0
 
       gen_pointer cfg
-        POS 2705.000000 173.000000
+        POS 2705.000000 129.000000
         IMAGE EFB/en/config/cpt
         DATAREF 
         SHOW_EQUAL 1.000000 tu154m/custom/t154cfg/sync_baro
@@ -65180,7 +65208,7 @@ GROUP EFB_en
         OFFSET 0.000000
 
       gen_pointer cfg
-        POS 2705.000000 173.000000
+        POS 2705.000000 129.000000
         IMAGE EFB/en/config/fo
         DATAREF 
         SHOW_EQUAL 2.000000 tu154m/custom/t154cfg/sync_baro
@@ -65250,7 +65278,21 @@ GROUP EFB_en
         OFFSET 0.000000
 
       gen_pointer cfg
-        POS 2702.000000 128.000000
+        POS 2707.000000 173.000000
+        IMAGE EFB/en/config/off
+        DATAREF 
+        SHOW_EQUAL 0.000000 tu154m/custom/t154cfg/winglets
+        LIGHT_MODE GLASS_AUTO
+        LIGHT_RHEOSTAT 19
+        CORNERS 10.000000 -1.750000  10.000000 -2.000000  10.750000 -2.000000  10.750000 -1.750000
+        KEY_FRAME 0.000000 0.000000 1.000000
+        KEY_FRAME 1.000000 1.000000
+        IS_DRAGGABLE 0
+        IS_VERTICAL 1
+        OFFSET 0.000000
+
+      gen_pointer cfg
+        POS 2702.000000 84.000000
         IMAGE EFB/en/config/kontur
         DATAREF 
         SHOW_EQUAL 1.000000 tu154b2/custom/b2/kontur_on
@@ -65264,7 +65306,7 @@ GROUP EFB_en
         OFFSET 0.000000
 
       gen_pointer cfg
-        POS 2702.000000 128.000000
+        POS 2702.000000 84.000000
         IMAGE EFB/en/config/kontur90
         DATAREF 
         SHOW_EQUAL 0.000000 tu154m/custom/b2/kontur_90th
@@ -65278,7 +65320,7 @@ GROUP EFB_en
         OFFSET 0.000000
 
       gen_pointer cfg
-        POS 2708.000000 128.000000
+        POS 2708.000000 84.000000
         IMAGE EFB/en/config/kontur80
         DATAREF 
         SHOW_EQUAL 0.000000 tu154m/custom/b2/kontur_pa_off
@@ -65292,7 +65334,7 @@ GROUP EFB_en
         OFFSET 0.000000
 
       gen_pointer cfg
-        POS 2702.000000 87.000000
+        POS 2702.000000 43.000000
         IMAGE EFB/en/config/off
         DATAREF 
         SHOW_EQUAL 0.000000 tu154m/custom/t154cfg/walk_icons
@@ -65446,6 +65488,20 @@ GROUP EFB_en
         gen_trigger cmd
           POS 2698.000000 169.500000
           IMAGE EFB/en/trnsp_1
+          COMMAND t154cfg/winglets
+          LIGHT_MODE GLASS_TRANS_AUOTO
+          LIGHT_RHEOSTAT 19
+          KEY_FRAME 0.000000 0.000000 1.000000
+          KEY_FRAME 1.000000 1.000000
+          CLICK_RADIUS 178.000000
+          CLICK_RADIUS_DY -160.000000
+          CURSOR DEFAULT
+          CLICK_DX 0
+          CLICK_DY 0
+
+        gen_trigger cmd
+          POS 2698.000000 125.500000
+          IMAGE EFB/en/trnsp_1
           COMMAND t154cfg/changesyncbaro
           LIGHT_MODE GLASS_TRANS_AUOTO
           LIGHT_RHEOSTAT 19
@@ -65458,7 +65514,7 @@ GROUP EFB_en
           CLICK_DY 0
 
         gen_trigger cmd
-          POS 2698.000000 126.500000
+          POS 2698.000000 82.500000
           IMAGE EFB/en/trnsp_1
           COMMAND t154cfg/kontur_onoff
           LIGHT_MODE GLASS_TRANS_AUOTO
@@ -65472,7 +65528,7 @@ GROUP EFB_en
           CLICK_DY 0
 
         gen_trigger cmd
-          POS 2698.000000 82.500000
+          POS 2698.000000 38.500000
           IMAGE EFB/en/trnsp_1
           COMMAND t154cfg/walk_icons
           LIGHT_MODE GLASS_TRANS_AUOTO
