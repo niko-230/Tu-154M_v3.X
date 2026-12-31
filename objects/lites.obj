@@ -27,8 +27,16 @@ LIGHT_PARAM full_custom_halo 18.757200 -3.303600 7.901099 0.00 0.24 0.00 0.10 20
 # 2026-10-29: white wing light from Tu-154M objects/lites.obj (ext_lights.lua white_light_*)
 ANIM_begin
 ANIM_hide -0.100000 0.500000 tu154b2/custom/lights/white_light_right
+ANIM_hide 0.500000 1.500000 tu154m/custom/t154cfg/winglets
 LIGHT_NAMED airplane_nav_tail 18.722138 -3.395296 8.569259
 LIGHT_PARAM full_custom_halo 18.722138 -3.395296 8.569259 0.24 0.25 0.25 0.10 20.00 0.00 -1.00 0.00 0.10
+ANIM_end
+# 2026-12-31: with winglets (tablet CONFIG - OTHER) the white light sits on the winglet
+ANIM_begin
+ANIM_hide -0.500000 0.500000 tu154m/custom/t154cfg/winglets
+ANIM_hide -0.100000 0.500000 tu154b2/custom/lights/white_light_right
+LIGHT_NAMED airplane_nav_tail 19.100000 -3.366000 9.040000
+LIGHT_PARAM full_custom_halo 19.100000 -3.366000 9.040000 0.24 0.25 0.25 0.10 20.00 0.00 -1.00 0.00 0.10
 ANIM_end
 ANIM_end
 ANIM_end
@@ -54,8 +62,16 @@ LIGHT_PARAM full_custom_halo -18.727200 -3.303600 7.901099 0.25 0.00 0.00 0.10 2
 # 2026-10-29: white wing light from Tu-154M objects/lites.obj (ext_lights.lua white_light_*)
 ANIM_begin
 ANIM_hide -0.100000 0.500000 tu154b2/custom/lights/white_light_left
+ANIM_hide 0.500000 1.500000 tu154m/custom/t154cfg/winglets
 LIGHT_NAMED airplane_nav_tail -18.717135 -3.392854 8.572902
 LIGHT_PARAM full_custom_halo -18.717135 -3.392854 8.572902 0.24 0.25 0.25 0.10 20.00 0.00 -1.00 0.00 0.10
+ANIM_end
+# 2026-12-31: with winglets (tablet CONFIG - OTHER) the white light sits on the winglet
+ANIM_begin
+ANIM_hide -0.500000 0.500000 tu154m/custom/t154cfg/winglets
+ANIM_hide -0.100000 0.500000 tu154b2/custom/lights/white_light_left
+LIGHT_NAMED airplane_nav_tail -19.100000 -3.366000 9.040000
+LIGHT_PARAM full_custom_halo -19.100000 -3.366000 9.040000 0.24 0.25 0.25 0.10 20.00 0.00 -1.00 0.00 0.10
 ANIM_end
 ANIM_end
 ANIM_end

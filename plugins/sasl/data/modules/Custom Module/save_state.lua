@@ -2053,14 +2053,15 @@ end
 -- 2026-12-24: moved here from xtlua (T154.config_i, T154.config), same names, commands, file and behaviour
 do
 	local CFG = "tu154m/custom/t154cfg/"
+	createGlobalPropertyf(CFG .. "winglets", 0) -- 2026-12-31: winglets, 0 = off, 1 = on; only the look (wings.obj, lites.obj)
 	local function cfg(name) return globalPropertyf(CFG .. name) end
 
 	-- order in the file, and the settings used when a livery has no file
 	local KEYS = { "ground", "has_autoladder", "has_antenna", "sync_baro", "sync_lights", "ear_effect", "slow_vario", "brake_heat",
-		"ppd_icing", "door_icing", "apu_heat_start", "walk_icons", "kontur_on_off", "mfd_or_kontur" }
+		"ppd_icing", "door_icing", "apu_heat_start", "walk_icons", "winglets", "kontur_on_off", "mfd_or_kontur" }
 	local function defaults()
 		return { ground = 0, has_autoladder = "NO", has_antenna = "NO", sync_baro = "NO", sync_lights = "NO", ear_effect = "NO",
-			slow_vario = "NO", brake_heat = "NO", ppd_icing = "NO", door_icing = "NO", apu_heat_start = "NO", walk_icons = "YES",
+			slow_vario = "NO", brake_heat = "NO", ppd_icing = "NO", door_icing = "NO", apu_heat_start = "NO", walk_icons = "YES", winglets = "NO",
 			kontur_on_off = "V2_KLN" }
 	end
 	local settings = defaults()
@@ -2098,6 +2099,7 @@ do
 		{ "door_icing", cfg("door_icing"), 1, 0 },
 		{ "apu_heat_start", cfg("apu_heat_start"), 1, 0 },
 		{ "walk_icons", cfg("walk_icons"), 1, 0 },
+		{ "winglets", cfg("winglets"), 1, 0 },
 	}
 	-- synchronisation of the two pilots: 0 = off, 1 = as the captain, 2 = as the first officer
 	local SYNC = { CPT = 1, FO = 2 }
@@ -2211,6 +2213,7 @@ do
 	switch_button("door_icing", "Door icing ON/OFF CFG", "door_icing")
 	switch_button("apu_start_heat", "APU heat start ON/OFF CFG", "apu_heat_start")
 	switch_button("walk_icons", "Walk_icons ON/OFF CFG", "walk_icons")
+	switch_button("winglets", "Winglets ON/OFF CFG", "winglets")
 
 	local function sync_button(command, description, key, property)
 		button(command, description, function() -- captain -> first officer -> off
