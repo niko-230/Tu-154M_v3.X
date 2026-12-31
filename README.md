@@ -118,6 +118,8 @@ This is a free community project. It is not affiliated with Tupolev, any airline
 **3.3.5**
 - MFD-640 and Kontur are both available in the UNS cockpit
 - English cockpit textures
+- TAWS callouts follow EFB language settings
+- Winglets option
 - Effects added to brakes for overheating
 - KLN gets lit buttons in dark
 - XTLua is no longer used
