@@ -107,6 +107,8 @@ local rotary_sound2_L = loadSample(moduleDirectory .. '/Custom Sounds/cursmp_L.w
 local rotary_sound2_R = loadSample(moduleDirectory .. '/Custom Sounds/cursmp_R.wav')
 local rotary_click_sound_L = loadSample(moduleDirectory .. '/Custom Sounds/rot_click_L.wav')
 local rotary_click_sound_R = loadSample(moduleDirectory .. '/Custom Sounds/rot_click_R.wav')
+local khz_sound_L = loadSample(moduleDirectory .. '/Custom Sounds/plastic_switch_L.wav') -- КУРС-МП right knob, same click as the RSBN channel toggle
+local khz_sound_R = loadSample(moduleDirectory .. '/Custom Sounds/plastic_switch_R.wav')
 local switcher_sound_L = loadSample(moduleDirectory .. '/Custom Sounds/metal_switch_L.wav')
 local switcher_sound_R = loadSample(moduleDirectory .. '/Custom Sounds/metal_switch_R.wav')
 local button_sound_L = loadSample(moduleDirectory .. '/Custom Sounds/plastic_btn_L.wav')
@@ -122,6 +124,8 @@ local text_font = loadFont(moduleDirectory .. '/Custom Module/digital7.ttf')
 
 local summ_L_last = 0
 local summ_R_last = 0
+local khz_L_last = 0
+local khz_R_last = 0
 local summ_last = 0
 local summ_mp_L_last = 0
 local summ_mp_R_last = 0
@@ -140,8 +144,8 @@ local function rotary()
 	local nav_right_sw = get(vhf_right)
 	local summ= nav_left_sw+ nav_right_sw
 	local summ_back= get(vhf_2_left)+get(vhf_2_right)+get(vhf_3_left)+get(vhf_3_right)
-	local summ_L = cursmp2_1_sw + cursmp2_2_sw
-	local summ_R = cursmp2_3_sw + cursmp2_4_sw
+	local summ_L = cursmp2_1_sw -- left knobs (MHz)
+	local summ_R = cursmp2_3_sw
 	local summ_mp_L=get(nav_course_1)
 	local summ_mp_R=get(nav_course_2)
 	local summ_dme=get(dme_1)+get(dme_2)
@@ -219,6 +223,43 @@ local function rotary()
 		setSampleGain(rotary_sound_R,gain_R*dist)
 		playSample(rotary_sound_L, false)
 		playSample(rotary_sound_R, false)
+	end
+	
+	-- right knobs (kHz). This file runs twice (УКВ 1 and 2), the click is played once, as on the RSBN
+	if khz_L_last ~= cursmp2_2_sw and get(num) == 0 then 		
+		local z_pos=get(pilot_Z)
+		local z_pos=get(pilot_Z)
+		local x_pos=get(pilot_X)
+		local plt_hdg=get(pilot_head)
+		local gain_L, gain_R = inn_balance (panel_left_x, panel_left_z, x_pos, z_pos , plt_hdg)
+		gain_L=gain_L*1000
+		gain_R=gain_R*1000
+		local dist=1
+		if z_pos-panel_left_z~=0 then
+			dist=math.min(1,1/math.sqrt(math.pow(z_pos-panel_left_z,2)+math.pow(x_pos-panel_left_x,2))/dist_gain)
+		end
+		setSampleGain(khz_sound_L,gain_L*dist)
+		setSampleGain(khz_sound_R,gain_R*dist)
+		playSample(khz_sound_L, false)
+		playSample(khz_sound_R, false)
+	end
+	
+	if khz_R_last ~= cursmp2_4_sw and get(num) == 0 then 		
+		local z_pos=get(pilot_Z)
+		local z_pos=get(pilot_Z)
+		local x_pos=get(pilot_X)
+		local plt_hdg=get(pilot_head)
+		local gain_L, gain_R = inn_balance (panel_right_x, panel_right_z, x_pos, z_pos , plt_hdg)
+		gain_L=gain_L*1000
+		gain_R=gain_R*1000
+		local dist=1
+		if z_pos-panel_right_z~=0 then
+			dist=math.min(1,1/math.sqrt(math.pow(z_pos-panel_right_z,2)+math.pow(x_pos-panel_right_x,2))/dist_gain)
+		end
+		setSampleGain(khz_sound_L,gain_L*dist)
+		setSampleGain(khz_sound_R,gain_R*dist)
+		playSample(khz_sound_L, false)
+		playSample(khz_sound_R, false)
 	end
 	
 	if summ_mp_L_last ~= summ_mp_L then 		
@@ -332,6 +373,8 @@ local function rotary()
 	summ_last = summ
 	summ_L_last = summ_L
 	summ_R_last = summ_R
+	khz_L_last = cursmp2_2_sw
+	khz_R_last = cursmp2_4_sw
 	summ_mp_L_last =summ_mp_L
     summ_mp_R_last =summ_mp_R
 	summ_dme_last=summ_dme
