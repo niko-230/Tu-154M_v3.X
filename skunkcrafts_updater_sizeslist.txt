@@ -1,6 +1,6 @@
 AviTab.json|124
 KLNconfig.txt|653
-README.md|6196
+README.md|6089
 airfoils/NACA 0009 (symmetrical).afl|25075
 airfoils/hstab.afl|25047
 airfoils/vstab.afl|24843
@@ -1789,7 +1789,7 @@ plugins/sasl/data/modules/Custom Module/lights_system/lights_system.lua|235
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu.lua|277
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_at.lua|18356
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_commands.lua|10865
-plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_controls.lua|79180
+plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_controls.lua|72396
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_fails.lua|17176
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_indicator.lua|1778
 plugins/sasl/data/modules/Custom Module/main_panel/absu/absu_integrator.lua|4943
@@ -1848,7 +1848,7 @@ plugins/sasl/data/modules/Custom Module/main_panel/radio/mrp.lua|4241
 plugins/sasl/data/modules/Custom Module/main_panel/radio/radio.lua|15200
 plugins/sasl/data/modules/Custom Module/main_panel/radio/radio_fails.lua|2509
 plugins/sasl/data/modules/Custom Module/main_panel/radio/spu.lua|15180
-plugins/sasl/data/modules/Custom Module/main_panel/radio/vhf.lua|15762
+plugins/sasl/data/modules/Custom Module/main_panel/radio/vhf.lua|17431
 plugins/sasl/data/modules/Custom Module/main_panel/radio_display.lua|915
 plugins/sasl/data/modules/Custom Module/main_panel/rmi.lua|6336
 plugins/sasl/data/modules/Custom Module/main_panel/rsbn/rsbn.lua|82
