@@ -100,7 +100,6 @@ This aircraft stands on the work of many people. Thank you to:
 - **Felis**: original author of the Tu-154M for X-Plane
 - **Ivan** and **Masterskaya**
 - **Unicode4all, Silver** and the **[Tu-154B2-CE](https://github.com/Unicode4all/Tu-154B2-CE)** team: the base of this aircraft
-- **Evgeny** and **Ilya**: community work on the Tu-154M to bring it into X-Plane 12
 - **[todirbg](https://github.com/todirbg/kln90b)**: KLN 90B
 - **TeaFox**: English cockpit textures base
 - **Barracuda73**: Interflug livery
