@@ -125,13 +125,13 @@ cockpit_3d/generic/EFB/en/bg_black-1.png|1154405160
 cockpit_3d/generic/EFB/en/bg_black.png|1154405160
 cockpit_3d/generic/EFB/en/bg_ie-1.png|3743092046
 cockpit_3d/generic/EFB/en/bg_ie.png|3865024947
-cockpit_3d/generic/EFB/en/bg_pg0-1.png|2787504920
+cockpit_3d/generic/EFB/en/bg_pg0-1.png|480327311
 cockpit_3d/generic/EFB/en/bg_pg0.png|1154405160
 cockpit_3d/generic/EFB/en/bg_pg2-1.png|3318190361
 cockpit_3d/generic/EFB/en/bg_pg2.png|1154405160
 cockpit_3d/generic/EFB/en/bg_pg21-1.png|1853123740
 cockpit_3d/generic/EFB/en/bg_pg21.png|1154405160
-cockpit_3d/generic/EFB/en/bg_pg21_err-1.png|3773165975
+cockpit_3d/generic/EFB/en/bg_pg21_err-1.png|2809790666
 cockpit_3d/generic/EFB/en/bg_pg21_err.png|782622787
 cockpit_3d/generic/EFB/en/bg_pg22-1.png|2251274208
 cockpit_3d/generic/EFB/en/bg_pg22.png|1154405160
@@ -366,13 +366,13 @@ cockpit_3d/generic/EFB/ru/bg_black-1.png|1154405160
 cockpit_3d/generic/EFB/ru/bg_black.png|1154405160
 cockpit_3d/generic/EFB/ru/bg_ie-1.png|1192114761
 cockpit_3d/generic/EFB/ru/bg_ie.png|3865024947
-cockpit_3d/generic/EFB/ru/bg_pg0-1.png|1891898530
+cockpit_3d/generic/EFB/ru/bg_pg0-1.png|3038675672
 cockpit_3d/generic/EFB/ru/bg_pg0.png|1154405160
 cockpit_3d/generic/EFB/ru/bg_pg2-1.png|751939178
 cockpit_3d/generic/EFB/ru/bg_pg2.png|1154405160
 cockpit_3d/generic/EFB/ru/bg_pg21-1.png|512342159
 cockpit_3d/generic/EFB/ru/bg_pg21.png|1154405160
-cockpit_3d/generic/EFB/ru/bg_pg21_err-1.png|684599663
+cockpit_3d/generic/EFB/ru/bg_pg21_err-1.png|1674168365
 cockpit_3d/generic/EFB/ru/bg_pg21_err.png|782622787
 cockpit_3d/generic/EFB/ru/bg_pg22-1.png|1310578448
 cockpit_3d/generic/EFB/ru/bg_pg22.png|1154405160
@@ -611,7 +611,7 @@ cockpit_3d/generic/KONTUR/INFO/bg_info-1.png|4091113464
 cockpit_3d/generic/KONTUR/INFO/bg_info.png|1367607999
 cockpit_3d/generic/KONTUR/INFO/bg_info_1-1.png|1873346252
 cockpit_3d/generic/KONTUR/INFO/bg_info_1.png|1367607999
-cockpit_3d/generic/KONTUR/INFO/bg_info_2-1.png|1045510223
+cockpit_3d/generic/KONTUR/INFO/bg_info_2-1.png|230347057
 cockpit_3d/generic/KONTUR/INFO/bg_info_2.png|1367607999
 cockpit_3d/generic/KONTUR/INFO/c_blue-1.png|1156791851
 cockpit_3d/generic/KONTUR/INFO/c_blue.png|1384809013
@@ -691,9 +691,9 @@ cockpit_3d/generic/KONTUR/MILES/bg_dist_3-1.png|546466168
 cockpit_3d/generic/KONTUR/MILES/bg_dist_3.png|1666422930
 cockpit_3d/generic/KONTUR/MILES/bg_dist_4-1.png|3766807049
 cockpit_3d/generic/KONTUR/MILES/bg_dist_4.png|1666422930
-cockpit_3d/generic/KONTUR/MILES/bg_dist_5-1.png|3024764040
+cockpit_3d/generic/KONTUR/MILES/bg_dist_5-1.png|3619304167
 cockpit_3d/generic/KONTUR/MILES/bg_dist_5.png|1666422930
-cockpit_3d/generic/KONTUR/MILES/bg_dist_6-1.png|2560219144
+cockpit_3d/generic/KONTUR/MILES/bg_dist_6-1.png|3395710507
 cockpit_3d/generic/KONTUR/MILES/bg_dist_6.png|1666422930
 cockpit_3d/generic/KONTUR/MILES/bg_dist_7-1.png|3213585093
 cockpit_3d/generic/KONTUR/MILES/bg_dist_7.png|1666422930
@@ -827,9 +827,9 @@ cockpit_3d/generic/KONTUR/bg_dist_3-1.png|1694055090
 cockpit_3d/generic/KONTUR/bg_dist_3.png|1666422930
 cockpit_3d/generic/KONTUR/bg_dist_4-1.png|3728246892
 cockpit_3d/generic/KONTUR/bg_dist_4.png|1666422930
-cockpit_3d/generic/KONTUR/bg_dist_5-1.png|1221517795
+cockpit_3d/generic/KONTUR/bg_dist_5-1.png|3395710507
 cockpit_3d/generic/KONTUR/bg_dist_5.png|1666422930
-cockpit_3d/generic/KONTUR/bg_dist_6-1.png|1584848467
+cockpit_3d/generic/KONTUR/bg_dist_6-1.png|2521437455
 cockpit_3d/generic/KONTUR/bg_dist_6.png|1666422930
 cockpit_3d/generic/KONTUR/bg_dist_7-1.png|2905682514
 cockpit_3d/generic/KONTUR/bg_dist_7.png|1666422930
@@ -843,9 +843,9 @@ cockpit_3d/generic/KONTUR/bg_hdg1-1.png|3121670279
 cockpit_3d/generic/KONTUR/bg_hdg1.png|603719015
 cockpit_3d/generic/KONTUR/bg_taws-1.png|2451603524
 cockpit_3d/generic/KONTUR/bg_taws.png|1666422930
-cockpit_3d/generic/KONTUR/bg_taws_test-1.png|1767759828
+cockpit_3d/generic/KONTUR/bg_taws_test-1.png|1924299968
 cockpit_3d/generic/KONTUR/bg_taws_test.png|1241613894
-cockpit_3d/generic/KONTUR/bg_tcas-1.png|2683333004
+cockpit_3d/generic/KONTUR/bg_tcas-1.png|2212816815
 cockpit_3d/generic/KONTUR/bg_tcas.png|1666422930
 cockpit_3d/generic/KONTUR/bg_tcas21-1.png|2454396628
 cockpit_3d/generic/KONTUR/bg_tcas21.png|1666422930
@@ -967,7 +967,7 @@ cockpit_3d/generic/KONTUR/no_rls-1.png|3548218113
 cockpit_3d/generic/KONTUR/no_rls.png|1122407880
 cockpit_3d/generic/KONTUR/no_stab-1.png|1608487240
 cockpit_3d/generic/KONTUR/no_stab.png|1288296576
-cockpit_3d/generic/KONTUR/no_taws-1.png|608445861
+cockpit_3d/generic/KONTUR/no_taws-1.png|3097500432
 cockpit_3d/generic/KONTUR/no_taws.png|1598579658
 cockpit_3d/generic/KONTUR/no_tcas-1.png|1116017128
 cockpit_3d/generic/KONTUR/no_tcas.png|1598579658
@@ -1574,7 +1574,7 @@ plugins/KLN90B/data/modules/configuration/widgetResources/SourceCodePro.ttf|1932
 plugins/KLN90B/data/modules/configuration/wprefs.ini|2973708068
 plugins/KLN90B/data/modules/main.lua|3535876057
 plugins/KLN90B/data/modules/popupsPositions.txt|1935643396
-plugins/KLN90B/data/modules/state.txt|3946474157
+plugins/KLN90B/data/modules/state.txt|3543657066
 plugins/KLN90B/data/output/SASLLog.txt|3340171792
 plugins/KLN90B/data/output/readme.txt|1889794412
 plugins/KLN90B/functions.txt|3249875689
@@ -1815,15 +1815,15 @@ plugins/sasl/data/modules/Custom Module/main_panel/eup53.lua|1690184004
 plugins/sasl/data/modules/Custom Module/main_panel/gns430.lua|1613272055
 plugins/sasl/data/modules/Custom Module/main_panel/ils_display.lua|1840264596
 plugins/sasl/data/modules/Custom Module/main_panel/ils_freq_text.lua|916794884
-plugins/sasl/data/modules/Custom Module/main_panel/kontur.lua|3346635597
+plugins/sasl/data/modules/Custom Module/main_panel/kontur.lua|4252024573
 plugins/sasl/data/modules/Custom Module/main_panel/mach_meters.lua|1123370734
-plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|1198262894
+plugins/sasl/data/modules/Custom Module/main_panel/main_panel.lua|2384071386
 plugins/sasl/data/modules/Custom Module/main_panel/mech_aneroid.lua|887324924
-plugins/sasl/data/modules/Custom Module/main_panel/mfd640.lua|1920910017
+plugins/sasl/data/modules/Custom Module/main_panel/mfd640.lua|1626353006
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-Medium.ttf|219253981
 plugins/sasl/data/modules/Custom Module/main_panel/mfd640_Roboto-OFL.txt|674222683
-plugins/sasl/data/modules/Custom Module/main_panel/mfd640_terrain_10m.bin|111736334
-plugins/sasl/data/modules/Custom Module/main_panel/mfd640_terrain_10m_CC-BY.txt|2752633948
+plugins/sasl/data/modules/Custom Module/main_panel/mfd640_terrain_4km.bin|3501311367
+plugins/sasl/data/modules/Custom Module/main_panel/mfd640_terrain_4km_NOAA.txt|1554141998
 plugins/sasl/data/modules/Custom Module/main_panel/mgv.lua|2062529328
 plugins/sasl/data/modules/Custom Module/main_panel/misc_fails.lua|3044151566
 plugins/sasl/data/modules/Custom Module/main_panel/misc_lamps.lua|2853498992
@@ -1835,20 +1835,20 @@ plugins/sasl/data/modules/Custom Module/main_panel/nvu/nvu_logic.lua|3508682884
 plugins/sasl/data/modules/Custom Module/main_panel/nvu/nvu_panel.lua|2689689171
 plugins/sasl/data/modules/Custom Module/main_panel/pkp.lua|1949808281
 plugins/sasl/data/modules/Custom Module/main_panel/pnp.lua|1607642456
-plugins/sasl/data/modules/Custom Module/main_panel/radar/radar.lua|1672184803
+plugins/sasl/data/modules/Custom Module/main_panel/radar/radar.lua|1508657135
 plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_angle_scale.png|395874987
 plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_line.png|786570983
 plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_mask_drift.png|2626403364
 plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_mask_drift2.png|2371221807
 plugins/sasl/data/modules/Custom Module/main_panel/radar/radar_screen.png|990455590
-plugins/sasl/data/modules/Custom Module/main_panel/radar_v1.lua|1633105368
+plugins/sasl/data/modules/Custom Module/main_panel/radar_v1.lua|2005130247
 plugins/sasl/data/modules/Custom Module/main_panel/radio/ark15.lua|2342067845
 plugins/sasl/data/modules/Custom Module/main_panel/radio/course_mp.lua|1786879442
 plugins/sasl/data/modules/Custom Module/main_panel/radio/mrp.lua|3143167202
 plugins/sasl/data/modules/Custom Module/main_panel/radio/radio.lua|2454135420
 plugins/sasl/data/modules/Custom Module/main_panel/radio/radio_fails.lua|1006523615
 plugins/sasl/data/modules/Custom Module/main_panel/radio/spu.lua|3269438356
-plugins/sasl/data/modules/Custom Module/main_panel/radio/vhf.lua|897526233
+plugins/sasl/data/modules/Custom Module/main_panel/radio/vhf.lua|4189767126
 plugins/sasl/data/modules/Custom Module/main_panel/radio_display.lua|1341484219
 plugins/sasl/data/modules/Custom Module/main_panel/rmi.lua|1269609717
 plugins/sasl/data/modules/Custom Module/main_panel/rsbn/rsbn.lua|1400300496
@@ -1983,7 +1983,7 @@ plugins/sasl/data/modules/Custom Module/start_system/start_logic.lua|2043990890
 plugins/sasl/data/modules/Custom Module/start_system/start_panel.lua|3308506748
 plugins/sasl/data/modules/Custom Module/start_system/start_system.lua|2800573749
 plugins/sasl/data/modules/Custom Module/switch_lit.lua|683674566
-plugins/sasl/data/modules/Custom Module/tablet.lua|877615161
+plugins/sasl/data/modules/Custom Module/tablet.lua|759664930
 plugins/sasl/data/modules/Custom Module/text_draw.lua|3880984230
 plugins/sasl/data/modules/Custom Module/texture.lua|2851819356
 plugins/sasl/data/modules/Custom Module/textureLit.lua|1441095145
@@ -2853,9 +2853,9 @@ plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro-LICENSE.tx
 plugins/sasl/data/modules/configuration/widgetResources/SourceCodePro.ttf|193207767
 plugins/sasl/data/modules/configuration/wprefs.ini|2180162431
 plugins/sasl/data/modules/main.lua|4073928515
-plugins/sasl/data/modules/state.txt|3871146792
+plugins/sasl/data/modules/state.txt|2898052843
 plugins/sasl/data/modulesdataref_creator_4.lua|0
-plugins/sasl/data/output/SASLLog.txt|1144373514
+plugins/sasl/data/output/SASLLog.txt|3085528435
 plugins/sasl/data/output/readme.txt|1889794412
 plugins/sasl/data/scripts/init.lua|2732355382
 plugins/sasl/functions.txt|3249875689
