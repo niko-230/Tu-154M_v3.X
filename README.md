@@ -103,9 +103,12 @@ This aircraft stands on the work of many people. Thank you to:
 - **Evgeny** and **Ilya**: community work on the Tu-154M to bring it into X-Plane 12
 - **[todirbg](https://github.com/todirbg/kln90b)**: KLN 90B
 - **TeaFox**: English cockpit textures base
+- **Barracuda73**: Interflug livery
+- **Atarium** - CSA and Slovak Republic liveries
+- **kychungdotcom** - LOT livery
 
 
-The UNS-1, MFD-640 and Groza radar scripts were written for this project. The Kontur script was rewritten for it, following the Kontur of the Tu-154B2-CE. The MFD-640 terrain map uses the [Earth topography 10 arc-minute grid](https://github.com/fatiando-data/earth-topography-10arcmin) by the Fatiando a Terra project (CC-BY 4.0, converted for this aircraft).
+The UNS-1, MFD-640 and Groza radar scripts were written for this project. The Kontur script was rewritten for it, following the Kontur of the Tu-154B2-CE. The MFD-640 terrain map uses the ETOPO2v2 world height data by NOAA, converted for this aircraft.
 
 ## License
 
