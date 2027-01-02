@@ -1,0 +1,8 @@
+mfd640_terrain_4km.bin - world terrain heights for the MFD-640 TERR and MAP pictures (used beyond the
+scenery X-Plane has loaded).
+
+Data: ETOPO2v2, 2-minute Gridded Global Relief Data, NOAA National Geophysical Data Center, 2006
+(public domain, U.S. Government). Copy taken from https://ian.macky.net/pat/etopo2v2/
+
+Changes made for this aircraft: sea depths removed (sea = 0), land heights rounded to 20 m, Antarctica
+averaged to 10 arc-minutes in longitude, compressed in blocks of 1 x 1 degree (read by mfd640.lua).

@@ -426,10 +426,12 @@ local function pages()
 end
 
 -- start screens: timer_start counts from 21.5 down to 2, or from 30 to 25 (battery empty)
-local function starting()
+-- 2027-01-02 (user): counted in real time, the same at any FPS: 0.9 in a second = as it was at 60 FPS; the last picture (10 to 3) stays 3 seconds
+local function starting(passed)
 	d.power_lit = d.timer_start > 0 and 1 or 0
 	if switched_on and d.timer_start == 0 then d.timer_start = d.battery_q > 1 and 21.5 or 30 end
-	if d.timer_start > 2 then d.timer_start = d.timer_start - 0.015 end
+	local speed = d.timer_start > 3 and d.timer_start <= 10 and 7 / 3 or 0.9
+	if d.timer_start > 2 then d.timer_start = d.timer_start - speed * math.min(passed, 0.4) end
 	if d.timer_start > 22 and d.timer_start < 25 then
 		switch_off()
 		d.popup_5 = 0
@@ -697,7 +699,7 @@ if sasl.registerFlightLoop and sasl.scheduleFlightLoop then
 			to_avitab("panel_powered", d.power)
 			battery(passed)
 			pages()
-			starting()
+			starting(passed)
 			avitab_window()
 		end
 		return -1 -- every frame

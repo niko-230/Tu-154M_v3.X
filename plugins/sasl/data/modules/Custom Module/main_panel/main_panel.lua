@@ -424,6 +424,172 @@ local function cockpit_v2_logic()
 	end
 end
 
+-- 2027-01-02 (user): rain for the three radars (mfd640.lua, kontur.lua, radar/radar.lua). In many kinds of weather getWeatherAtLocation does not know where
+-- the showers are (the same answer everywhere), so the amount of rain comes from X-Plane's own weather radar output (RADR, points around
+-- the plane, over the network connection inside this computer). Where there is no point yet the old answer stays. Runs only while a radar needs it.
+local rain_feed = { clock = 0, asked = -1000 }
+do
+	local F = rain_feed
+	local POINTS = "60"   -- per frame
+	local KEEP = 300      -- seconds a point is valid
+	local REACH = 6       -- minutes of arc to the nearest known point
+	local floor = math.floor
+	local plane_lat = globalPropertyd("sim/flightmodel/position/latitude")
+	local plane_lon = globalPropertyd("sim/flightmodel/position/longitude")
+	local rain, seen, count = {}, {}, 0
+	local ok, ffi = pcall(require, "ffi")
+	local net, socket, address, packet, numbers, windows
+	local sent, heard, next_note, notes, got = -1000, -1000, 0, 0, 0
+
+	local function key(i, j) return (i + 5400) * 21600 + j % 21600 end -- minutes of latitude, longitude
+
+	local function open()
+		windows = ffi.os == "Windows"
+		if windows then
+			pcall(ffi.cdef, "uintptr_t socket(int, int, int);")
+			pcall(ffi.cdef, "int sendto(uintptr_t, const char *, int, int, const void *, int);")
+			pcall(ffi.cdef, "int recv(uintptr_t, char *, int, int);")
+			pcall(ffi.cdef, "int ioctlsocket(uintptr_t, long, unsigned long *);")
+			pcall(ffi.cdef, "int closesocket(uintptr_t);")
+			net = ffi.load("ws2_32")
+		else
+			pcall(ffi.cdef, "int socket(int, int, int);")
+			pcall(ffi.cdef, "ssize_t sendto(int, const void *, size_t, int, const void *, unsigned int);")
+			pcall(ffi.cdef, "ssize_t recv(int, void *, size_t, int);")
+			pcall(ffi.cdef, "int close(int);")
+			net = ffi.C
+		end
+		local port = 49000
+		local prefs = io.open(sasl.getXPlanePath() .. "/Output/preferences/X-Plane.prf", "r")
+		if prefs then
+			port = tonumber(string.match(prefs:read("*a"), "_rcv_port (%d+)")) or port
+			prefs:close()
+		end
+		address = ffi.new("uint8_t[16]")
+		if ffi.os == "OSX" then address[0], address[1] = 16, 2 else address[0] = 2 end
+		address[2], address[3], address[4], address[7] = floor(port / 256), port % 256, 127, 1
+		packet, numbers = ffi.new("char[256]"), ffi.new("float[6]")
+		local s = net.socket(2, 2, windows and 17 or 0)
+		if windows then
+			if s == ffi.cast("uintptr_t", -1) then error("no socket") end
+			net.ioctlsocket(s, ffi.cast("long", 0x8004667E), ffi.new("unsigned long[1]", 1)) -- do not wait for data
+		elseif s < 0 then error("no socket") end
+		socket = s
+	end
+
+	local function request(points)
+		local text = "RADR\0" .. points .. string.rep("\0", 10 - #points)
+		net.sendto(socket, text, #text, 0, address, 16)
+		sent = F.clock
+	end
+
+	local function receive()
+		local flags = windows and 0 or ffi.os == "OSX" and 0x80 or 0x40 -- do not wait for data
+		for _ = 1, 500 do
+			local n = tonumber(net.recv(socket, packet, 256, flags))
+			if n < 0 then return end
+			if n >= 29 and ffi.string(packet, 4) == "RADR" then
+				ffi.copy(numbers, packet + 5, 24)
+				local lon, lat, amount = numbers[0], numbers[1], numbers[5]
+				if lat >= -90 and lat <= 90 and lon >= -180 and lon <= 180 and amount >= 0 and amount < 1000 then
+					local k = key(floor(lat * 60 + 0.5), floor(lon * 60 + 0.5))
+					if not seen[k] then count = count + 1 end
+					rain[k], seen[k] = math.min(1, amount), F.clock
+					heard, got = F.clock, got + 1
+				end
+			end
+		end
+	end
+
+	local function forget() rain, seen, count = {}, {}, 0 end
+
+	local function amount_at(lat, lon) -- the nearest known point, nil = none
+		if count == 0 then return nil end
+		local i, j, old = floor(lat * 60 + 0.5), floor(lon * 60 + 0.5), F.clock - KEEP
+		for r = 0, REACH do
+			local best, value = 1e9
+			for di = -r, r do
+				for dj = -r, r, (di == -r or di == r or r == 0) and 1 or 2 * r do
+					local k = key(i + di, j + dj)
+					local t = seen[k]
+					if t and t > old and di * di + dj * dj < best then best, value = di * di + dj * dj, rain[k] end
+				end
+			end
+			if value then return value end
+		end
+	end
+
+	local function note() -- a few lines for Log.txt after the start
+		if notes >= 10 or F.clock < next_note then return end
+		next_note, notes = F.clock + 30, notes + 1
+		local a, b, c, d, wet, most = 999, -999, 999, -999, 0, 0
+		for k, v in pairs(rain) do
+			local i, j = floor(k / 21600) - 5400, (k + 10800) % 21600 - 10800
+			a, b, c, d = math.min(a, i / 60), math.max(b, i / 60), math.min(c, j / 60), math.max(d, j / 60)
+			if v > 0.005 then wet = wet + 1 end
+			if v > most then most = v end
+		end
+		print(string.format("RADAR RAIN: packets=%d points=%d with_rain=%d most=%.3f lat %.2f..%.2f lon %.2f..%.2f plane %.2f %.2f",
+			got, count, wet, most, a, b, c, d, get(plane_lat), get(plane_lon)))
+	end
+
+	local function work()
+		local wanted = F.clock - F.asked < 60 or get(cockpit_v1) > 0 and get(radar_panel_lit) > 0
+		if not wanted then
+			if F.running then request("0") F.running = false forget() end
+			if socket then receive() forget() end
+			return
+		end
+		if not socket then open() end
+		if not F.running then F.running, next_note, heard = true, F.clock + 10, -1000 request(POINTS)
+		elseif F.clock - heard > 10 and F.clock - sent > 10 then request(POINTS) end
+		local lat, lon = get(plane_lat), get(plane_lon)
+		if F.lat and (math.abs(lat - F.lat) > 0.5 or math.abs((lon - F.lon + 180) % 360 - 180) > 1) or count > 150000 then forget() end -- new place
+		F.lat, F.lon = lat, lon
+		receive()
+		note()
+	end
+
+	local function stopped(why)
+		F.broken = true
+		forget()
+		print("RADAR RAIN: not available, the radars use the old answer: " .. tostring(why))
+	end
+
+	function F.update(passed)
+		F.clock = F.clock + passed
+		if F.broken then return end
+		local fine, why = pcall(work)
+		if not fine then stopped(why) end
+	end
+
+	function F.close()
+		if not socket then return end
+		pcall(function()
+			request("0")
+			if windows then net.closesocket(socket) else net.close(socket) end
+		end)
+		socket = nil
+	end
+
+	if not ok then
+		stopped(ffi)
+	elseif sasl.weather and sasl.weather.getWeatherAtLocation then
+		local old_answer = sasl.weather.getWeatherAtLocation
+		sasl.weather.getWeatherAtLocation = function(lat, lon, altitude)
+			F.asked = F.clock
+			local w = old_answer(lat, lon, altitude)
+			local amount = amount_at(lat, lon)
+			if amount then
+				if type(w) ~= "table" then w = {} end
+				w.precipRate = amount
+			end
+			return w
+		end
+	end
+end
+function onModuleDone() rain_feed.close() end
+
 function update()
 	local first = not loaded
 	if first then
@@ -447,6 +613,7 @@ function update()
 		set(mfd_left.power, 0)
 		set(mfd_right.power, 0)
 	end
+	rain_feed.update(get(frame_period))
 	updateAll(components)
 	if kontur then
 		set(mfd_left.power, power_l)

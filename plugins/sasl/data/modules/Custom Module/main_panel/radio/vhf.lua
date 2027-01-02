@@ -70,8 +70,6 @@ local panel_left_x=-0.20488098
 local panel_left_z=-22.709684
 local panel_right_x=0.20488098
 local panel_right_z=-22.709684
-local panel_back_x=-0.90043336
-local panel_back_z=-21.377966
 local dist_gain=5
 
 
@@ -126,24 +124,42 @@ local summ_L_last = 0
 local summ_R_last = 0
 local khz_L_last = 0
 local khz_R_last = 0
-local summ_last = 0
+local vhf_left_last = 0
+local vhf_right_last = 0
+local own_2_left_last = 0
+local own_2_right_last = 0
 local summ_mp_L_last = 0
 local summ_mp_R_last = 0
 local summ_dme_last=0
 local summ_but_last=0
 local summ_sw_last=0
-local summ_back_last=0
 local sd_vol_1_last=0
 local sd_vol_2_last=0
+
+-- one place and one level for all УКВ knobs in both cockpits
+local function vhf_knob_sound(sound_L, sound_R, level)
+	local z_pos = get(pilot_Z)
+	local x_pos = get(pilot_X)
+	local gain_L, gain_R = inn_balance(panel_x, panel_z, x_pos, z_pos, get(pilot_head))
+	local dist = 1
+	if z_pos - panel_z ~= 0 then
+		dist = math.min(1, 1 / math.sqrt(math.pow(z_pos - panel_z, 2) + math.pow(x_pos - panel_x, 2)) / dist_gain)
+	end
+	setSampleGain(sound_L, gain_L * level * dist)
+	setSampleGain(sound_R, gain_R * level * dist)
+	playSample(sound_L, false)
+	playSample(sound_R, false)
+end
+
 local function rotary()
     local cursmp2_1_sw = get(cursmp2_1)
     local cursmp2_2_sw = get(cursmp2_2)
     local cursmp2_3_sw = get(cursmp2_3)
     local cursmp2_4_sw = get(cursmp2_4)
-	local nav_left_sw = get(vhf_left)
-	local nav_right_sw = get(vhf_right)
-	local summ= nav_left_sw+ nav_right_sw
-	local summ_back= get(vhf_2_left)+get(vhf_2_right)+get(vhf_3_left)+get(vhf_3_right)
+	local vhf_left_sw = get(vhf_left) % 36 -- update() turns these knobs back by 36, that is not a click
+	local vhf_right_sw = get(vhf_right) % 36
+	local own_2_left_sw = get(vhf_2_left) + get(vhf_3_left)
+	local own_2_right_sw = get(vhf_2_right) + get(vhf_3_right)
 	local summ_L = cursmp2_1_sw -- left knobs (MHz)
 	local summ_R = cursmp2_3_sw
 	local summ_mp_L=get(nav_course_1)
@@ -154,40 +170,15 @@ local function rotary()
 	local sd_vol_1=get(sd_1_vol)
 	local sd_vol_2=get(sd_2_vol)
 	
-	if summ_back_last ~= summ_back and get(kont)==1 then
-		local z_pos=get(pilot_Z)
-		local z_pos=get(pilot_Z)
-		local x_pos=get(pilot_X)
-		local plt_hdg=get(pilot_head)
-		local gain_L, gain_R = inn_balance (panel_back_x, panel_back_z, x_pos, z_pos , plt_hdg)
-		gain_L=gain_L*700
-		gain_R=gain_R*700
-		local dist=1
-		if z_pos-panel_back_z~=0 then
-			dist=math.min(1,1/math.sqrt(math.pow(z_pos-panel_back_z,2)+math.pow(x_pos-panel_back_x,2))/dist_gain)
-		end
-		setSampleGain(rotary_sound_L,gain_L*dist)
-		setSampleGain(rotary_sound_R,gain_R*dist)
-		playSample(rotary_sound_L, false)
-		playSample(rotary_sound_R, false)
-	elseif summ_last ~= summ then 		
-		local z_pos=get(pilot_Z)
-		local z_pos=get(pilot_Z)
-		local x_pos=get(pilot_X)
-		local plt_hdg=get(pilot_head)
-		local gain_L, gain_R = inn_balance (panel_x, panel_z, x_pos, z_pos , plt_hdg)
-		gain_L=gain_L*700
-		gain_R=gain_R*700
-		local dist=1
-		if z_pos-panel_z~=0 then
-			dist=math.min(1,1/math.sqrt(math.pow(z_pos-panel_z,2)+math.pow(x_pos-panel_x,2))/dist_gain)
-		end
-		setSampleGain(rotary_sound_L,gain_L*dist)
-		setSampleGain(rotary_sound_R,gain_R*dist)
-		playSample(rotary_sound_L, false)
-		playSample(rotary_sound_R, false)
+	-- УКВ knobs: left = com sound, right = the RSBN click (same level as the КУРС-МП right knobs).
+	-- This file runs twice: each copy plays its own radio, УКВ 2 of cockpit v1 is played by the first copy only
+	local own_2 = get(kont) == 1 and get(num) == 0
+	if vhf_left_last ~= vhf_left_sw or (own_2 and own_2_left_last ~= own_2_left_sw) then
+		vhf_knob_sound(rotary_sound_L, rotary_sound_R, 700)
 	end
-	
+	if vhf_right_last ~= vhf_right_sw or (own_2 and own_2_right_last ~= own_2_right_sw) then
+		vhf_knob_sound(khz_sound_L, khz_sound_R, 1000)
+	end
 	
 	if summ_L_last ~= summ_L then 		
 		local z_pos=get(pilot_Z)
@@ -370,7 +361,8 @@ local function rotary()
 	end
 	
 	
-	summ_last = summ
+	vhf_left_last = vhf_left_sw
+	vhf_right_last = vhf_right_sw
 	summ_L_last = summ_L
 	summ_R_last = summ_R
 	khz_L_last = cursmp2_2_sw
@@ -380,7 +372,8 @@ local function rotary()
 	summ_dme_last=summ_dme
 	summ_but_last=summ_but
 	summ_sw_last=summ_sw
-	summ_back_last=summ_back
+	own_2_left_last = own_2_left_sw
+	own_2_right_last = own_2_right_sw
 	sd_vol_1_last=sd_vol_1
 	sd_vol_2_last=sd_vol_2
 	

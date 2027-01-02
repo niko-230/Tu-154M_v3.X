@@ -893,30 +893,20 @@
 [TU154M INFO]: [LUA]: requesting	uns_core
 [TU154M INFO]: [LUA]: loading	uns_popup
 [TU154M INFO]: [LUA]: requesting	uns_core
-[TU154M INFO]: Scripts loading time: 0.7953
+[TU154M INFO]: Scripts loading time: 0.8630
 [TU154M INFO]: Module loaded
 [TU154M INFO]: Initializing modules...
 [TU154M INFO]: Modules initialization done
 [TU154M INFO]: [LUA]: "crew_voices"	PREPARE
 [TU154M INFO]: [LUA]: "save_state"	reading last state: OK
-[TU154M INFO]: [LUA]: loading	kept_mfd_kontur
-[TU154M ERROR]: [LUA]: can't load component	kept_mfd_kontur
-[TU154M ERROR]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:221 in function <__index>
-[TU154M ERROR]: [STACK]:| ...3/plugins/sasl/data/modules/Custom Module/save_state.lua:1035 in function <mfd_kontur_of_state>
-[TU154M ERROR]: [STACK]:| ...3/plugins/sasl/data/modules/Custom Module/save_state.lua:1059 in function <write_file>
-[TU154M ERROR]: [STACK]:| ...3/plugins/sasl/data/modules/Custom Module/save_state.lua:2436 in function <update>
-[TU154M ERROR]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProcessing.lua:114 in function <updateAll>
-[TU154M ERROR]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:77 in function <update>
-[TU154M ERROR]: [STACK]:| ...
-[TU154M INFO]: [LUA]: loading	kept_mfd_kontur
-[TU154M ERROR]: [LUA]: can't load component	kept_mfd_kontur
-[TU154M ERROR]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:221 in function <__index>
-[TU154M ERROR]: [STACK]:| ...3/plugins/sasl/data/modules/Custom Module/save_state.lua:1035 in function <mfd_kontur_of_state>
-[TU154M ERROR]: [STACK]:| ...3/plugins/sasl/data/modules/Custom Module/save_state.lua:1059 in function <write_file>
-[TU154M ERROR]: [STACK]:| ...3/plugins/sasl/data/modules/Custom Module/save_state.lua:2436 in function <update>
-[TU154M ERROR]: [STACK]:| ...aft/Tu-154M_v3/plugins/sasl/data/init/initProcessing.lua:114 in function <updateAll>
-[TU154M ERROR]: [STACK]:| .../Aircraft/Tu-154M_v3/plugins/sasl/data/init/initMain.lua:77 in function <update>
-[TU154M ERROR]: [STACK]:| ...
+[TU154M INFO]: [LUA]: "main_panel"	RADAR RAIN: packets=285 points=285 with_rain=147 most=0.292 lat 40.23..41.30 lon 21.83..27.77 plane 42.07 24.84
+[TU154M INFO]: [LUA]: requesting	uns_core
+[TU154M INFO]: [LUA]: "main_panel"	RADAR RAIN: packets=1131 points=1072 with_rain=636 most=0.308 lat 40.07..44.05 lon 21.83..27.77 plane 42.07 24.84
+[TU154M INFO]: [LUA]: "main_panel"	RADAR RAIN: packets=1992 points=1072 with_rain=636 most=0.308 lat 40.07..44.05 lon 21.83..27.77 plane 42.07 24.84
+[TU154M INFO]: [LUA]: "main_panel"	RADAR RAIN: packets=2844 points=1072 with_rain=635 most=0.310 lat 40.07..44.05 lon 21.83..27.77 plane 42.07 24.84
+[TU154M INFO]: [LUA]: "main_panel"	RADAR RAIN: packets=3689 points=1072 with_rain=634 most=0.310 lat 40.07..44.05 lon 21.83..27.77 plane 42.07 24.84
+[TU154M INFO]: [LUA]: "main_panel"	RADAR RAIN: packets=4523 points=1076 with_rain=636 most=0.308 lat 40.07..44.07 lon 21.83..27.77 plane 42.07 24.84
+[TU154M INFO]: [LUA]: "main_panel"	RADAR RAIN: packets=5296 points=1076 with_rain=636 most=0.310 lat 40.07..44.07 lon 21.83..27.77 plane 42.07 24.84
 [TU154M INFO]: Disabling...
 [TU154M INFO]: [LUA]: "flight_controls"	flight controls released
 [TU154M INFO]: [LUA]: "rud_logic"	throttles released

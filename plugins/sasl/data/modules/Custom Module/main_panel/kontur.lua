@@ -25,13 +25,12 @@ local function num(name) return globalProperty(name) end
 local chosen = globalPropertyi(K .. "kontur")
 local cockpit_v1 = globalPropertyi(B .. "b2/kontur_on")
 local frame_time = globalPropertyf(B .. "time/frame_time")
-local startup_running = globalPropertyi("sim/operation/prefs/startup_running")
 local dist_mode = globalPropertyf(K .. "dist_mode_l")      -- 1 = nautical miles
 local dist_mode_r = globalPropertyf(K .. "dist_mode_r")
 local radar_lit = globalPropertyf(K .. "weather_lit")      -- radar on, with power, not failed
 local radar_mode = globalPropertyf(K .. "weather_mode")    -- WX panel: 0 TEST, 1 WX, 2 WX/TURB, 3 MAP
 local radar_gain = globalPropertyf(K .. "rru_l")
-local radar_tilt = globalPropertyf("tu154/mfd/tilt_set")
+local radar_tilt = globalPropertyf("sim/cockpit2/EFIS/EFIS_weather_tilt") -- 2027-01-02: angle used by the radar (TILT knob, or the real antenna angle in auto), set by radar_v1.lua
 local radar_auto = num("sim/cockpit2/EFIS/EFIS_weather_auto_tilt")
 local nav_select = globalPropertyi(B .. "switchers/nav_select") -- 0 = UNS, 1 = KLN
 
@@ -61,6 +60,7 @@ local transponder = globalPropertyf("sim/cockpit/radios/transponder_mode")
 local taws_message = globalPropertyi(B .. "taws/taws_message")
 local taws_ready = globalPropertyi(B .. "taws/disp_rdy")
 local taws_mode = globalPropertyi(B .. "taws/mode_set")
+local traffic_det = globalPropertyi(B .. "tcas/traffic_det")
 local tcas_screen = globalPropertyi(B .. "tcas/screen_mode")
 local tcas_power = globalPropertyf("tu154m/custom/tcas2000/tcas_pwr")
 local ils = {}
@@ -136,7 +136,13 @@ local units = {
 	new_unit("right", 2041.5, "sim/cockpit2/switches/instrument_brightness_ratio[15]", "kntr_2_brt_sw"),
 }
 local rng_wx = 3 -- one radar: the same range on both units
-local radar_started = false -- 2026-12-28 (user): ГОТОВ until the right soft button on the radar page is pressed (as the M donor); one radar for both units
+-- 2027-01-02 (user): modes as in the manual of the real Kontur-10Ц (АВ1.000.179-51РЭ, 3.1.1.4 - 3.1.1.6), one radar for both units:
+-- ГОТОВ -> КОНТРОЛЬ -> МЕТЕО -> ЗЕМЛЯ -> МЕТЕО ... with the lower right key, held 4 s = ГОТОВ. The MODE knob of the radar panel
+-- does the same when it is turned; what was used last counts.
+local READY, TEST, WEATHER, GROUND_MAP = 0, 1, 2, 3
+local radar = { state = READY, time = 0, knob = nil }
+local radar_out = globalPropertyi(B .. "radar/mode_set")   -- for radar_v1.lua: 2 ready, 1 test, 3 weather, 4 ground
+local function radar_set(state) radar.state, radar.time = state, 0 end
 local working = false
 
 local function pages_off(u)
@@ -183,7 +189,7 @@ local keys = {
 		if u.info > 0 then u.info, u.nav, u.wx, u.taws = 0, 0, 0, 0
 		elseif u.tcas > 0 then u.wx_aux = (u.wx_aux == 0 and get(radar_lit) == 1) and 1 or 0
 		elseif u.taws > 0 then u.taws = (u.taws == 1 and get(taws_ready) == 1) and 2 or 1
-		elseif u.wx > 0 and get(radar_lit) == 1 and floor(get(radar_mode) + 0.5) > 0 then radar_started = not radar_started end -- ГОТОВ / МЕТЕО, ЗЕМЛЯ
+		elseif u.wx > 0 and u.menu < 1 and get(radar_lit) == 1 then radar_set(radar.state == GROUND_MAP and WEATHER or radar.state + 1) end
 	end,
 	info = function(u) if u.menu > 0 then u.menu = 0 end end,
 }
@@ -209,6 +215,10 @@ local function key_command(u, name)
 				pages_off(u)
 				if name == "rls" then u.wx = 1 elseif name == "tcas" then u.tcas = 1 elseif name == "taws" then u.taws = 1 end
 			end
+		elseif phase == SASL_COMMAND_CONTINUE and name == "btn3" and u.on > 0 then -- held 4 s on the radar page: ГОТОВ
+			local before = u.held
+			u.held = u.held + get(frame_time)
+			if before <= 4 and u.held > 4 and u.wx > 0 and u.info < 1 and u.menu < 1 then radar_set(READY) u.eval_time = 0 end
 		elseif phase == SASL_COMMAND_CONTINUE and name == "info" and u.on > 0 then -- the right knob held: menu, then information
 			local before = u.held
 			u.held = u.held + get(frame_time)
@@ -392,12 +402,10 @@ local function common_values()
 	c.wx_side = 0
 	c.weather_lit = get(radar_lit)
 	c.weather_sys = c.weather_lit
-	if c.weather_lit < 1 then radar_started = false end
-	local mode = floor(get(radar_mode) + 0.5)
-	c.wx_test_run = mode == 0 and 1 or 0
-	c.EFIS_weather_mode = (c.weather_lit < 1 or mode == 0 or not radar_started) and 0 or mode == 3 and 4 or 2 -- 4 = ЗЕМЛЯ, 2 = МЕТЕО
-	c.EFIS_weather_auto_tilt = get(radar_auto) > 0 and 1 or 0
-	c.EFIS_weather_tilt_antenna = get(radar_tilt)
+	c.wx_test_run = radar.state == TEST and 1 or 0
+	c.EFIS_weather_mode = c.weather_lit < 1 and 0 or radar.state == GROUND_MAP and 4 or radar.state == WEATHER and 2 or 0
+	c.EFIS_weather_auto_tilt = (radar.state >= WEATHER and get(radar_auto) > 0) and 1 or 0
+	c.EFIS_weather_tilt_antenna = radar.state == TEST and 15 or get(radar_tilt) -- the antenna goes to +15 for the test
 	c.EFIS_weather_gain = get(radar_gain) * 2
 	c.course_gmk = get(gmk_course) % 360
 	c.course_fpu = (get(gmk_course) + get(slip_angle)) % 360
@@ -453,7 +461,6 @@ local function common_values()
 		rv_last, rv_time = rv, now
 	end
 	c.sin_wave_2 = sin(now * math.pi)
-	c.traffic_det = 0 -- the voice and the lamp stay; the old display had this message switched off
 	local mode_t = get(taws_mode)
 	c.no_radar = (c.EFIS_weather_mode < 2 and c.wx_test_run < 1 and "1" or "0") .. (c.weather_lit > 0 and "0" or "1")
 		.. (get(tcas_screen) == 100 and "1" or "0") .. ((mode_t == 0 or mode_t == 4) and "1" or "0")
@@ -465,6 +472,9 @@ local function unit_values(u)
 	V.on, V.test, V.wx, V.wx_aux, V.tcas, V.tcas_aux, V.taws, V.nav = u.on, u.test, u.wx, u.wx_aux, u.tcas, u.tcas_aux, u.taws, u.nav
 	V.nav_menu, V.info_page, V.gps_time_mod, V.button_lights, V.range = u.menu, u.info, u.time_mode, u.lights, u.range
 	V.EFIS_map_submode = u.tcas > 0 and 5 or 1
+	-- 2027-01-02 (user): TRAFFIC ALERT as the B donor: TCAS on this screen and working
+	local tm = V.tcas_mode_set
+	V.traffic_det = (u.tcas + u.tcas_aux > 0 and (tm > 2 or tm == -1)) and get(traffic_det) or 0
 	V.nodata = NODATA[V.no_radar .. (V.uns_on < 1 and "1" or "0")] or 0
 	if u.taws == 1 then
 		-- 2026-12-27 (user): as the B donor, X-Plane's own numbers (feet); without them the hills drawn on the map
@@ -550,6 +560,137 @@ local function add_text(list, i, V)
 		x = x + i[6]
 	end
 end
+-- ===== labels of the radar and of the page names, as on the real Kontur-10Ц (2027-01-02): plain letters, dark blue marks =====
+-- They take the place of the old label pictures: { "text", x, y of the middle, size, text, colour, side } , { "box", x, y, width, height }
+-- and { "rings", range, miles } go into the same list as the pictures.
+local L_WHITE, L_YELLOW, L_BLUE = { 1, 1, 1 }, { 0.95, 0.88, 0.05 }, { 0, 0.19, 0.95 }
+-- the range arcs (marks) and the control arcs have one centre, the plane, and one scale: marks are exactly on the edges of the colours
+local ARC = 114                                                        -- pixels between two range arcs
+local function arc_step(range) return range == 1 and ARC * 0.8 or ARC end -- the shortest range has its arcs closer
+local L_MARK, MARK_EDGE = { 0.17, 0.77, 0.78 }, { 0, 0, 0, 1 } -- range marks: light teal with a black edge
+local RING_NUMBERS = {
+	[0] = { [0] = { "0.5", "1", "1.5" }, { "2", "4", "6" }, { "5", "10", "15" }, { "10", "20", "30" }, { "25", "50", "75" }, { "50", "100", "150" }, { "80", "160", "240" } },
+	[1] = { [0] = { "0.5", "1", "1.5" }, { "1", "2", "3" }, { "2.5", "5", "7.5" }, { "5", "10", "15" }, { "12.5", "25", "37.5" }, { "25", "50", "75" }, { "40", "80", "120" } },
+}
+local function box_label(text, size, colour)
+	return function(list, i)
+		list[#list + 1] = { "box", i[3], i[4], i[5], i[6] }
+		list[#list + 1] = { "text", i[3] + i[5] / 2, i[4] + i[6] / 2, size, text, colour or L_WHITE, 0 }
+	end
+end
+local function radar_label(text) -- РЛС, mode, angle
+	return function(list, i)
+		local x, y = i[3], i[4]
+		list[#list + 1] = { "box", x, y, 54, 24.3 }
+		list[#list + 1] = { "text", x + 27, y + 12.2, 21, "РЛС", L_WHITE, 0 }
+		list[#list + 1] = { "box", x + 56.5, y, 80, 24.3 }
+		list[#list + 1] = { "text", x + 96.5, y + 12.2, 21, text, L_WHITE, 0 }
+		list[#list + 1] = { "box", x + 54, y + 25.7, 82.5, 16.5 }
+		list[#list + 1] = { "text", x + 57.5, y + 34, 14.5, "Накл.", L_WHITE, -1 }
+	end
+end
+local function range_label(number, unit)
+	return function(list, i)
+		list[#list + 1] = { "box", i[3], i[4], i[5], i[6] }
+		list[#list + 1] = { "text", i[3] + i[5] / 2, i[4] + i[6] * 0.67, 27, number, L_WHITE, 0 }
+		list[#list + 1] = { "text", i[3] + i[5] / 2, i[4] + i[6] * 0.25, 20, unit, L_WHITE, 0, true }
+	end
+end
+local function missing_label(names) -- "Нет ..."
+	return function(list, i)
+		local step = i[6] / (#names + 1)
+		list[#list + 1] = { "box", i[3], i[4], i[5], i[6] }
+		list[#list + 1] = { "text", i[3] + 3.5, i[4] + i[6] - step * 0.52, 14.5, "Нет", L_YELLOW, -1 }
+		for n, name in ipairs(names) do
+			list[#list + 1] = { "text", i[3] + 3.5, i[4] + i[6] - step * (n + 0.52), 14.5, name, name == "СВЧ" and L_WHITE or L_YELLOW, -1 }
+		end
+	end
+end
+local LABELS = {
+	["KONTUR/mode_rls_1-1"] = radar_label("КОНТР"), ["KONTUR/mode_rls_2-1"] = radar_label("ГОТОВ"),
+	["KONTUR/mode_rls_3-1"] = radar_label("МЕТЕО"), ["KONTUR/mode_rls_4-1"] = radar_label("ЗЕМЛЯ"),
+	["KONTUR/mode_rls_avt-1"] = function(list, i)
+		list[#list + 1] = { "box", i[3] + 20, i[4] + 25.7, 116.5, 16.5 }
+		list[#list + 1] = { "text", i[3] + 23.5, i[4] + 34, 14.5, "Автонакл.", L_WHITE, -1 }
+	end,
+	["KONTUR/mode_rlsplus_2-1"] = function() end, ["KONTUR/hdg_deg-1"] = function() end, -- written together with the number
+	["KONTUR/mode_tcas-1"] = box_label("TCAS", 21), ["KONTUR/mode_wx_aux-1"] = box_label("РЛС", 21), ["KONTUR/mode_taws-1"] = box_label("TAWS", 21),
+	["KONTUR/mode_plan-1"] = box_label("ПЛАН", 21), ["KONTUR/mode_prof-1"] = box_label("ПРОФ", 21),
+	["KONTUR/mode_tcas_5-1"] = box_label("BLW", 21), ["KONTUR/mode_tcas_6-1"] = box_label("NRM", 21), ["KONTUR/mode_tcas_7-1"] = box_label("ABV", 21),
+	["KONTUR/MENU/mode_enter-1"] = box_label("ВВОД", 21),
+	["KONTUR/no_stab-1"] = function(list, i)
+		list[#list + 1] = { "box", i[3] - 7, i[4], i[5] + 7, i[6] }
+		list[#list + 1] = { "text", i[3] - 3.5, i[4] + i[6] * 0.73, 14.5, "Отказ", L_YELLOW, -1 }
+		list[#list + 1] = { "text", i[3] - 3.5, i[4] + i[6] * 0.28, 14.5, "Стаб", L_YELLOW, -1 }
+	end,
+	["KONTUR/tape_rru_text-1"] = function(list, i)
+		list[#list + 1] = { "box", i[3], i[4], i[5], i[6], true }
+		list[#list + 1] = { "text", i[3] + i[5] / 2, i[4] + i[6] / 2, 16, "РРУ", L_WHITE, 0 }
+	end,
+	-- digits that belong to these labels
+	["TYPE/dig_type_2-4 EFIS_weather_tilt_antenna"] = function(list, i, V)
+		local v = V.EFIS_weather_tilt_antenna or 0
+		list[#list + 1] = { "text", 477, 42.9, 14.5, abs(v) < 0.005 and "0.00" or string.format("%+.2f", v), L_WHITE, 1 }
+	end,
+	["TYPE/info_type_6-4 course_gmk"] = function(list, i, V) list[#list + 1] = { "text", CX, 349.5, 22, string.format("%d°", floor((V.course_gmk or 0) + 0.5) % 360), L_BLUE, 0 } end,
+}
+for n, number in ipairs({ "ON", "STBY", "ALT", "TA", "TA/RA" }) do -- small boxes
+	LABELS["KONTUR/mode_tcas_" .. (n - 1) .. "-1"] = function(list, i)
+		list[#list + 1] = { "box", i[3] + 19, i[4] + 1, 51, 17 }
+		list[#list + 1] = { "text", i[3] + 44.5, i[4] + 9.5, 14.5, number, L_WHITE, 0 }
+	end
+end
+for name, v in pairs({ km4 = { "2", "2" }, km8_5 = { "8", "4" }, km20 = { "20", "10" }, km35 = { "40", "20" }, km100 = { "100", "50" }, km200 = { "200", "100" },
+	km260 = { "320", "160" }, km640 = { "640", "320" } }) do
+	LABELS["KONTUR/" .. name .. "-1"] = range_label(v[1], "КМ")
+	LABELS["KONTUR/MILES/" .. name .. "-1"] = range_label(v[2], "nm")
+end
+for range = 0, 6 do
+	LABELS["KONTUR/bg_dist_" .. (range + 1) .. "-1"] = function(list) list[#list + 1] = { "rings", range, 0 } end
+	LABELS["KONTUR/MILES/bg_dist_" .. (range + 1) .. "-1"] = function(list) list[#list + 1] = { "rings", range, 1 } end
+end
+for code, number in pairs(NODATA) do
+	local names = {}
+	for n, name in ipairs({ "СВЧ", "РЛС", "TCAS", "TAWS", "НАВ" }) do
+		if string.sub(code, n, n) == "1" then names[#names + 1] = name end
+	end
+	local key = "KONTUR/NOMODE/no_mode" .. number .. "-1"
+	if string.sub(code, 6, 6) == "" and not (code == "11010" or code == "11011") then LABELS[key] = missing_label(names) end
+end
+local function colour_of(c, b) return { c[1] * b, c[2] * b, c[3] * b, 1 } end
+local label_font = loadFont(moduleDirectory .. "/Custom Module/Verdana.ttf")
+local function draw_label(u, i, b)
+	local kind = i[1]
+	if kind == "text" then
+		drawText(label_font, u.x0 + i[2] * SX, u.y0 + i[3] * SY - i[4] * 0.3635, i[5], i[4], i[8] == true, false,
+			i[7] == 0 and TEXT_ALIGN_CENTER or i[7] == 1 and TEXT_ALIGN_RIGHT or TEXT_ALIGN_LEFT, colour_of(i[6], b))
+	elseif kind == "box" then
+		local x, y, w, h = floor(u.x0 + i[2] * SX + 0.5), floor(u.y0 + i[3] * SY + 0.5), floor(i[4] * SX + 0.5), floor(i[5] * SY + 0.5)
+		local white = colour_of(L_WHITE, b)
+		if not i[6] then gl.drawRectangle(x, y, w, h, { 0, 0, 0, 1 }) end
+		gl.drawRectangle(x, y, w, 2, white) gl.drawRectangle(x, y + h - 2, w, 2, white)
+		gl.drawRectangle(x, y, 2, h, white) gl.drawRectangle(x + w - 2, y, 2, h, white)
+	else -- marks every 10 degrees on the arcs, numbers at their left ends
+		local blue, mark = colour_of(L_BLUE, b), colour_of(L_MARK, b)
+		local ox, oy, step = CX * SX, CY * SY, arc_step(i[2])
+		for n = 1, 4 do
+			for a = -60, 60, 10 do
+				local x, y = ox + n * step * sin(rad(a)), oy + n * step * cos(rad(a))
+				if x > 4 and x < RW - 4 and y < RH - 4 then
+					x, y = floor(u.x0 + x + 0.5), floor(u.y0 + y + 0.5)
+					gl.drawRectangle(x - 6, y - 2, 14, 6, MARK_EDGE) -- black outline, as on the real one
+					gl.drawRectangle(x - 2, y - 6, 6, 14, MARK_EDGE)
+					gl.drawRectangle(x - 4, y, 10, 2, mark)
+					gl.drawRectangle(x, y - 4, 2, 10, mark)
+				end
+			end
+		end
+		for n, text in ipairs((RING_NUMBERS[i[3]] or RING_NUMBERS[0])[i[2]] or {}) do
+			local x = max(4, ox - n * step * 0.866 - 26)
+			drawText(label_font, u.x0 + x, u.y0 + oy + n * step * 0.5 - 31, text, 23, false, false, TEXT_ALIGN_LEFT, blue)
+		end
+	end
+end
 local pages -- filled at the end of the file
 local function make_list(u)
 	local V, list = u.V, {}
@@ -560,7 +701,9 @@ local function make_list(u)
 		end
 		if show then
 			for _, i in ipairs(group[2]) do
-				if i[1] == 1 then
+				local label = LABELS[i[1] == 1 and i[2] or i[2] .. ' ' .. i[3]]
+				if label then label(list, i, V)
+				elseif i[1] == 1 then
 					local p = i[7] and picture(i[2], i[7], i[8], i[9], i[10]) or picture(i[2])
 					if p then list[#list + 1] = { p, i[3], i[4], i[5], i[6] } end
 				elseif i[1] == 2 then add_digits(list, i, V)
@@ -571,148 +714,384 @@ local function make_list(u)
 	u.list = list
 end
 
+-- ===== world heights beyond the loaded scenery: mfd640_terrain_4km.bin, the same file as the MFD-640 =====
+-- One block of 30 x 30 points per degree, north to south, west to east; steps of 20 m (0 = sea). Each point is kept
+-- as its difference from what its neighbours to the north and west suggest (Rice code, lowest bit first).
+local far_elevation -- metres MSL, below 0 = sea; nil without the file
+do
+	local data, blocks, count
+	local byte = string.byte
+	local function block(k)
+		local a, b, c, d, e, f = byte(data, 9 + k * 3, 14 + k * 3)
+		local from, to = a + b * 256 + c * 65536, d + e * 256 + f * 65536
+		if from == to then return false end -- sea only
+		local pos = 194412 + from
+		local acc, n = 0, 0
+		local function bits(m)
+			while n < m do acc = acc + (byte(data, pos) or 0) * 2 ^ n pos = pos + 1 n = n + 8 end
+			local p = 2 ^ m
+			local v = acc % p
+			acc = (acc - v) / p n = n - m
+			return v
+		end
+		local K = bits(3)
+		local K2 = 2 ^ K
+		local q = {}
+		for i = 0, 899 do
+			local h = 0
+			while h < 20 do
+				if n == 0 then acc = byte(data, pos) or 0 pos = pos + 1 n = 8 end
+				local v = acc % 2
+				acc = (acc - v) / 2 n = n - 1
+				if v == 1 then break end
+				h = h + 1
+			end
+			local u = h < 20 and h * K2 + bits(K) or bits(10)
+			local p
+			local north, west = i >= 30, i % 30 > 0
+			if north and west then
+				local w, t = q[i - 1], q[i - 30]
+				p = clamp(w + t - q[i - 31], min(w, t), max(w, t))
+			elseif west then p = q[i - 1] elseif north then p = q[i - 30] else p = 0 end
+			q[i] = u % 2 == 0 and p + u / 2 or p - (u + 1) / 2
+		end
+		return q
+	end
+	local function at(r, c)
+		r = clamp(r, 0, 5399)
+		c = c % 10800
+		local k = floor(r / 30) * 360 + floor(c / 30)
+		local q = blocks[k]
+		if q == nil then
+			if count >= 400 then blocks, count = {}, 0 end
+			q = block(k)
+			blocks[k], count = q, count + 1
+		end
+		return q and (q[(r % 30) * 30 + c % 30] - 1) * 20 or -20
+	end
+	function far_elevation(lat, lon)
+		if data == nil then
+			data, blocks, count = false, {}, 0
+			local f = io.open(moduleDirectory .. "/Custom Module/main_panel/mfd640_terrain_4km.bin", "rb")
+			if f then
+				data = f:read("*a") or false
+				f:close()
+				if data and (#data <= 194411 or string.sub(data, 1, 4) ~= "TG4K") then data = false end
+			end
+		end
+		if not data then return nil end
+		local y, x = (90 - lat) * 30 - 0.5, ((lon + 180) % 360) * 30 - 0.5
+		local r, c = floor(y), floor(x)
+		local ty, tx = y - r, x - c
+		return (at(r, c) * (1 - tx) + at(r, c + 1) * tx) * (1 - ty) + (at(r + 1, c) * (1 - tx) + at(r + 1, c + 1) * tx) * ty
+	end
+end
+local function terrain_at(east, north) -- height in metres, sea yes / no; east, north = metres from the plane
+	local hit, x, y, z, _, _, _, _, _, _, wet = sasl.probeTerrain(ac.x + east, ac.y, ac.z - north)
+	if x and y and (hit == 0 or hit == PROBE_HIT_TERRAIN) then
+		local _, _, height = sasl.localToWorld(x, y, z)
+		return height, wet == 1 or wet == true
+	end
+	local e = far_elevation(ac.lat + north / 111320, ac.lon + east / (111320 * max(0.05, cos(rad(ac.lat)))))
+	if e then return max(e, 0), e < 0 end
+end
+
 -- ===== radar =====
 -- One picture for each unit, painted by the moving antenna; the same picture is used twice when both units show the same.
-local HALF, STEP = 60, 1              -- sector and column, degrees
-local COLUMNS = HALF * 2 / STEP
+-- 2027-01-02 (user): colours of the real Kontur-10Ц. Ground: four shades of green, strong echoes red, water and hidden ground
+-- black. Weather: green, yellow, red, purple with clean edges, from the rain X-Plane gives for each place;
+-- white: turbulence (100 km and less), where the rain changes sharply at the edge of the red and X-Plane has turbulence there. The picture of МЕТЕО
+-- and ЗЕМЛЯ ends at the last range arc. Heights and rain are taken on a grid of GRID pixels, every pixel lies between them.
+local HALF = 60                       -- half of the sector, degrees
 local SWEEP = 40                      -- degrees per second
-local RINGS = 130
-local GRID_B, GRID_R = 21, 18         -- weather samples: every 6 degrees x 18 distances
-local SAMPLES = 2                     -- weather samples per frame
-local BEAM = 1.75
-local FULL = 0.63                     -- of the range: up to the corners of the screen
-local GREEN, YELLOW, RED, VIOLET = { 0.16, 0.72, 0.13, 1 }, { 0.93, 0.85, 0.05, 1 }, { 0.92, 0.16, 0.10, 1 }, { 1, 0.1, 1, 1 }
-local GROUND = { { 0.10, 0.42, 0.08, 1 }, { 0.16, 0.62, 0.12, 1 }, { 0.80, 0.76, 0.05, 1 }, { 0.88, 0.16, 0.10, 1 } }
-local antenna = { angle = 0, dir = 1 }
-local have_weather = sasl.weather ~= nil and sasl.weather.getWeatherAtLocation ~= nil
+local antenna = { angle = 0, dir = 1, pass = 0 }
 
 local function radar_shown(u)
 	return u.on > 0 and u.info < 1 and (u.wx > 0 or (u.tcas > 0 and u.wx_aux > 0)) and common.weather_lit == 1
-		and (radar_started or get(radar_mode) < 0.5)
 end
-local function radar_sign(u) return u.range .. "/" .. (u.tcas > 0 and 1 or 0) .. "/" .. get(dist_mode) .. "/" .. floor(get(radar_mode) + 0.5) end
+local function radar_sign(u) return u.range .. "/" .. (u.tcas > 0 and 1 or 0) .. "/" .. get(dist_mode) .. "/" .. radar.state end
+local have_weather = sasl.weather ~= nil and sasl.weather.getWeatherAtLocation ~= nil
 
-local function weather_sample(r, n)
-	local j, k = floor(n / GRID_R), n % GRID_R
-	local km = (k + 1) / GRID_R * FULL * r.nm * 1.852
-	local a = rad(ac.hdg + j * 6 - HALF)
-	local lat = clamp(ac.lat + km * cos(a) / 111.32, -89.9, 89.9)
-	local lon = ac.lon + km * sin(a) / (111.32 * max(0.05, cos(rad(ac.lat))))
-	if lon > 180 then lon = lon - 360 elseif lon < -180 then lon = lon + 360 end
-	local m = km * 1000
-	local h = ac.elev + m * math.tan(rad(get(radar_tilt))) - m * m / 17000000
-	local value = 0
-	local ok, w = pcall(sasl.weather.getWeatherAtLocation, lat, lon, max(0, h))
-	if ok and type(w) == "table" then
-		local rain, top = w.precipRate or w.basePrecipRate or 0, 0
-		if type(w.cloudLayers) == "table" then
-			for _, c in ipairs(w.cloudLayers) do
-				if (c.coverage or 0) > 0.05 and (c.altTop or 0) > top then top = c.altTop end
-			end
-		end
-		if top == 0 then top = 1e9 end
-		if rain > 0.005 and h - m * math.tan(rad(BEAM)) < top then value = min(1, rain) ^ 0.7 * get(radar_gain) * 2 end
-	end
-	r.grid[n] = value
-end
-local function weather_value(r, bearing, part)
-	local x = clamp((bearing + HALF) / 6, 0, GRID_B - 1)
-	local y = clamp(part * GRID_R - 1, 0, GRID_R - 1)
-	local j, k = floor(x), floor(y)
-	local j1, k1 = min(j + 1, GRID_B - 1), min(k + 1, GRID_R - 1)
-	local tx, ty, g = x - j, y - k, r.grid
-	return (g[j * GRID_R + k] * (1 - tx) + g[j1 * GRID_R + k] * tx) * (1 - ty) + (g[j * GRID_R + k1] * (1 - tx) + g[j1 * GRID_R + k1] * tx) * ty
-end
--- ground return along one bearing: slope towards the plane, inside the beam
-local function ground_column(r, bearing, out)
-	local a = rad(ac.hdg + bearing)
-	local dx, dz = sin(a), -cos(a)
-	local full = FULL * r.nm * 1852
-	local tilt = clamp(get(radar_tilt), -14, 14)
-	local low, high = math.tan(rad(tilt - 6)), math.tan(rad(tilt + 6))
-	local gain = get(radar_gain) * 2
-	for i = 1, RINGS do
-		local m = (i - 0.5) / RINGS * full
-		local hit, x, y, z, nx, ny, nz, _, _, _, wet = sasl.probeTerrain(ac.x + dx * m, ac.y, ac.z + dz * m)
-		local v = 0
-		if x and y and (hit == 0 or hit == PROBE_HIT_TERRAIN) then
-			if wet == 1 or wet == true then v = 0.02
-			else
-				local down = y - ac.y
-				local d = sqrt(m * m + down * down)
-				local facing = max(0, -((nx or 0) * dx * m + (ny or 1) * down + (nz or 0) * dz * m) / max(d, 1))
-				v = min(1, 0.2 + 1.2 * facing)
-				local _, _, height = sasl.localToWorld(x, y, z)
-				local up = height - ac.elev - m * m / 12742000 -- seen from the antenna: the earth curves away
-				if up < low * m or up > high * m then
-					local miss = up < low * m and (low * m - up) or (up - high * m)
-					v = v * max(0, 1 - miss / max(1, m * 0.12))
-				end
-			end
-			v = v * gain
-		end
-		out[i] = v
-	end
-end
-local column = {}
-local function paint_column(r, c, mode)
-	local b1 = c * STEP - HALF
-	local mid = b1 + STEP / 2
-	local s1, c1, s2, c2 = sin(rad(b1)), cos(rad(b1)), sin(rad(b1 + STEP)), cos(rad(b1 + STEP))
-	local ox, oy, len = r.ox, r.oy, FULL * PX_RANGE
-	gl.drawConvexPolygon({ ox, oy, ox + (len + 4) * s1 * SX, oy + (len + 4) * c1 * SY, ox + (len + 4) * s2 * SX, oy + (len + 4) * c2 * SY }, true, 1, { 0, 0, 0, 1 })
-	if mode == 3 then ground_column(r, mid, column) end
-	local turb = mode == 2 and 40 / r.nm or 0
-	local run, from = false, 0
-	for i = 1, RINGS + 1 do
-		local colour = false
-		if i <= RINGS then
-			local part = (i - 0.5) / RINGS
-			if mode == 3 then
-				local v = column[i]
-				if v > 0.03 then
-					v = v + (math.random() - 0.5) * 0.45
-					colour = v > 0.78 and GROUND[4] or v > 0.52 and GROUND[3] or v > 0.30 and GROUND[2] or v > 0.12 and GROUND[1] or false
-				end
-			else
-				local v = weather_value(r, mid, part)
-				if v > 0.03 then
-					v = v + (math.random() - 0.5) * 0.14
-					colour = v > 0.55 and (part * FULL < turb and VIOLET or RED) or v > 0.3 and YELLOW or v > 0.08 and GREEN or false
-				end
-			end
-		end
-		if colour ~= run then
-			if run then
-				local p, q = from / RINGS * len, (i - 1) / RINGS * len
-				gl.drawConvexPolygon({ ox + p * s1 * SX, oy + p * c1 * SY, ox + q * s1 * SX, oy + q * c1 * SY, ox + q * s2 * SX, oy + q * c2 * SY, ox + p * s2 * SX, oy + p * c2 * SY }, true, 1, run)
-			end
-			run, from = colour, i - 1
+local radar_wedge, weather_ahead -- the part of the picture between two bearings; the weather asked before it is needed
+do
+	local GRID = 4                                -- pixels
+	local WIDTH, HEIGHT = 670, 516
+	local BLACK = { 0, 0, 0, 1 }
+	local SHADES = { { 0, 0.12, 0, 1 }, { 0, 0.22, 0, 1 }, { 0, 0.33, 0, 1 }, { 0, 0.52, 0.01, 1 } }
+	local RED = { 0.95, 0.02, 0.02, 1 }
+	local GREEN, YELLOW, PURPLE, WHITE = { 0, 0.62, 0.05, 1 }, { 0.95, 0.88, 0, 1 }, { 0.85, 0, 0.80, 1 }, { 1, 1, 1, 1 } -- weather
+	local ROUGH = 0.10                            -- X-Plane's turbulence (0 .. 1) from which white is shown
+	local SHARP = 0.030                           -- change of the rain strength in one km
+	local STRIP = 4                               -- pixels to each side of the edge of the red
+	local NEAR = 23500                            -- metres: nearer ground is seen also below the beam, up to 1500 m above it
+	local STEEP = 3.6                             -- slopes this many times steeper than usual hills give the red echoes
+	local BEAM = 3.02                             -- degrees: ground this far below and above the antenna angle
+	local random = math.random
+	-- grain: 128 x 128 numbers around 0, neighbours a little alike
+	local N = {}
+	do
+		local raw = {}
+		for i = 0, 16383 do raw[i] = random() + random() + random() + random() - 2 end
+		for i = 0, 16383 do
+			local y, x = floor(i / 128) * 128, i % 128
+			N[i] = (raw[i] + 0.25 * (raw[y + (x + 1) % 128] + raw[y + (x + 127) % 128] + raw[(i + 128) % 16384] + raw[(i + 16256) % 16384])) * 1.55
 		end
 	end
+	local function noise(x, y) -- smooth, about -1 .. 1, one step per unit
+		local i, j = floor(x), floor(y)
+		local a, b = x - i, y - j
+		a, b = a * a * (3 - 2 * a), b * b * (3 - 2 * b)
+		local i1, j0, j1 = (i * 2 + 2) % 128, (j * 2 % 128) * 128, ((j * 2 + 2) % 128) * 128
+		i = i * 2 % 128
+		return ((N[j0 + i] * (1 - a) + N[j0 + i1] * a) * (1 - b) + (N[j1 + i] * (1 - a) + N[j1 + i1] * a) * b) * 0.6
+	end
+
+	-- the view: kept until the plane has moved or turned a little, with the grid values already taken
+	local function view_of(r)
+		local v = r.view
+		if not v or (v.x - ac.x) ^ 2 + (v.z - ac.z) ^ 2 > 40000 or abs((v.hdg - ac.hdg + 180) % 360 - 180) > 0.5 or abs(get(run_time) - v.made) > 60 then
+			local a = rad(ac.hdg)
+			v = { made = get(run_time), x = ac.x, z = ac.z, hdg = ac.hdg, s = sin(a), c = cos(a), e = {}, sea = {}, slope = {}, rain = {}, sharp = {}, time = {} }
+			r.view = v
+		end
+		return v
+	end
+
+	-- ground: height at a grid point
+	local function height_at(r, v, i, j)
+		local k = (j + 8) * 512 + i + 8
+		local e = v.e[k]
+		if e then return e end
+		local right, ahead = (i * GRID - r.ox) * r.mx, (j * GRID - r.oy) * r.my
+		local sea
+		e, sea = terrain_at(ahead * v.s + right * v.c, ahead * v.c - right * v.s)
+		e = max(e or 0, 0)
+		if sea and e < 5 then e = 0 end
+		v.e[k], v.sea[k] = e, (sea or e <= 0) and 1 or 0
+		return e
+	end
+	-- return at a grid point: height, sea part, strength of the slope
+	local function slope_at(r, v, i, j)
+		local k = (j + 8) * 512 + i + 8
+		local s = v.slope[k]
+		if s then return s end
+		local n = r.near
+		local dx = (height_at(r, v, i + n, j) - height_at(r, v, i - n, j)) / (2 * n * GRID * r.mx)
+		local dy = (height_at(r, v, i, j + n) - height_at(r, v, i, j - n)) / (2 * n * GRID * r.my)
+		s = sqrt(dx * dx + dy * dy) / r.steep
+		v.slope[k] = s
+		return s
+	end
+
+	-- weather: asked at points fixed on the ground, range / 36 apart (0.5 NM or more), kept for 30 - 40 s
+	local sets, clock, asked = {}, 0, 0
+	local function weather_set(r)
+		local g, la, tilt = r.step, floor(ac.lat + 0.5), get(radar_tilt)
+		local W = sets[g]
+		if not W or W.la ~= la or abs(W.tilt - tilt) > 0.5 then
+			W = { p = {}, t = {}, q = {}, g = g, la = la, tilt = tilt, cl = max(0.05, cos(rad(la))) }
+			sets[g] = W
+		end
+		return W
+	end
+	-- 2027-01-02 (user): distance (m) where the whole beam (upper edge 1.75 deg above its middle) is in the ground, over the round earth; no weather is seen beyond it
+	local function ground_hit(tilt, high)
+		local s = math.tan(math.rad(-(tilt + 1.75)))
+		if s <= 0 then return 1e9 end
+		local left = s * s - 4 * (math.max(0, high) + 5) / 17000000
+		return left > 0 and (s - math.sqrt(left)) * 8500000 or 1e9
+	end
+	local function rain_point(W, i, j, limit)
+		local k = j * 8388608 + i
+		if clock < (W.t[k] or -1) then return W.p[k] end
+		if asked >= limit then return W.p[k] or 0 end
+		asked = asked + 1
+		local lat, lon = j * W.g / 60, i * W.g / (60 * W.cl)
+		local north, east = (lat - ac.lat) * 111320, ((lon - ac.lon + 180) % 360 - 180) * 111320 * W.cl
+		local m = sqrt(north * north + east * east)
+		local h = ac.elev + m * math.tan(rad(W.tilt)) + m * m / 17000000
+		local value, rough = 0, 0
+		local ok, w = m < ground_hit(W.tilt, get(above_ground))
+		if ok then ok, w = pcall(sasl.weather.getWeatherAtLocation, clamp(lat, -89.9, 89.9), (lon + 180) % 360 - 180, max(0, min(300, h))) end -- 2027-01-02: the rain is asked low down, where it falls (300 m at most); the cloud top decides if the beam meets the storm
+		if ok and type(w) == "table" then
+			local rain, top = w.precipRate or 0, 0
+			if type(w.cloudLayers) == "table" then
+				for _, c in ipairs(w.cloudLayers) do
+					if (c.coverage or 0) > 0.01 and (c.altTop or 0) > top then top = c.altTop end
+				end
+			end
+			if top == 0 then top = 1e9 end
+			if rain > 0.12 and h > 300 then -- the turbulence is the one at the height of the beam
+				local good, high = pcall(sasl.weather.getWeatherAtLocation, clamp(lat, -89.9, 89.9), (lon + 180) % 360 - 180, h)
+				if good and type(high) == "table" then w.turbulence, w.high = high.turbulence, high.precipRate end
+			end
+			if rain >= (W.most or 0) then W.most, W.text = rain, string.format("low=%.3f beam=%.3f top=%.0f h=%.0f km=%.0f", rain, w.high or -1, top, h, m / 1000) end
+			if clock > (W.said or 0) then print("KONTUR rain: " .. W.text) W.said, W.most = clock + 10, 0 end
+			if rain > 0.005 and h - m * math.tan(rad(1.75)) < top then value, rough = min(1, rain) ^ 0.7, tonumber(w.turbulence) or 0 end
+		end
+		W.p[k], W.q[k], W.t[k] = value, rough, clock + 30 + 10 * random()
+		return value
+	end
+	local wa, wd, ga, gd = {}, {}, {}, {}
+	local function rain_at(r, v, W, i, j)
+		local k = (j + 8) * 512 + i + 8
+		if clock < (v.time[k] or -1) then return v.rain[k] end
+		local right, ahead = (i * GRID - r.ox) * r.mx / 1852, (j * GRID - r.oy) * r.my / 1852
+		local x = ac.lon * 60 * W.cl / W.g + (ahead * v.s + right * v.c) / W.g
+		local y = ac.lat * 60 / W.g + (ahead * v.c - right * v.s) / W.g
+		x, y = x + 0.4 * noise(x * 1.1, y * 1.1), y + 0.4 * noise(x * 1.1 + 31.7, y * 1.1 + 17.3)
+		local i0, j0 = floor(x), floor(y)
+		local a, d = x - i0, y - j0
+		local a1, d1 = 1 - a, 1 - d
+		wa[1], wa[2], wa[3], wa[4] = a1 * a1 * a1 / 6, (3 * a * a * a - 6 * a * a + 4) / 6, (3 * a1 * a1 * a1 - 6 * a1 * a1 + 4) / 6, a * a * a / 6
+		wd[1], wd[2], wd[3], wd[4] = d1 * d1 * d1 / 6, (3 * d * d * d - 6 * d * d + 4) / 6, (3 * d1 * d1 * d1 - 6 * d1 * d1 + 4) / 6, d * d * d / 6
+		-- the same four points each way give the strength, its change over the ground and the turbulence
+		ga[1], ga[2], ga[3], ga[4] = -a1 * a1 / 2, 1.5 * a * a - 2 * a, 0.5 + a - 1.5 * a * a, a * a / 2
+		gd[1], gd[2], gd[3], gd[4] = -d1 * d1 / 2, 1.5 * d * d - 2 * d, 0.5 + d - 1.5 * d * d, d * d / 2
+		local sum, across, along, rough = 0, 0, 0, 0
+		for n = 1, 4 do
+			for m = 1, 4 do
+				local p = rain_point(W, i0 + m - 2, j0 + n - 2, 14)
+				if p > 0 then
+					sum = sum + p * wa[m] * wd[n]
+					across, along = across + p * ga[m] * wd[n], along + p * wa[m] * gd[n]
+					rough = rough + (W.q[(j0 + n - 2) * 8388608 + i0 + m - 2] or 0) * wa[m] * wd[n]
+				end
+			end
+		end
+		v.sharp[k] = rough >= ROUGH and sqrt(across * across + along * along) / (W.g * 1.852) or 0 -- in one km
+		if sum > 0 then
+			sum = sum * (1 + 0.16 * noise(x * 3, y * 3))
+			local ni, nj = a < 0.5 and i0 or i0 + 1, d < 0.5 and j0 or j0 + 1 -- a small strong shower keeps its middle
+			local dd = (x - ni) ^ 2 + (y - nj) ^ 2
+			if dd < 0.25 then sum = max(sum, rain_point(W, ni, nj, 14) * (1 - 1.6 * dd)) end
+		end
+		v.rain[k], v.time[k] = sum, clock + 1
+		return sum
+	end
+	function weather_ahead(r) -- every frame: the points up to 20 degrees before the antenna, 8 at most
+		clock, asked = get(run_time), 0
+		local W = weather_set(r)
+		local far = 0.66 * r.nm
+		local g = W.g
+		local b0 = r.ask or antenna.angle
+		if (b0 - antenna.angle) * antenna.dir < 0 or (b0 - antenna.angle) * antenna.dir > 20 then b0 = antenna.angle end
+		while (b0 - antenna.angle) * antenna.dir <= 20 and abs(b0) <= HALF + 1 do
+			local a = rad(ac.hdg + b0)
+			for d = 0, far + g, g * 0.7 do
+				rain_point(W, floor((ac.lon * 60 * W.cl + d * sin(a)) / g + 0.5), floor((ac.lat * 60 + d * cos(a)) / g + 0.5), 8)
+				if asked >= 8 then r.ask = b0 return end
+			end
+			b0 = b0 + 1.2 * antenna.dir
+		end
+		r.ask = b0
+	end
+
+	local rect = gl.drawRectangle
+	local rect = gl.drawRectangle
+	function radar_wedge(r, b1, b2) -- bearings, b1 < b2
+		local ground = radar.state == GROUND_MAP
+		local W = not ground and weather_set(r)
+		local v = view_of(r)
+		local ox, oy, mx, my = r.ox, r.oy, r.mx, r.my
+		local t1, t2 = math.tan(rad(b1)) * my / mx, math.tan(rad(b2)) * my / mx
+		local gain = get(radar_gain) * 2
+		local white = r.nm < 150 and STRIP * mx / 1000 * gain or false -- up to 100 km (r.nm is 110 there, 220 at 200 km)
+		local tilt = clamp(get(radar_tilt), -15, 15)
+		local whole = get(radar_auto) > 0 -- 2027-01-02 (user): ЗЕМЛЯ with auto tilt: the ground up to the last range arc at every range; tilt set by hand: only where the beam meets it
+		local low, high = math.tan(rad(tilt - BEAM)), math.tan(rad(tilt + BEAM))
+		local deep = math.tan(rad(tilt - 20))
+		local eye = ac.elev + 5
+		local edge = 330 * SY * my                       -- metres at the top of the screen
+		local shift = antenna.pass * 37
+		local top = HEIGHT + 4 - oy -- the old picture goes, only where the new one comes
+		gl.drawConvexPolygon({ ox, oy, ox + top * t1, oy + top, ox + top * t2, oy + top }, true, 1, BLACK)
+		for y = floor(oy) + 1, HEIGHT - 1 do
+			local up = y + 0.5 - oy
+			local half = r.last_arc * r.last_arc - up * up -- nothing beyond the last range arc
+			half = half > 0 and sqrt(half) or -1e6
+			local x1 = max(0, floor(ox + up * t1 + 0.5), floor(ox - half + 0.5))
+			local x2 = min(WIDTH, floor(ox + up * t2 + 0.5), floor(ox + half + 0.5)) - 1
+			if x2 >= x1 then
+				local ahead = up * my
+				local gy = (y + 0.5) / GRID
+				local j = floor(gy)
+				local fy = gy - j
+				local row = ((y + shift) % 128) * 128
+				local run, from = false, x1
+				local old, a, b, sa, sb, wet_a, wet_b = -99
+				for x = x1, x2 do
+					local gx = (x + 0.5) / GRID
+					local i = floor(gx)
+					if i ~= old then
+						old = i
+						if ground then
+							a = height_at(r, v, i, j) * (1 - fy) + height_at(r, v, i, j + 1) * fy
+							b = height_at(r, v, i + 1, j) * (1 - fy) + height_at(r, v, i + 1, j + 1) * fy
+							sa = slope_at(r, v, i, j) * (1 - fy) + slope_at(r, v, i, j + 1) * fy
+							sb = slope_at(r, v, i + 1, j) * (1 - fy) + slope_at(r, v, i + 1, j + 1) * fy
+							local k = (j + 8) * 512 + i + 8
+							wet_a = v.sea[k] * (1 - fy) + v.sea[k + 512] * fy
+							wet_b = v.sea[k + 1] * (1 - fy) + v.sea[k + 513] * fy
+						else
+							a = rain_at(r, v, W, i, j) * (1 - fy) + rain_at(r, v, W, i, j + 1) * fy
+							b = rain_at(r, v, W, i + 1, j) * (1 - fy) + rain_at(r, v, W, i + 1, j + 1) * fy
+							if white then
+								local k = (j + 8) * 512 + i + 8
+								local q = v.sharp
+								sa = q[k] * (1 - fy) + q[k + 512] * fy
+								sb = q[k + 1] * (1 - fy) + q[k + 513] * fy
+							end
+						end
+					end
+					local fx = gx - i
+					local colour = false
+					if ground then
+						local right = (x + 0.5 - ox) * mx
+						local m = sqrt(right * right + ahead * ahead)
+						local over = a + (b - a) * fx - eye
+						if (whole or m < NEAR and over > deep * m and over > -1500 or over > low * m and over < high * m) and wet_a + (wet_b - wet_a) * fx < 0.5 then
+							local steep = sa + (sb - sa) * fx
+							local inside = (whole or m < NEAR) and 1 or min(1, 0.3 + 6 * min(over / m - low, high - over / m) / (high - low)) -- weaker at the edges of the beam
+							local streak = N[(floor(m / mx / 2.5) % 128) * 128 + floor(right / ahead * 34 + 64) % 128]
+							local value = (0.66 + 0.20 * min(steep, 2)) * inside * (1 - 0.30 * m / edge) * (1 + 0.15 * streak + 0.05 * N[row + x % 128]) * gain
+							colour = (steep > STEEP and value > 0.5) and RED or value > 0.80 and SHADES[4] or value > 0.53 and SHADES[3] or value > 0.40 and SHADES[2]
+								or value > 0.25 and SHADES[1] or false
+						end
+					else
+						local value = (a + (b - a) * fx) * gain
+						colour = value > 0.80 and PURPLE or value > 0.42 and RED or value > 0.20 and YELLOW or value > 0.05 and GREEN or false
+						if white then
+							local change = sa + (sb - sa) * fx
+							if change > SHARP and abs(value - 0.42) < white * change then colour = WHITE end
+						end
+					end
+					if colour ~= run then
+						if run then rect(from, y, x - from, 1, run) end
+						run, from = colour, x
+					end
+				end
+				if run then rect(from, y, x2 + 1 - from, 1, run) end
+			end
+		end
+	end
 end
--- test picture of the radar, as before; the coloured part follows the antenna
+-- control arcs: moving left the antenna leaves violet and yellow, moving right white and blue; the inner red arc is the result of КОНТРОЛЬ
 local function radar_test_picture(u)
-	local tcas, d, r = u.tcas > 0, get(dist_mode), u.range
-	local up = tcas and 188 or 0
-	local k = 1 + 0.1 * d
-	if r == 1 then k = 5
-	elseif r == 2 then k = 2.08 * (1 + 0.1 * d)
-	elseif r == 4 then k = 0.38 * (1 + 0.15 * d) up = up - 5
-	elseif r == 5 then k = 0.19 * (1 + 0.15 * d) up = up - 5 end
+	-- always the same size, whatever the range (user, 2027-01-02): as the manual shows it at 40 km; smaller on the TCAS page
+	local k = ARC / (u.tcas > 0 and 25 or 10)
 	local angle = clamp(HALF - antenna.angle, 0, 120)
-	local x, y = 336, 35 + up
-	if (tcas and r > 2) or (not tcas and r > 1) then
-		gl.drawArc(x, y, 292 * k, 230 * k, 30, 120, { 0.85, 0.85, 0.88, 1 })
-		gl.drawArc(x, y, 292 * k, 230 * k, 30, angle, { 0.90, 0.40, 0.95, 1 })
+	local x, y = CX * SX, (CY + (u.tcas > 0 and TCAS_UP or 0)) * SY
+	local function arc(from, to, sweep, colour) gl.drawArc(x, y, to * k, from * k, 30, sweep, colour) end
+	arc(20, 25, 120, { 1, 1, 1, 1 })
+	arc(20, 25, angle, { 0.90, 0, 0.38, 1 })
+	arc(25, 30, 120, { 0.85, 0.02, 0.02, 1 })
+	arc(30, 35, 120, { 0, 0.32, 0.85, 1 })
+	arc(30, 35, angle, { 1, 0.95, 0, 1 })
+	arc(35, 40, 120, { 0, 0.50, 0.09, 1 })
+	if radar.state == TEST and radar.time > 5 then -- 6.25 - 11.8 km
+		arc(6.25, 11.8, 120, { 0.85, 0.02, 0.02, 1 })
 	end
-	if r > 2 then
-		gl.drawArc(x, y, 354 * k, 292 * k, 30, 120, { 0.85, 0.13, 0.08, 1 })
-		gl.drawArc(x, y, 416 * k, 354 * k, 30, 120, { 0.094, 0.557, 0.816, 1 })
-		gl.drawArc(x, y, 416 * k, 354 * k, 30, angle, { 0.85, 0.89, 0.20, 1 })
-		gl.drawArc(x, y, 478 * k, 416 * k, 30, 120, { 0.016, 0.596, 0.016, 1 })
-	end
-	if not tcas or r > 1 then gl.drawArc(x, y, 146 * k, 76 * k, 30, 120, { 0.85, 0.13, 0.08, 1 }) end
 end
 local function radar_update(u)
 	local r = u.radar
@@ -721,45 +1100,36 @@ local function radar_update(u)
 		return
 	end
 	if not r then
-		r = { grid = {}, next = 0, sign = "", ox = CX * SX }
+		r = { sign = "", ox = CX * SX }
 		u.radar = r
 	end
 	local sign = radar_sign(u)
-	if sign ~= r.sign then
-		r.sign, r.clear, r.last, r.next = sign, true, nil, 0
-		for n = 0, GRID_B * GRID_R - 1 do r.grid[n] = 0 end
-	end
+	if sign ~= r.sign then r.sign, r.clear, r.last, r.view, r.ask = sign, true, nil, nil, nil end
 	r.nm = range_nm(u.range)
 	r.oy = (CY + (u.tcas > 0 and TCAS_UP or 0)) * SY
+	local metres = r.nm * 1852 / PX_RANGE                       -- per window pixel
+	r.mx, r.my = metres / SX, metres / SY                       -- per pixel of the picture
+	r.near = max(1, floor(450 / (4 * r.mx) + 0.5))              -- slopes over about 1 km of ground
+	r.steep = 0.081 * (1400 / (8 * r.near * r.mx)) ^ 0.25       -- this slope gives the pale colour
 	r.twin = u == units[2] and radar_shown(units[1]) and units[1].radar and units[1].radar.sign == sign
+	r.last_arc = u.tcas > 0 and 1000 or 4 * arc_step(u.range)   -- pixels
+	r.step = max(0.5, r.nm / 40)
 	if r.twin then r.clear = true r.last = nil return end
-	local mode = floor(get(radar_mode) + 0.5)
-	if have_weather and (mode == 1 or mode == 2) then
-		for _ = 1, SAMPLES do
-			weather_sample(r, (r.next * GRID_R + floor(r.next / GRID_B)) % (GRID_B * GRID_R)) -- goes over all bearings, then farther
-			r.next = (r.next + 1) % (GRID_B * GRID_R)
-		end
-	end
+	if have_weather and radar.state == WEATHER then weather_ahead(r) end
 end
 local function radar_paint(u) -- into the unit's own picture
 	local r = u.radar
 	if not r or r.sign == "" or r.twin then return end
 	if not r.rt then r.rt = gl.createRenderTarget(670, 516) r.clear = true end
-	local mode = floor(get(radar_mode) + 0.5)
-	gl.setRenderTarget(r.rt, r.clear or mode == 0)
+	gl.setRenderTarget(r.rt, r.clear or radar.state < WEATHER)
 	r.clear = false
-	if mode == 0 then
+	if radar.state < WEATHER then
 		radar_test_picture(u)
-	else
-		local c = clamp(floor((antenna.angle + HALF) / STEP), 0, COLUMNS - 1)
-		local last = r.last or c
-		if abs(c - last) > 6 then last = c end
-		if c ~= r.last then
-			for i = min(last, c), max(last, c) do
-				if i ~= r.last then paint_column(r, i, mode) end
-			end
-			r.last = c
-		end
+	elseif radar.state == GROUND_MAP or have_weather then
+		local now, last = antenna.angle, r.last
+		if not last or abs(now - last) > 8 then last = now end
+		if now > last then radar_wedge(r, last, now) elseif now < last then radar_wedge(r, now, last) end
+		r.last = now
 	end
 	gl.restoreRenderTarget()
 end
@@ -769,37 +1139,23 @@ end
 -- The map is made line by line out of sight and shown when complete. Near: X-Plane's scenery; where none is loaded: the terrain table of the MFD-640.
 local CELL, T_COLS, T_ROWS = 3, 224, 172
 local LINES, LINES_FIRST = 1, 12                    -- lines per frame: refreshing / first map after opening
-local OVER_RED, OVER_BRIGHT, BELOW = 600, 300, -150  -- metres above the plane
-local NEAR_GROUND = 120                              -- less than this above the ground under the plane: not shown
+-- 2027-01-02 (user): X-Plane's own limits, in feet, as on the B donor: more than 2000 above the plane red, 1000 .. 2000 above
+-- bright yellow, 500 below .. 1000 above yellow, 500 .. 1000 below bright green, 1000 .. 2000 below green, lower black
+-- (high ground far below stays green); within 400 ft of the nearest airport's height black.
 local T_RED, T_YELLOW, T_WATER = { 0.84, 0.16, 0.12, 1 }, { 0.90, 0.84, 0.36, 1 }, { 0.30, 0.62, 0.82, 1 }
+local T_GREEN = { 0.27, 0.78, 0.24, 1 }
 local T_BLACK = { 0, 0, 0, 1 }
-local far_table
-local function far_elevation(lat, lon)
-	if far_table == nil then
-		far_table = false
-		local f = io.open(moduleDirectory .. "/Custom Module/main_panel/mfd640_terrain_10m.bin", "rb")
-		if f then
-			far_table = f:read("*a") or false
-			f:close()
-			if far_table and #far_table < 2160 * 1081 * 2 then far_table = false end
-		end
+local airport = { time = -1e9 } -- height of the nearest airport, ft, looked up every 5 s
+local function airport_height()
+	local now = get(run_time)
+	if abs(now - airport.time) < 5 then return end
+	airport.time, airport.feet = now, nil
+	local ok, ref = pcall(sasl.findNavAid, nil, nil, ac.lat, ac.lon, nil, NAV_AIRPORT or 1)
+	if ok and type(ref) == "number" and ref >= 0 then
+		local ok2, _, lat, _, h = pcall(sasl.getNavAidInfo, ref)
+		if ok2 and lat and type(h) == "number" then airport.feet = h * 3.28084 end
 	end
-	if not far_table then return nil end
-	local row = clamp(floor((lat + 90) * 6 + 0.5), 0, 1080)
-	local col = floor((lon + 180) * 6 + 0.5) % 2160
-	local at = (row * 2160 + col) * 2 + 1
-	local h, l = string.byte(far_table, at, at + 1)
-	local v = h * 256 + l
-	return v > 32767 and v - 65536 or v
-end
-local function terrain_at(east, north) -- metres from the plane
-	local hit, x, y, z, _, _, _, _, _, _, wet = sasl.probeTerrain(ac.x + east, ac.y, ac.z - north)
-	if x and y and (hit == 0 or hit == PROBE_HIT_TERRAIN) then
-		local _, _, height = sasl.localToWorld(x, y, z)
-		return height, wet == 1 or wet == true
-	end
-	local e = far_elevation(ac.lat + north / 111320, ac.lon + east / (111320 * max(0.05, cos(rad(ac.lat)))))
-	if e then return max(e, 0), e < 0 end
+	if not airport.feet then airport.feet = (ac.elev - get(above_ground)) * 3.28084 end
 end
 local function terrain_shown(u) return u.on > 0 and u.info < 1 and u.taws == 1 and get(taws_ready) == 1 and get(taws_mode) ~= 5 end
 local function terrain_line(t, row) -- one line: water and low ground, then the squares of high ground
@@ -814,10 +1170,16 @@ local function terrain_line(t, row) -- one line: water and low ground, then the 
 			local right = ((i + 0.5) * CELL / SX - CX) * t.metres
 			local e, wet = terrain_at(ahead * t.s + right * t.c, ahead * t.c - right * t.s)
 			if e then
-				local over = e - t.elev
+				local feet = e * 3.28084
+				local over = feet - t.elev * 3.28084
 				if wet then colour = T_WATER
-				elseif e < t.ground + NEAR_GROUND then colour = false
-				else colour = over > OVER_RED and T_RED or over > OVER_BRIGHT and 1 or over > BELOW and T_YELLOW or false
+				elseif abs(feet - t.airport) < 400 then colour = false
+				else
+					if over >= 2000 then colour = T_RED
+					elseif over >= 1000 then colour = 1
+					elseif over >= -500 then colour = T_YELLOW
+					elseif over >= -1000 then colour = 2
+					elseif over >= -2000 or over <= -5000 and feet >= 1000 then colour = T_GREEN end
 					if colour then -- highest and lowest of the hills drawn
 						if e > t.hi then t.hi = e end
 						if e < t.lo then t.lo = e end
@@ -826,9 +1188,9 @@ local function terrain_line(t, row) -- one line: water and low ground, then the 
 			end
 		end
 		if colour ~= run then
-			if run == T_RED or run == 1 then
+			if run == T_RED or run == 1 or run == 2 then
 				n = n + 1
-				high[n], first[n], last[n] = run == 1 and T_YELLOW or T_RED, from, i
+				high[n], first[n], last[n] = run == 1 and T_YELLOW or run == 2 and T_GREEN or T_RED, from, i
 			elseif run then
 				gl.drawRectangle(from * CELL, y, (i - from) * CELL, CELL, run)
 			end
@@ -853,7 +1215,8 @@ local function terrain_paint(u)
 	if t.row == 0 then -- a new map: everything as seen from here
 		local a = rad(ac.hdg)
 		t.s, t.c, t.metres = sin(a), cos(a), range_nm(u.range) / PX_RANGE * 1852
-		t.elev, t.ground = ac.elev, ac.elev - get(above_ground)
+		airport_height()
+		t.elev, t.airport = ac.elev, airport.feet
 		t.hi, t.lo = -1e9, 1e9
 	end
 	for _ = 1, t.ready and LINES or LINES_FIRST do
@@ -1053,11 +1416,10 @@ local function taws_page_by_itself(passed) -- a TAWS warning opens the TAWS page
 	end
 end
 
-local loading = 10 -- seconds left of the plane's loading
 local function unit_update(u, passed)
 	u.powered = get(u.lamp) > 0
 	if not u.powered then
-		if not (u.testing and u.test_time == 0 and loading > 0) then unit_off(u) end -- while loading the power may come a moment later
+		unit_off(u)
 	elseif u.off then
 		set(u.lamp, 0)
 	elseif u.testing then
@@ -1080,37 +1442,47 @@ local function same_list(a, b)
 	if #a ~= #b then return false end
 	for n = 1, #a do
 		local p, q = a[n], b[n]
-		if p[1] ~= q[1] or p[2] ~= q[2] or p[3] ~= q[3] or p[4] ~= q[4] or p[5] ~= q[5] then return false end
+		if p[1] ~= q[1] or p[2] ~= q[2] or p[3] ~= q[3] or p[4] ~= q[4] or p[5] ~= q[5] or p[6] ~= q[6] then return false end
 	end
 	return true
 end
 
 function update()
-	if loading > 0 then loading = loading - min(get(frame_time), 0.1) end
 	local was = working
 	working = get(chosen) > 0 and get(cockpit_v1) > 0
 	if not working then
 		if was then
 			for _, u in ipairs(units) do set(u.taws_out, 0) end
+			set(radar_out, 2)
 		end
 		return
 	end
 	local passed = get(frame_time)
 	if not was then
-		radar_started = false
-		-- 2026-12-27 (user): dark until ВКЛ is pressed; only a plane loaded with the engines running starts by itself (as the B donor)
-		local by_itself = loading > 0 and get(startup_running) > 0
-		for _, u in ipairs(units) do
-			if by_itself then unit_start(u) else unit_off(u) end
-		end
+		radar_set(READY)
+		radar.knob = nil
+		-- user (2026-12-27, 2027-01-02): always dark until ВКЛ is pressed, also in a plane loaded with the engines running
+		for _, u in ipairs(units) do unit_off(u) end
 		if not STAR then load_marks() end
 	end
 	ac.lat, ac.lon, ac.elev, ac.hdg = get(plane_lat), get(plane_lon), get(plane_elev), get(true_hdg)
 	ac.x, ac.y, ac.z = get(local_x), get(local_y), get(local_z)
 	antenna.angle = antenna.angle + SWEEP * passed * antenna.dir
-	if antenna.angle >= HALF then antenna.angle, antenna.dir = HALF, -1 elseif antenna.angle <= -HALF then antenna.angle, antenna.dir = -HALF, 1 end
+	if antenna.angle >= HALF then antenna.angle, antenna.dir, antenna.pass = HALF, -1, antenna.pass + 1 elseif antenna.angle <= -HALF then antenna.angle, antenna.dir, antenna.pass = -HALF, 1, antenna.pass + 1 end
 	taws_page_by_itself(passed)
-	for _, u in ipairs(units) do unit_update(u, passed) end
+	-- the radar: knob of the panel, time of the test
+	local knob = floor(get(radar_mode) + 0.5)
+	if get(radar_lit) < 1 then radar_set(READY)
+	elseif radar.knob and knob ~= radar.knob then
+		local state = knob <= 0 and TEST or knob == 3 and GROUND_MAP or WEATHER
+		if state ~= radar.state then radar_set(state) end
+	end
+	radar.knob = knob
+	radar.time = radar.time + passed
+	set(radar_out, radar.state == TEST and 1 or radar.state == WEATHER and 3 or radar.state == GROUND_MAP and 4 or 2)
+	for _, u in ipairs(units) do
+		unit_update(u, passed)
+	end
 	if units[1].nav + units[2].nav > 0 then route_update(passed) end
 	slow_time = slow_time - passed
 	local slow = slow_time <= 0
@@ -1147,6 +1519,7 @@ local SCREEN_GREY = 0.125 -- grey of a dark screen (as the B donor), share of th
 -- 2026-12-28 (user): brightness knob 0..1 -> picture: even steps, dim but alive at 0, a little brighter than the B donor at the usual 0.7
 local function picture_light(knob) return 0.30 + 0.60 * clamp(knob, 0, 1) end
 local function page_paint(u, b, tint)
+	local plane_picture = loaded["KONTUR/plane-1,0,0,46,53"] -- light blue, on the radar and navigation pages
 	if not u.page then u.page = gl.createRenderTarget(PAGE_W, PAGE_H) end
 	u.repaint, u.page_bright = false, get(u.bright)
 	gl.setRenderTarget(u.page, true)
@@ -1154,7 +1527,8 @@ local function page_paint(u, b, tint)
 	local x0, y0 = u.x0, u.y0
 	u.x0, u.y0 = x0 - floor(x0), y0 - floor(y0) -- the same part of a pixel as on the panel: stays sharp
 	for _, i in ipairs(u.list) do
-		if i[1] then drawTexture(i[1], u.x0 + i[2] * SX, u.y0 + i[3] * SY, i[4] * SX, i[5] * SY, tint) end
+		if type(i[1]) == "string" then draw_label(u, i, b)
+		elseif i[1] then drawTexture(i[1], u.x0 + i[2] * SX, u.y0 + i[3] * SY, i[4] * SX, i[5] * SY, i[1] == plane_picture and { 0.15 * b, 0.85 * b, b, 1 } or tint) end
 	end
 	if u.on > 0 and u.info < 1 then
 		if u.nav > 0 and u.taws ~= 2 then draw_route(u, b) end
@@ -1173,7 +1547,7 @@ function draw()
 			local tint = { b, b, b, 1 }
 			radar_paint(u)
 			terrain_paint(u)
-			if u.taws ~= 2 or u.info > 0 then gl.drawRectangle(u.x0, u.y0, RW, RH, { 0, 0, 0, 1 }) end -- the side view is drawn by taws/scr_map_side.lua
+			if (u.taws ~= 2 or u.info > 0) then gl.drawRectangle(u.x0, u.y0, RW, RH, { 0, 0, 0, 1 }) end -- the side view is drawn by taws/scr_map_side.lua
 			if u.on > 0 and u.info < 1 then
 				if radar_shown(u) and u.radar then
 					local r = u.radar.twin and units[1].radar or u.radar
@@ -1269,14 +1643,14 @@ pages = {
 	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "tcas_aux", 0, 1 }, { "tcas_pwr", 2, 1 }, { "level_mode", 0, -1 } }, { { 1, "KONTUR/mode_tcas_5-1", 409, 98.8, 70, 25.5 } } },
 	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "tcas_aux", 0, 1 }, { "tcas_pwr", 2, 1 }, { "level_mode", 0, 0 } }, { { 1, "KONTUR/mode_tcas_6-1", 409, 98.8, 70, 25.5 } } },
 	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "tcas_aux", 0, 1 }, { "tcas_pwr", 2, 1 }, { "level_mode", 0, 1 } }, { { 1, "KONTUR/mode_tcas_7-1", 409, 98.8, 70, 25.5 } } },
-	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 0, 4 } }, { { 1, "KONTUR/tape_rru_bg-1", 7, 10.3, 106, 23 } } },
-	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 0, 4 }, { "EFIS_weather_gain", 2, 0.2 } }, { { 1, "KONTUR/tape_rru_step-1", 8.67, 10.28, 22.1, 21.31 } } },
-	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 0, 4 }, { "EFIS_weather_gain", 2, 0.6 } }, { { 1, "KONTUR/tape_rru_step-1", 24.33, 10.3, 22.67, 21.25 } } },
-	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 0, 4 }, { "EFIS_weather_gain", 2, 1 } }, { { 1, "KONTUR/tape_rru_step-1", 42, 10.3, 21, 21.25 } } },
-	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 0, 4 }, { "EFIS_weather_gain", 2, 1.4 } }, { { 1, "KONTUR/tape_rru_step-1", 59, 10.3, 21, 21.25 } } },
-	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 0, 4 }, { "EFIS_weather_gain", 2, 1.6 } }, { { 1, "KONTUR/tape_rru_step-1", 76, 10.3, 21, 21.25 } } },
-	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 0, 4 }, { "EFIS_weather_gain", 2, 2 } }, { { 1, "KONTUR/tape_rru_step-1", 90, 10.3, 21.25, 21.25 } } },
-	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 0, 4 } }, { { 1, "KONTUR/tape_rru_text-1", 7, 10.3, 106, 23 } } },
+	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 2, 2 } }, { { 1, "KONTUR/tape_rru_bg-1", 7, 10.3, 106, 23 } } },
+	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 2, 2 }, { "EFIS_weather_gain", 2, 0.2 } }, { { 1, "KONTUR/tape_rru_step-1", 8.67, 10.28, 22.1, 21.31 } } },
+	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 2, 2 }, { "EFIS_weather_gain", 2, 0.6 } }, { { 1, "KONTUR/tape_rru_step-1", 24.33, 10.3, 22.67, 21.25 } } },
+	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 2, 2 }, { "EFIS_weather_gain", 2, 1 } }, { { 1, "KONTUR/tape_rru_step-1", 42, 10.3, 21, 21.25 } } },
+	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 2, 2 }, { "EFIS_weather_gain", 2, 1.4 } }, { { 1, "KONTUR/tape_rru_step-1", 59, 10.3, 21, 21.25 } } },
+	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 2, 2 }, { "EFIS_weather_gain", 2, 1.6 } }, { { 1, "KONTUR/tape_rru_step-1", 76, 10.3, 21, 21.25 } } },
+	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 2, 2 }, { "EFIS_weather_gain", 2, 2 } }, { { 1, "KONTUR/tape_rru_step-1", 90, 10.3, 21.25, 21.25 } } },
+	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "EFIS_weather_mode", 2, 2 } }, { { 1, "KONTUR/tape_rru_text-1", 7, 10.3, 106, 23 } } },
 	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "tcas_aux", 0, 0 }, { "tcas_pwr", 2, 1 } }, { { 1, "KONTUR/mode_tcas-1", 409, 98.8, 70, 25.5 } } },
 	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "wx_test_run", 0, 1 }, { "weather_sys", 2, 1 } }, { { 1, "KONTUR/mode_rls_1-1", 343, 8.97, 137, 61.33 } } },
 	{ { { "on", 0, 1 }, { "wx", 2, 1 }, { "wx_test_run", 1, 0 }, { "EFIS_weather_mode", 0, 0 }, { "weather_sys", 2, 1 } }, { { 1, "KONTUR/mode_rls_2-1", 343, 8.97, 137, 61.33 } } },
